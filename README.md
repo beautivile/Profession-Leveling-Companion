@@ -26,7 +26,18 @@ did not create, and claims no ownership of or credit for, any of the guide data.
 
 ## What it does
 
-- `/wowprof` (or `/wprof`, or the addon-compartment button on retail) opens the window.
+- Click the book icon on the minimap to open the window (drag it to move it
+  around the minimap; `/wowprof minimap` hides or shows it). `/wowprof`,
+  `/wprof` and the addon-compartment button on retail do the same.
+- **It follows your skill.** The guide shows your current skill, greys out the
+  ranges you have passed, marks the one you are in ("you are here") and scrolls
+  to it. It updates as your skill goes up. On retail, skill is tracked per
+  expansion and can only be read while the profession window is open, so open
+  each profession once; it is remembered per character after that.
+- **It opens with the profession window.** Opening a profession shows that
+  profession's guide (on retail, for the expansion the window is showing) and
+  closes it again with the window. `/wowprof auto` turns this off or on. The
+  profession window also gets a small "Guide" button.
 - Pick a profession: shopping list (with how many you already own, bank
   included) and the crafts per skill range. Hover a line for the item/spell tooltip.
 - Blue "Recipe:" lines say where to get a recipe the guide needs (vendor,
@@ -56,7 +67,8 @@ did not create, and claims no ownership of or credit for, any of the guide data.
 - Tooltips use the addon's own tooltip frame, so hovering a line does not pop
   up the "currently equipped" item comparison.
 - The link to the full guide sits in a box at the bottom - click it and press Ctrl+C.
-- `/wowprof about` prints the detected game version, data date and credits.
+- `/wowprof about` prints the detected game version, data date and credits;
+  `/wowprof help` lists the commands.
 
 ### Correct game version
 

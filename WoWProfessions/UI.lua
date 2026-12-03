@@ -110,10 +110,22 @@ local function AcquireRow(i)
     return row
 end
 
-local function Render()
+local DIM = "|cff707070"
+
+local function ParseRange(text)
+    local lo, hi = (text or ""):match("(%d+)%s*%-%s*(%d+)")
+    return tonumber(lo), tonumber(hi)
+end
+
+-- follow = scroll to the skill range the player is in (used when a guide is
+-- opened); otherwise the scroll position is kept (bag / skill updates).
+local function Render(follow)
     local guide = CurrentGuide()
     local width = frame.content:GetWidth()
     local n, y = 0, 0
+    local keep = (not follow) and frame.scroll:GetVerticalScroll() or 0
+    local skill, skillMax = ns.GetSkill(guide, CurrentExpansion())
+    local hereY
 
     local function Add(text, font, indent, entry)
         n = n + 1
@@ -148,6 +160,14 @@ local function Render()
     else
         Add(guide.title, "GameFontNormalLarge")
         Add("Source: " .. ns.SITE_NAME .. " - see the link below for the full guide.", "GameFontDisableSmall")
+        if skill then
+            Add(("|cff40ff40Your skill: %d|r%s"):format(skill, skillMax and skillMax > 0
+                and (" / %d"):format(skillMax) or ""), "GameFontNormal")
+        elseif ns.CanFollow(guide) then
+            Add(ns.flavor == "retail"
+                and "Open this profession's window once so the guide can follow your skill."
+                or "You have not learned this profession on this character.", "GameFontDisableSmall")
+        end
         y = y + 6
 
         if #guide.shopping > 0 then
@@ -178,7 +198,18 @@ local function Render()
 
         local anySteps = false
         for _, section in ipairs(guide.sections) do
-            Add("Skill " .. section.range, "GameFontNormal")
+            -- where the player's skill sits relative to this range
+            local lo, hi = ParseRange(section.range)
+            local done = skill and hi and skill >= hi
+            local here = skill and lo and hi and skill >= lo and skill < hi
+            if here and not hereY then hereY = y end
+            if done then
+                Add(DIM .. "Skill " .. section.range .. "  (done)|r", "GameFontNormal")
+            elseif here then
+                Add("|cff40ff40Skill " .. section.range .. "   << you are here|r", "GameFontNormal")
+            else
+                Add("Skill " .. section.range, "GameFontNormal")
+            end
             local lastLabel
             for _, e in ipairs(section.steps) do
                 anySteps = true
@@ -186,9 +217,19 @@ local function Render()
                     lastLabel = e.label
                     if e.label then Add(e.label, "GameFontNormalSmall", 8) end
                 end
-                local line = ("%dx |cffffffff%s|r"):format(e.n, EntryName(e))
-                if e.sub then line = ("|cffffd040%s|r  "):format(e.sub) .. line end
-                if e.mats then line = line .. "  |cff909090- " .. e.mats .. "|r" end
+                local subLo, subHi = ParseRange(e.sub)
+                local stepDone = done or (skill and subHi and skill >= subHi)
+                local stepHere = here and subLo and subHi and skill >= subLo and skill < subHi
+                local line
+                if stepDone then
+                    line = DIM .. (e.sub and (e.sub .. "  ") or "") .. ("%dx %s"):format(e.n, EntryName(e))
+                        .. (e.mats and ("  - " .. e.mats) or "") .. "|r"
+                else
+                    line = ("%dx |cffffffff%s|r"):format(e.n, EntryName(e))
+                    if e.sub then line = ("|cffffd040%s|r  "):format(e.sub) .. line end
+                    if e.mats then line = line .. "  |cff909090- " .. e.mats .. "|r" end
+                    if stepHere then line = "|cff40ff40>>|r " .. line end
+                end
                 Add(line, "GameFontHighlight", 12, e)
             end
             if section.recipes then AddRecipes(section.recipes, 12) end
@@ -210,7 +251,12 @@ local function Render()
 
     for i = n + 1, #rows do rows[i]:Hide() end
     frame.content:SetHeight(math.max(1, y))
-    frame.scroll:SetVerticalScroll(0)
+    local maxScroll = math.max(0, y - (frame.scroll:GetHeight() or 0))
+    if follow then
+        frame.scroll:SetVerticalScroll(math.min(hereY and math.max(0, hereY - 4) or 0, maxScroll))
+    else
+        frame.scroll:SetVerticalScroll(math.min(keep, maxScroll))
+    end
 
     -- Only reset the link box when another guide is shown, so a bag update
     -- does not wipe a Wowhead link the player is about to copy.
@@ -228,14 +274,14 @@ local function SelectGuide(index)
     for i, b in ipairs(profButtons) do
         if i == index then b:LockHighlight() else b:UnlockHighlight() end
     end
-    Render()
+    Render(true)
 end
 
 local function SelectExpansion(index)
     local exps = ns.GetExpansions()
     if #exps == 0 then
         frame.expLabel:SetText(ns.flavorLabel)
-        Render()
+        Render(true)
         return
     end
     state.exp = ((index - 1) % #exps) + 1
@@ -356,12 +402,9 @@ local function Build()
     -- refresh "have" counts while open
     frame:RegisterEvent("BAG_UPDATE_DELAYED")
     frame:SetScript("OnEvent", function(self)
-        if self:IsShown() then
-            local pos = self.scroll:GetVerticalScroll()
-            Render()
-            self.scroll:SetVerticalScroll(pos)
-        end
+        if self:IsShown() then Render() end
     end)
+    frame:SetScript("OnHide", function(self) self.autoOpened = nil end)
 
     -- restore last selection, else the client's current expansion
     local start = ns.DefaultExpansionIndex()
@@ -381,6 +424,59 @@ function ns.ToggleUI()
         frame:Hide()
     else
         frame:Show()
-        Render()
+        Render(true)
     end
+end
+
+-- Re-draw after a skill change, keeping the scroll position.
+function ns.RefreshUI()
+    if frame and frame:IsShown() then Render() end
+end
+
+-- Show the guide for a profession (English name as on the site), optionally in
+-- a given expansion. auto = opened by the profession window, so it closes with
+-- it; toggle = a second call for the guide already on screen closes it.
+-- Returns false when there is no such guide for this game version.
+function ns.ShowGuideFor(prof, expKey, auto, toggle)
+    local exps = ns.GetExpansions()
+    local function Find(index)
+        local exp = exps[index]
+        if not exp then return nil end
+        for g, guide in ipairs(exp.guides) do
+            if guide.prof == prof then return g end
+        end
+    end
+
+    local expIndex
+    for i, exp in ipairs(exps) do
+        if expKey and exp.key == expKey and Find(i) then expIndex = i end
+    end
+    if not expIndex then
+        local candidates = { frame and state.exp or false, ns.DefaultExpansionIndex() }
+        for i = 1, #exps do candidates[#candidates + 1] = i end
+        for _, i in ipairs(candidates) do
+            if i and Find(i) then expIndex = i break end
+        end
+    end
+    if not expIndex then return false end
+
+    local wasShown = frame and frame:IsShown()
+    local same = wasShown and state.exp == expIndex and state.guide == Find(expIndex)
+    if same then
+        if toggle then frame:Hide() end
+        return true
+    end
+    if not frame then
+        if ns.db then ns.db.prof = prof end
+        Build()
+    end
+    if ns.db then ns.db.prof = prof end
+    SelectExpansion(expIndex)
+    frame:Show()
+    if auto and not wasShown then frame.autoOpened = true end
+    return true
+end
+
+function ns.HideIfAutoOpened()
+    if frame and frame.autoOpened and frame:IsShown() then frame:Hide() end
 end

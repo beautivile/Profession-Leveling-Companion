@@ -112,6 +112,19 @@ SlashCmdList["WOWPROFESSIONS"] = function(msg)
     msg = (msg or ""):lower():match("^%s*(.-)%s*$")
     if msg == "about" or msg == "credits" then
         About()
+    elseif msg == "minimap" then
+        ns.db.minimap.hide = not ns.db.minimap.hide
+        ns.UpdateMinimapButton()
+        ns.Print("minimap button " .. (ns.db.minimap.hide and "hidden" or "shown") .. ".")
+    elseif msg == "auto" then
+        ns.db.autoOpen = ns.db.autoOpen == false
+        ns.Print("opening the guide with the profession window is now "
+            .. (ns.db.autoOpen and "on" or "off") .. ".")
+    elseif msg == "help" or msg == "?" then
+        ns.Print("/wowprof - open or close the guide")
+        ns.Print("/wowprof auto - open the guide together with the profession window (on/off)")
+        ns.Print("/wowprof minimap - show or hide the minimap button")
+        ns.Print("/wowprof about - game version, data date and credits")
     else
         ns.ToggleUI()
     end
@@ -129,6 +142,8 @@ events:SetScript("OnEvent", function(self, event, name)
     self:UnregisterEvent("ADDON_LOADED")
     WoWProfessionsDB = WoWProfessionsDB or {}
     ns.db = WoWProfessionsDB
+    ns.InitMinimap()
+    ns.InitSkill()
 
     local count = 0
     for _, exp in ipairs(ns.GetExpansions()) do count = count + #exp.guides end

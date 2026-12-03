@@ -20,4 +20,6 @@ Data\Forever.lua
 Data\Vanilla.lua
 Core.lua
 Questie.lua
+Skill.lua
+Minimap.lua
 UI.lua
