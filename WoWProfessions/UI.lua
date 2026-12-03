@@ -52,6 +52,7 @@ local function ShowEntryTooltip(self)
             t:AddLine("Vendor location from the QuestieDB addon", 0.6, 0.6, 0.6)
         end
     end
+    t:AddLine("Right-click: Wowhead link to copy", 0.6, 0.6, 0.6)
     t:Show()
     HideComparison()
 end
@@ -60,8 +61,25 @@ local function HideEntryTooltip()
     if tip then tip:Hide() end
 end
 
-local function OnEntryClick(self)
-    if self.way then ns.SetWaypoints(self.way) end
+-- The game cannot open a browser, so links go into the copy box at the bottom.
+local function ShowLink(label, url)
+    frame.urlLabel:SetText(label)
+    frame.urlText = url
+    frame.url:SetText(url)
+    frame.url:SetCursorPosition(0)
+end
+
+local function OnEntryClick(self, button)
+    local e = self.entry
+    if button == "RightButton" then
+        if e then
+            ShowLink("Wowhead (Ctrl+C to copy):", ns.WowheadURL(e.t, e.id))
+            frame.url:SetFocus()
+            frame.url:HighlightText()
+        end
+    elseif self.way then
+        ns.SetWaypoints(self.way)
+    end
 end
 
 local function CurrentExpansion()
@@ -85,6 +103,7 @@ local function AcquireRow(i)
         row.text:SetWordWrap(true)
         row:SetScript("OnEnter", ShowEntryTooltip)
         row:SetScript("OnLeave", HideEntryTooltip)
+        row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
         row:SetScript("OnClick", OnEntryClick)
         rows[i] = row
     end
@@ -193,8 +212,12 @@ local function Render()
     frame.content:SetHeight(math.max(1, y))
     frame.scroll:SetVerticalScroll(0)
 
-    frame.url:SetText(guide and guide.url or ns.SITE_URL)
-    frame.url:SetCursorPosition(0)
+    -- Only reset the link box when another guide is shown, so a bag update
+    -- does not wipe a Wowhead link the player is about to copy.
+    if frame.linkGuide ~= (guide or false) then
+        frame.linkGuide = guide or false
+        ShowLink("Full guide (Ctrl+C to copy):", guide and guide.url or ns.SITE_URL)
+    end
 end
 
 -- ---------------------------------------------------------------- navigation
@@ -303,7 +326,10 @@ local function Build()
     -- link to the full guide (select + Ctrl-C)
     local urlLabel = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     urlLabel:SetPoint("BOTTOMLEFT", 14, 46)
+    urlLabel:SetWidth(170)
+    urlLabel:SetJustifyH("LEFT")
     urlLabel:SetText("Full guide (Ctrl+C to copy):")
+    frame.urlLabel = urlLabel
     frame.url = CreateFrame("EditBox", "WoWProfessionsUrlBox", frame, "InputBoxTemplate")
     frame.url:SetAutoFocus(false)
     frame.url:SetHeight(20)
@@ -313,8 +339,7 @@ local function Build()
     frame.url:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
     frame.url:SetScript("OnTextChanged", function(self, userInput)
         if userInput then -- keep it read-only
-            local guide = CurrentGuide()
-            self:SetText(guide and guide.url or ns.SITE_URL)
+            self:SetText(frame.urlText or ns.SITE_URL)
             self:HighlightText()
         end
     end)

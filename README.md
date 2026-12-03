@@ -49,6 +49,10 @@ did not create, and claims no ownership of or credit for, any of the guide data.
   into this addon: the lookup happens in game through QuestieDB's public API,
   the tooltip says when a location came from it, and without QuestieDB those
   lines simply have no waypoint. QuestieDB does not exist for retail.
+- Right-click any item or recipe line to put its Wowhead page (for your game
+  version) in the link box at the bottom, selected and ready for Ctrl+C. The
+  game cannot open a browser, so copy-and-paste is as far as an addon can go.
+  The link is built from the item/spell ID; nothing is fetched from Wowhead.
 - Tooltips use the addon's own tooltip frame, so hovering a line does not pop
   up the "currently equipped" item comparison.
 - The link to the full guide sits in a box at the bottom - click it and press Ctrl+C.

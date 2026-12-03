@@ -30,6 +30,18 @@ ns.flavorLabel = label
 ns.gameVersion = version or "?"
 ns.interface = interface
 
+-- Wowhead keeps one database per game version, under these URL prefixes.
+local WOWHEAD_PATH = {
+    retail = "", mists = "mop-classic/", cata = "cata/", wrath = "wotlk/",
+    tbc = "tbc/", forever = "forever/", vanilla = "classic/",
+}
+
+-- Link to the Wowhead page of an item ("i") or spell ("s") for this client.
+function ns.WowheadURL(kind, id)
+    return ("https://www.wowhead.com/%s%s=%d"):format(
+        WOWHEAD_PATH[flavor] or "", kind == "s" and "spell" or "item", id)
+end
+
 ns.SITE_NAME = "WoW-Professions.com"
 ns.SITE_URL = "https://www.wow-professions.com"
 ns.ATTRIBUTION = "All guide data is from WoW-Professions.com and belongs to its author. "
