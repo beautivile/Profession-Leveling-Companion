@@ -40,6 +40,15 @@ did not create, and claims no ownership of or credit for, any of the guide data.
   coordinates. The coordinates come from the site's NPC pages. Currently the
   site only links NPCs in its Classic Era, Burning Crusade Classic and WoW
   Forever guides, so only those have waypoints.
+- **Optional: QuestieDB.** For recipe lines the site does not link to an NPC,
+  the addon asks the [QuestieDB](https://github.com/Questie/QuestieDB) addon -
+  if you have it installed (it comes with current Questie on the Classic
+  clients) - which vendors sell that recipe item and where they stand, and
+  offers the same click-for-waypoint. Vendors for the other faction are left
+  out, and at most five are offered. Nothing from Questie is bundled or copied
+  into this addon: the lookup happens in game through QuestieDB's public API,
+  the tooltip says when a location came from it, and without QuestieDB those
+  lines simply have no waypoint. QuestieDB does not exist for retail.
 - Tooltips use the addon's own tooltip frame, so hovering a line does not pop
   up the "currently equipped" item comparison.
 - The link to the full guide sits in a box at the bottom - click it and press Ctrl+C.

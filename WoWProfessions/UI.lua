@@ -42,10 +42,14 @@ local function ShowEntryTooltip(self)
     else
         t:SetHyperlink((e.t == "s" and "spell:" or "item:") .. e.id)
     end
-    if e.way then
+    local way = self.way
+    if way then
         t:AddLine(" ")
-        for _, w in ipairs(e.way) do
+        for _, w in ipairs(way) do
             t:AddLine(("Click: waypoint to %s (%.1f, %.1f)"):format(w.name, w.x, w.y), 0.4, 0.8, 1)
+        end
+        if way.questie then
+            t:AddLine("Vendor location from the QuestieDB addon", 0.6, 0.6, 0.6)
         end
     end
     t:Show()
@@ -57,8 +61,7 @@ local function HideEntryTooltip()
 end
 
 local function OnEntryClick(self)
-    local e = self.entry
-    if e and e.way then ns.SetWaypoints(e.way) end
+    if self.way then ns.SetWaypoints(self.way) end
 end
 
 local function CurrentExpansion()
@@ -97,6 +100,7 @@ local function Render()
         n = n + 1
         local row = AcquireRow(n)
         row.entry = entry
+        row.way = nil
         row.text:SetFontObject(font or "GameFontHighlight")
         row.text:SetWidth(width - (indent or 0))
         row.text:SetText(text)
@@ -112,8 +116,11 @@ local function Render()
     local function AddRecipes(list, indent)
         for _, e in ipairs(list) do
             local text = e.src or (EntryName(e) .. " - see the full guide for where to get it")
-            if e.way then text = text .. "  |cff40c0ff[click for waypoint]|r" end
+            -- location from the site when it links the NPC, else from QuestieDB if installed
+            local way = e.way or ns.QuestieWaypoints(e)
+            if way then text = text .. "  |cff40c0ff[click for waypoint]|r" end
             Add("|cff66ccffRecipe:|r " .. text, "GameFontHighlightSmall", indent, e)
+            rows[n].way = way
         end
     end
 
