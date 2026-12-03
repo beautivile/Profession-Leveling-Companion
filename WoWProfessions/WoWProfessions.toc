@@ -1,7 +1,8 @@
 ## Interface: 120107, 50504, 40402, 38002, 30405, 20506, 16001, 11509
-## Title: WoW-Professions Guides
+## Title: Profession Leveling Companion
 ## Notes: In-game viewer for the profession leveling guides from WoW-Professions.com. All guide data belongs to WoW-Professions.com; this addon is only a conduit and claims none of it.
-## Version: 1.0.0
+## Version: @project-version@
+## X-Curse-Project-ID: 1849080
 ## X-Website: https://www.wow-professions.com
 ## X-Data-Source: https://www.wow-professions.com
 ## X-Credits: All guide data by WoW-Professions.com

@@ -325,7 +325,7 @@ local function Build()
 
     local title = frame.TitleText or frame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     if not frame.TitleText then title:SetPoint("TOP", 0, -6) end
-    title:SetText(("WoW-Professions Guides - %s %s"):format(ns.flavorLabel, ns.gameVersion))
+    title:SetText(("%s - %s %s"):format(ns.TITLE, ns.flavorLabel, ns.gameVersion))
 
     -- expansion selector (only useful on retail, where every expansion has guides)
     local multi = #ns.GetExpansions() > 1

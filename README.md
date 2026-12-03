@@ -1,4 +1,4 @@
-# WoW-Professions Guides (addon)
+# Profession Leveling Companion (addon)
 
 An in-game viewer for the profession leveling guides published on
 **[WoW-Professions.com](https://www.wow-professions.com)**.
@@ -136,8 +136,15 @@ A failed run shows up as a red X in the Actions tab and GitHub emails the
 repository owner. Note that GitHub pauses scheduled workflows in a repository
 with no activity for 60 days; the Actions tab shows a button to re-enable it.
 
-The workflow only updates the repository. To get the new data into the game,
-pull the repository (and re-copy the `WoWProfessions` folder unless it is linked).
+When the data changed and the project has a version tag, the workflow also
+tags a data release (`v1.0.0-data.20261203`) and runs
+`.github/workflows/release.yml`, which packages the addon and uploads it to
+CurseForge and GitHub Releases. Pushing a version tag yourself (`v1.1.0`) does
+the same. Setup steps are in [curseforge/LISTING.md](curseforge/LISTING.md).
+
+If you run the addon straight from this repository instead, pull it and re-copy
+the `WoWProfessions` folder (unless it is linked). The version then shows as
+`@project-version@`, which the packager replaces in released zips.
 
 The updater follows the site's `robots.txt`, identifies itself honestly, and
 revalidates cached pages instead of re-downloading unchanged ones.

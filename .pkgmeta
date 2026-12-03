@@ -1,0 +1,17 @@
+# Packaging rules for the BigWigs packager (https://github.com/BigWigsMods/packager),
+# run by .github/workflows/release.yml.
+#
+# The addon lives in the WoWProfessions/ subfolder of this repository. The
+# packager copies the repository into a folder named by "package-as", then
+# "move-folders" lifts the addon's files to the top of it, so the zip holds a
+# single WoWProfessions/ folder with the .toc directly inside.
+package-as: WoWProfessions
+
+move-folders:
+  WoWProfessions/WoWProfessions: WoWProfessions
+
+# Repository-only files that must not ship in the addon.
+ignore:
+  - tools
+  - curseforge
+  - README.md

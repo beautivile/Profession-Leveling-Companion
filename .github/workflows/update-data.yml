@@ -2,6 +2,8 @@ name: Update guide data
 
 # Refreshes WoWProfessions/Data/*.lua from https://www.wow-professions.com
 # once a day and commits the result only when the guide data actually changed.
+# When it did, and the project has been released before, it also tags a data
+# release and hands it to release.yml, so CurseForge users get the new data.
 # All guide data belongs to WoW-Professions.com; this repo is only a conduit.
 
 on:
@@ -24,9 +26,13 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0     # tags are needed to name a data release
 
       - uses: actions/setup-python@v5
         with:
@@ -45,6 +51,7 @@ jobs:
         run: python tools/update_data.py --delay 1 ${{ inputs.allow_shrink && '--allow-shrink' || '' }}
 
       - name: Commit changes
+        id: commit
         run: |
           if [ -z "$(git status --porcelain -- WoWProfessions)" ]; then
             echo "No data changes."
@@ -55,3 +62,35 @@ jobs:
           git add WoWProfessions
           git commit -m "Update guide data from WoW-Professions.com ($(date -u +%F))"
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # A data release is named after the newest version you tagged yourself,
+      # e.g. v1.2.0 -> v1.2.0-data.20261203. Until you have tagged a first
+      # version nothing is released; the data is only committed.
+      - name: Tag a data release
+        id: tag
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          base=$(git tag --list 'v*' --sort=-creatordate | grep -v -- '-data\.' | head -n 1 || true)
+          if [ -z "$base" ]; then
+            echo "No version tag yet - data committed, nothing released."
+            exit 0
+          fi
+          tag="${base}-data.$(date -u +%Y%m%d)"
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            echo "Tag $tag already exists - not releasing twice in one day."
+            exit 0
+          fi
+          git tag -a "$tag" -m "Guide data update $(date -u +%F)"
+          git push origin "$tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  # A tag pushed by a workflow does not start other workflows, so the release
+  # workflow is called directly.
+  release:
+    needs: update
+    if: needs.update.outputs.tag != ''
+    uses: ./.github/workflows/release.yml
+    with:
+      tag: ${{ needs.update.outputs.tag }}
+    secrets: inherit

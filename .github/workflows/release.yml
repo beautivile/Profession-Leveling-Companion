@@ -1,0 +1,64 @@
+name: Package and release
+
+# Builds the addon zip with the BigWigs packager and uploads it to CurseForge
+# and to GitHub Releases. Runs when:
+#   * a version tag is pushed (v1.0.0, v1.1.0-beta1 ...)
+#   * the daily data update tagged a data release (called from update-data.yml)
+#   * started by hand from the Actions tab, e.g. as a dry run
+#
+# Needs the repository secret CF_API_TOKEN (a CurseForge API token) and the
+# project id in WoWProfessions/WoWProfessions.toc (## X-Curse-Project-ID).
+# While that id is 0, or the secret is missing, the CurseForge upload is skipped
+# and only the GitHub release is made.
+#
+# A tag containing "beta" or "alpha" is uploaded as that release type.
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_call:
+    inputs:
+      tag:
+        description: "Tag to package"
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to package (empty = current branch, packaged as an alpha)"
+        type: string
+        default: ""
+      dry_run:
+        description: "Build the zip but upload nothing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN || secrets.CF_API_KEY }}
+      GH_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          fetch-depth: 0     # full history, for the automatic changelog
+
+      - name: Package and release
+        uses: BigWigsMods/packager@v2
+        with:
+          args: ${{ inputs.dry_run && '-d' || '' }}
+
+      # On a dry run nothing is uploaded, so keep the zip to look at.
+      - name: Keep the zip from a dry run
+        if: ${{ inputs.dry_run }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: addon-zip
+          path: .release/*.zip

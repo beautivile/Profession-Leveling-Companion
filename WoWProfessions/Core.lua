@@ -1,6 +1,6 @@
 local addonName, ns = ...
 
-local PREFIX = "|cff33ccffWoW-Professions|r: "
+local PREFIX = "|cff33ccffProfession Companion|r: "
 
 function ns.Print(msg)
     DEFAULT_CHAT_FRAME:AddMessage(PREFIX .. msg)
@@ -77,7 +77,7 @@ function ns.SetWaypoints(list)
         local where = ("%s (%.1f, %.1f)"):format(w.name, w.x, w.y)
         if TomTom and TomTom.AddWaypoint then
             TomTom:AddWaypoint(w.m, w.x / 100, w.y / 100, {
-                title = w.name, from = "WoW-Professions Guides", persistent = false,
+                title = w.name, from = ns.TITLE, persistent = false,
             })
             ns.Print("TomTom waypoint set: " .. where)
         elseif i == 1 and C_Map and C_Map.SetUserWaypoint and UiMapPoint

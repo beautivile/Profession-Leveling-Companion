@@ -42,6 +42,7 @@ function ns.WowheadURL(kind, id)
         WOWHEAD_PATH[flavor] or "", kind == "s" and "spell" or "item", id)
 end
 
+ns.TITLE = "Profession Leveling Companion"
 ns.SITE_NAME = "WoW-Professions.com"
 ns.SITE_URL = "https://www.wow-professions.com"
 ns.ATTRIBUTION = "All guide data is from WoW-Professions.com and belongs to its author. "

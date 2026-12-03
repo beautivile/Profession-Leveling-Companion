@@ -25,7 +25,7 @@ end
 
 local function ShowTooltip(self)
     GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-    GameTooltip:AddLine("WoW-Professions Guides")
+    GameTooltip:AddLine(ns.TITLE)
     GameTooltip:AddLine("Click: open or close the guide", 1, 1, 1)
     GameTooltip:AddLine("Drag: move this button", 1, 1, 1)
     GameTooltip:AddLine("Data by " .. ns.SITE_NAME, 0.6, 0.6, 0.6)
@@ -73,11 +73,11 @@ function ns.InitMinimap()
     -- Optional: data-broker launcher, only if some other addon ships the library.
     local ldb = LibStub and LibStub("LibDataBroker-1.1", true)
     if ldb then
-        pcall(ldb.NewDataObject, ldb, "WoW-Professions Guides", {
+        pcall(ldb.NewDataObject, ldb, ns.TITLE, {
             type = "launcher", icon = ICON, text = "Professions",
             OnClick = function() ns.ToggleUI() end,
             OnTooltipShow = function(tt)
-                tt:AddLine("WoW-Professions Guides")
+                tt:AddLine(ns.TITLE)
                 tt:AddLine("Data by " .. ns.SITE_NAME, 0.6, 0.6, 0.6)
             end,
         })
