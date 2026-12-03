@@ -1,0 +1,117 @@
+# WoW-Professions Guides (addon)
+
+An in-game viewer for the profession leveling guides published on
+**[WoW-Professions.com](https://www.wow-professions.com)**.
+
+## Attribution - please read
+
+**All guide data shown by this addon comes from
+[WoW-Professions.com](https://www.wow-professions.com) and belongs to that site
+and its author.** This addon is only a conduit to that information. Its author
+did not create, and claims no ownership of or credit for, any of the guide data.
+
+- The addon is unofficial and is not affiliated with or endorsed by WoW-Professions.com.
+- It bundles only the structured facts of each leveling guide (item/spell IDs,
+  quantities, skill ranges). The explanations, maps, routes, trainer locations
+  and alternatives are **not** copied - every guide shows a link to the full
+  original on the site, which is where you should go for the real thing.
+- The credit line is shown permanently in the addon window, in the `.toc`,
+  in `/wowprof about`, and at the top of every generated data file.
+- If you intend to publish this addon (CurseForge, Wago, GitHub ...), ask
+  WoW-Professions.com for permission first. Attribution is not the same as
+  permission, and the site's content is copyrighted.
+
+## What it does
+
+- `/wowprof` (or `/wprof`, or the addon-compartment button on retail) opens the window.
+- Pick a profession: shopping list (with how many you already own, bank
+  included) and the crafts per skill range. Hover a line for the item/spell tooltip.
+- The link to the full guide sits in a box at the bottom - click it and press Ctrl+C.
+- `/wowprof about` prints the detected game version, data date and credits.
+
+### Correct game version
+
+`Flavor.lua` reads the client's interface version at load and keeps only the
+matching data set:
+
+| Client                          | Interface    | Data file          |
+| ------------------------------- | ------------ | ------------------ |
+| Retail (Midnight)               | 60000+       | `Data/Retail.lua`  |
+| Mists of Pandaria Classic       | 5xxxx        | `Data/Mists.lua`   |
+| Cataclysm Classic               | 4xxxx        | `Data/Cata.lua`    |
+| Wrath Classic / Titan Reforged  | 3xxxx        | `Data/Wrath.lua`   |
+| Burning Crusade Classic         | 2xxxx        | `Data/TBC.lua`     |
+| WoW Forever                     | 16000-19999  | `Data/Forever.lua` |
+| Classic Era / Hardcore / SoD    | below 16000  | `Data/Vanilla.lua` |
+
+On retail every expansion's guides are included; the window opens on the
+expansion the server is currently on and the `<` `>` buttons switch between them.
+
+## Install
+
+Copy (or link) the `WoWProfessions` folder into the `Interface\AddOns` folder
+of each game version you play, e.g.
+`World of Warcraft\_retail_\Interface\AddOns\WoWProfessions`.
+
+## Keeping the data up to date
+
+Addons cannot access the internet from inside the game, so the data is a
+snapshot that you refresh by running the updater (Python 3.9+, no extra packages):
+
+```powershell
+python tools/update_data.py
+```
+
+It reads the site's sitemap (so new guides are picked up automatically),
+re-downloads the leveling guides, regenerates `WoWProfessions/Data/*.lua`, and
+refreshes the `## Interface:` line in the `.toc` with the current client
+versions (from warcraft.wiki.gg). Then `/reload` in game, or re-copy the folder
+if you did not link it.
+
+A data file is rewritten only when its guide data really changed, so the date
+shown in the addon ("Data last changed") is the date of the last real change,
+not of the last check.
+
+Options: `--only retail|mists|cata|wrath|tbc|forever|vanilla`, `--force`
+(ignore the page cache in `tools/.cache`), `--delay SECONDS` (pause between
+requests, default 0.5 - please be gentle with the site), `--allow-shrink`
+(see below).
+
+### Daily automatic update (GitHub Actions)
+
+`.github/workflows/update-data.yml` runs the updater every day at 06:17 UTC
+and commits to the default branch only when something changed. It can also be
+started by hand from the repository's **Actions** tab ("Run workflow").
+
+Two safety nets keep an unattended run from damaging the data:
+
+- If any page fails to download, nothing is written and the run fails.
+- If a data file would lose more than 30% of its entries (the usual sign that
+  the site's layout changed and the parser needs attention), that file is
+  left alone and the run fails. Tick `allow_shrink` on a manual run, or pass
+  `--allow-shrink` locally, if the drop is genuine.
+
+A failed run shows up as a red X in the Actions tab and GitHub emails the
+repository owner. Note that GitHub pauses scheduled workflows in a repository
+with no activity for 60 days; the Actions tab shows a button to re-enable it.
+
+The workflow only updates the repository. To get the new data into the game,
+pull the repository (and re-copy the `WoWProfessions` folder unless it is linked).
+
+The updater follows the site's `robots.txt`, identifies itself honestly, and
+revalidates cached pages instead of re-downloading unchanged ones.
+
+### When the site changes
+
+The page patterns live in the `RULES` table at the top of
+`tools/update_data.py` (one line per expansion/game version). A new expansion
+or a renamed URL scheme means adding or editing a line there. The run log
+prints `mats / ranges / steps` per guide, so a guide that suddenly parses to
+zero is easy to spot.
+
+## Known limits
+
+- Gathering guides (Mining, Herbalism, Skinning, Fishing) are mostly routes
+  and maps; the addon shows their skill brackets and sends you to the site.
+- A few guides with unusual layouts parse only partly. The link to the full
+  guide is always there.

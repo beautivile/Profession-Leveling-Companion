@@ -1,0 +1,57 @@
+name: Update guide data
+
+# Refreshes WoWProfessions/Data/*.lua from https://www.wow-professions.com
+# once a day and commits the result only when the guide data actually changed.
+# All guide data belongs to WoW-Professions.com; this repo is only a conduit.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # daily, 06:17 UTC (off the hour to avoid the busy slot)
+  workflow_dispatch:        # "Run workflow" button for manual runs
+    inputs:
+      allow_shrink:
+        description: "Accept a data file that lost more than 30% of its entries"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Cached pages let the updater send If-None-Match / If-Modified-Since
+      # instead of downloading every guide again.
+      - name: Restore page cache
+        uses: actions/cache@v4
+        with:
+          path: tools/.cache
+          key: page-cache-${{ github.run_id }}
+          restore-keys: page-cache-
+
+      - name: Run updater
+        run: python tools/update_data.py --delay 1 ${{ inputs.allow_shrink && '--allow-shrink' || '' }}
+
+      - name: Commit changes
+        run: |
+          if [ -z "$(git status --porcelain -- WoWProfessions)" ]; then
+            echo "No data changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add WoWProfessions
+          git commit -m "Update guide data from WoW-Professions.com ($(date -u +%F))"
+          git push
