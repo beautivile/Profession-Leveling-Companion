@@ -76,6 +76,9 @@ ns.data = {
           {n=24, t="i", id=72095, name="Trillium Bar", note="(Daily CD)"},
           {n=12, t="i", id=72095, name="Trillium Bar", note=", 12x Spirit of Harmony (without CD)"},
         },
+        recipes = {
+          {n=0, t="i", id=22907, name="Recipe: Super Mana Potion", src="Buy Recipe: Super Mana Potion (BoP) from Daga Ramba or Haalrun."},
+        },
         sections = {
           { range="1 - 58", steps = {
             {n=60, t="i", id=118, name="Minor Healing Potion", mats="60 Peacebloom, 60 Silverleaf"},
@@ -108,8 +111,8 @@ ns.data = {
           { range="185 - 205", steps = {
             {n=30, t="s", id=3448, name="Lesser Invisibility Potion", mats="30 Fadeleaf, 30 Wild Steelbloom"},
             {n=25, t="s", id=7259, name="Nature Protection Potion", mats="25 Liferoot, 25 Stranglekelp", label="Alternatives"},
-          }, refs = {
-            {n=0, t="i", id=6057, name="Recipe: Nature Protection Potion"},
+          }, recipes = {
+            {n=0, t="i", id=6057, name="Recipe: Nature Protection Potion", src="Recipe: Nature Protection Potion is sold by these vendors. It's a limited supply item, so it can take a while to respawn when sold out."},
           } },
           { range="205 - 215", steps = {
             {n=10, t="s", id=11448, name="Greater Mana Potion", mats="10 Khadgar's Whisker, 10 Goldthorn"},
@@ -152,8 +155,8 @@ ns.data = {
           } },
           { range="340 - 350", steps = {
             {n=10, t="s", id=28555, name="Super Mana Potion", mats="20 Dreaming Glory, 10 Felweed"},
-          }, refs = {
-            {n=0, t="i", id=22907, name="Recipe: Super Mana Potion"},
+          }, recipes = {
+            {n=0, t="i", id=22907, name="Recipe: Super Mana Potion", src="Recipe: Super Mana Potion is sold by Daga Ramba and Haalrun."},
           } },
           { range="350 - 360", steps = {
             {n=10, t="s", id=53838, name="Resurgent Healing Potion", mats="20 Goldclover"},
@@ -320,16 +323,16 @@ ns.data = {
           } },
           { range="190 - 200", steps = {
             {n=10, t="s", id=7223, name="Golden Scale Bracers", mats="50 Steel Bar, 20 Heavy Grinding Stone"},
-          }, refs = {
-            {n=0, t="i", id=7989, name="Plans: Mithril Spurs"},
+          }, recipes = {
+            {n=0, t="i", id=7989, name="Plans: Mithril Spurs", src="Buy Plans: Mithril Spurs from the Auction House if you can find it cheap. Unfortunately, it's often snatched up and reposted for ridiculous prices."},
           } },
           { range="200 - 207", steps = {
             {n=10, t="s", id=9920, name="Solid Grinding Stone", mats="40 Solid Stone"},
           } },
           { range="207 - 210", steps = {
             {n=10, t="s", id=9918, name="Solid Sharpening Stone", mats="10 Solid Stone"},
-          }, refs = {
-            {n=0, t="i", id=7989, name="Plans: Mithril Spurs"},
+          }, recipes = {
+            {n=0, t="i", id=7989, name="Plans: Mithril Spurs", src="If you were able to get the Plans: Mithril Spurs, buy another 135 Solid Stone and make 45 Solid Grinding Stones instead of the Sharpening Stone."},
           } },
           { range="210 - 225", steps = {
             {n=15, t="s", id=9928, name="Heavy Mithril Gauntlet", mats="90 Mithril Bar, 60 Mageweave Cloth"},
@@ -340,8 +343,8 @@ ns.data = {
           { range="235 - 250", steps = {
             {n=15, t="s", id=9961, name="Mithril Coif", mats="150 Mithril Bar, 90 Mageweave Cloth"},
             {n=15, t="s", id=9964, name="Mithril Spurs", mats="60 Mithril Bar, 45 Solid Grinding Stone"},
-          }, refs = {
-            {n=0, t="i", id=7989, name="Plans: Mithril Spurs"},
+          }, recipes = {
+            {n=0, t="i", id=7989, name="Plans: Mithril Spurs", src="If you have the Plans: Mithril Spurs don't accidentally start making Mithril Coif."},
           } },
           { range="250 - 260", steps = {
             {n=20, t="i", id=12404, name="Dense Sharpening Stone", mats="20 Dense Stone"},
@@ -379,9 +382,8 @@ ns.data = {
             {n=45, t="s", id=29728, name="Lesser Ward of Shielding", mats="45 Adamantite Bar"},
             {n=12, t="s", id=29569, name="Adamantite Dagger", mats="84x Adamantite Bar, 24x Knothide Leather"},
             {n=12, t="s", id=29568, name="Adamantite Cleaver", mats="96x Adamantite Bar"},
-          }, refs = {
-            {n=0, t="i", id=23592, name="Plans: Adamantite Dagger"},
-            {n=0, t="i", id=23591, name="Plans: Adamantite Cleaver"},
+          }, recipes = {
+            {n=0, t="i", id=23592, name="Plans: Adamantite Dagger", src="If you can't get the recipe, you can instead buy Plans: Adamantite Dagger or Plans: Adamantite Cleaver from Aaron Hollman in Shattrath City. They are also sold by these NPCs: Arras, Eriden."},
           } },
           { range="350 - 360", steps = {
             {n=10, t="s", id=52569, name="Cobalt Boots", mats="40 Cobalt Bar"},
@@ -562,6 +564,11 @@ ns.data = {
           {n=93, t="i", id=74249, name="Spirit Dust"},
           {n=37, t="i", id=74250, name="Mysterious Essence"},
         },
+        recipes = {
+          {n=0, t="i", id=11039, name="Formula: Enchant Cloak - Minor Agility", src="Formula: Enchant Cloak - Minor Agility (110) Formula: Enchant Bracer - Lesser Strength (140) - Kulwia (Stonetalon Mountains) Dalria (Ashenvale)"},
+          {n=0, t="i", id=16217, name="Formula: Enchant Shield - Greater Stamina", src="Formula: Enchant Shield - Greater Stamina (265) This is BoP - Daniel Bartlett (Undercity) Mythrin'dir (Darnassus)"},
+          {n=0, t="i", id=22563, name="Formula: Superior Wizard Oil", src="Buy Formula: Superior Wizard Oil from Madame Ruby in Shattrath City."},
+        },
         sections = {
           { range="1 - 50", steps = {
           }, refs = {
@@ -590,9 +597,8 @@ ns.data = {
             {n=25, t="s", id=13419, name="Enchant Cloak - Minor Agility", mats="25x Lesser Astral Essence"},
             {n=28, t="s", id=7745, name="Enchant 2H Weapon - Minor Impact", mats="112x Strange Dust, 28x Small Glimmering Shard", label="Alternatives"},
             {n=30, t="s", id=13378, name="Enchant Shield - Minor Stamina", mats="30x Lesser Astral Essence, 60x Strange Dust", label="Alternatives"},
-          }, refs = {
-            {n=0, t="i", id=11101, name="Formula: Enchant Bracer - Lesser Strength"},
-            {n=0, t="i", id=11039, name="Formula: Enchant Cloak - Minor Agility"},
+          }, recipes = {
+            {n=0, t="i", id=11101, name="Formula: Enchant Bracer - Lesser Strength", src="Buy these two recipes: Formula: Enchant Bracer - Lesser Strength and Formula: Enchant Cloak - Minor Agility from Kulwia (Horde) in Stonetalon Mountains, or from Dalria (Alliance) in Ashenvale."},
           } },
           { range="135 - 155", steps = {
             {n=20, t="s", id=13501, name="Enchant Bracer - Lesser Stamina", mats="40 Soul Dust"},
@@ -602,8 +608,8 @@ ns.data = {
             {n=5, t="s", id=13635, name="Enchant Cloak - Defense", mats="5 Small Glowing Shard, 15 Soul Dust"},
             {n=21, t="s", id=13640, name="Enchant Chest - Greater Health", mats="63 Soul Dust"},
             {n=4, t="s", id=13644, name="Enchant Boots - Lesser Stamina", mats="16 Soul Dust"},
-          }, refs = {
-            {n=0, t="i", id=11101, name="Formula: Enchant Bracer - Lesser Strength"},
+          }, recipes = {
+            {n=0, t="i", id=11101, name="Formula: Enchant Bracer - Lesser Strength", src="Learn Formula: Enchant Bracer - Lesser Strength"},
           } },
           { range="185 - 220", steps = {
             {n=45, t="s", id=13661, name="Enchant Bracer: Strength", mats="45 Vision Dust"},
@@ -623,9 +629,8 @@ ns.data = {
           { range="250 - 265", steps = {
             {n=17, t="s", id=13939, name="Enchant Bracer - Greater Strength", mats="34x Dream Dust, 17x Greater Nether Essence"},
             {n=17, t="s", id=25127, name="Lesser Mana Oil", mats="51 Dream Dust, 34 Purple Lotus, 17 Crystal Vial"},
-          }, refs = {
-            {n=0, t="i", id=20754, name="Formula: Lesser Mana Oil"},
-            {n=0, t="i", id=3371, name="Crystal Vial"},
+          }, recipes = {
+            {n=0, t="i", id=20754, name="Formula: Lesser Mana Oil", src="Kania sells the Formula: Lesser Mana Oil in Silithus. She is upstairs in the Inn. Crystal Vial is sold by Trade Supply vendors."},
           } },
           { range="265 - 290", steps = {
             {n=27, t="s", id=20017, name="Enchant Shield: Greater Stamina", mats="135 Dream Dust"},
@@ -653,8 +658,8 @@ ns.data = {
             {n=0, t="s", id=28877, name="Arcane Affinity"},
             {n=0, t="i", id=22449, name="Large Prismatic Shard"},
             {n=0, t="i", id=22448, name="Small Prismatic Shard"},
-            {n=0, t="i", id=22565, name="Formula: Large Prismatic Shard"},
-            {n=0, t="s", id=42615, name="Small Prismatic Shard"},
+          }, recipes = {
+            {n=0, t="i", id=22565, name="Formula: Large Prismatic Shard", src="The Formula: Large Prismatic Shard is sold by these NPCs, and the Small Prismatic Shard recipe is taught by your trainer."},
           } },
           { range="340 - 350", steps = {
             {n=13, t="s", id=28019, name="Superior Wizard Oil", mats="39 Arcane Dust, 13 Nightmare Vine, 13 Crystal Vial"},
@@ -844,8 +849,8 @@ ns.data = {
           } },
           { range="335 - 350", steps = {
             {n=40, t="s", id=30341, name="White Smoke Flare", mats="40x Elemental Blasting Powder, 40x Netherweave Cloth"},
-          }, refs = {
-            {n=0, t="i", id=23811, name="Schematic: White Smoke Flare"},
+          }, recipes = {
+            {n=0, t="i", id=23811, name="Schematic: White Smoke Flare", src="The Schematic: White Smoke Flare recipe is sold by these vendors"},
           } },
           { range="350 - 375", steps = {
             {n=30, t="s", id=56349, name="Handful of Cobalt Bolts", mats="60 Cobalt Bar"},
@@ -1018,6 +1023,10 @@ ns.data = {
       { prof="Fishing", title="MoP Classic Fishing Leveling Guide & Overview",
         url="https://www.wow-professions.com/mop/fishing-leveling-guide-and-overview",
         shopping = {
+        },
+        recipes = {
+          {n=0, t="i", id=85505, name="Recipe: Krasarang Fritters", src="Friendly - Recipe: Krasarang Fritters - 5g"},
+          {n=0, t="i", id=85502, name="Recipe: Viseclaw Soup", src="Friendly - Recipe: Viseclaw Soup - 5g"},
         },
         sections = {
         },
@@ -1244,8 +1253,8 @@ ns.data = {
           } },
           { range="494 - 500", steps = {
             {n=2, t="s", id=112463, name="Glyph of Flying Serpent Kick", mats="6x Ink of the Sea"},
-          }, refs = {
-            {n=0, t="i", id=65649, name="Technique: Origami Slime"},
+          }, recipes = {
+            {n=0, t="i", id=65649, name="Technique: Origami Slime", src="First, go to Vashj'ir – Kelp'thar Forest and kill any mobs until you get Technique: Origami Slime (zone drop). The drop rate is pretty high, so don’t get confused by Wowhead data."},
             {n=0, t="i", id=65650, name="Technique: Origami Rock"},
           } },
           { range="502 - 540", steps = {
@@ -1332,6 +1341,7 @@ ns.data = {
             {n=0, t="s", id=25339, name="Amulet of the Moon"},
             {n=0, t="i", id=1705, name="Lesser Moonstone"},
             {n=0, t="i", id=1206, name="Moss Agate"},
+          }, recipes = {
             {n=0, t="i", id=20854, name="Design: Amulet of the Moon"},
           } },
           { range="150 - 180", steps = {
@@ -1512,8 +1522,8 @@ ns.data = {
           { range="150 - 155", steps = {
             {n=7, t="s", id=20649, name="Heavy Leather", mats="35 Medium Leather"},
             {n=7, t="s", id=23190, name="Heavy Leather Ball", mats="14 Heavy Leather, 7 Fine Thread"},
-          }, refs = {
-            {n=0, t="i", id=18731, name="Pattern: Heavy Leather Ball"},
+          }, recipes = {
+            {n=0, t="i", id=18731, name="Pattern: Heavy Leather Ball", src="Pattern: Heavy Leather Ball is sold by Bombus Finespindle in Ironforge and by Tamar in Orgrimmar."},
           } },
           { range="155 - 200", steps = {
           }, refs = {
@@ -1541,9 +1551,10 @@ ns.data = {
           { range="180 - 190", steps = {
             {n=10, t="s", id=7149, name="Barbaric Leggings", mats="100x Heavy Leather, 20x Fine Thread, 10x Moss Agate"},
           }, refs = {
-            {n=0, t="i", id=5973, name="Pattern: Barbaric Leggings"},
             {n=0, t="i", id=1206, name="Moss Agate"},
             {n=0, t="i", id=4234, name="Heavy Leather"},
+          }, recipes = {
+            {n=0, t="i", id=5973, name="Pattern: Barbaric Leggings", src="Pattern: Barbaric Leggings is sold by these NPCs."},
           } },
           { range="185 - 200", steps = {
             {n=15, t="s", id=9201, name="Dusky Bracers", mats="240x Heavy Leather, 15x Black Dye, 30x Silken Thread"},
@@ -1886,14 +1897,14 @@ ns.data = {
           } },
           { range="325 - 331", steps = {
             {n=6, t="s", id=26747, name="Bolt of Imbued Netherweave", mats="18 Bolt of Netherweave, 12 Arcane Dust"},
-          }, refs = {
+          }, recipes = {
             {n=0, t="i", id=21892, name="Pattern: Bolt of Imbued Netherweave"},
             {n=0, t="i", id=21897, name="Pattern: Netherweave Tunic"},
           } },
           { range="331 - 336", steps = {
             {n=5, t="s", id=26771, name="Netherweave Pants", mats="30 Bolt of Netherweave, 5 Rune Thread"},
-          }, refs = {
-            {n=0, t="i", id=21897, name="Pattern: Netherweave Tunic"},
+          }, recipes = {
+            {n=0, t="i", id=21897, name="Pattern: Netherweave Tunic", src="This recipe is taught by your trainer, so you'll need to return to them. Just make sure to buy Pattern: Netherweave Tunic before you leave Shattrath City."},
           } },
           { range="336 - 346", steps = {
             {n=10, t="s", id=26772, name="Netherweave Boots", mats="60 Bolt of Netherweave, 20 Knothide Leather, 10 Rune Thread"},
@@ -1977,9 +1988,9 @@ ns.data = {
           { range="555 - 600", steps = {
             {n=23, t="s", id=125536, name="Contender's Silk Cuffs", mats="69x Bolt of Windwool Cloth"},
           }, refs = {
-            {n=0, t="i", id=86365, name="Pattern: Contender's Satin Cuffs"},
-            {n=0, t="i", id=86357, name="Pattern: Contender's Silk Cuffs"},
             {n=0, t="i", id=76061, name="Spirit of Harmony"},
+          }, recipes = {
+            {n=0, t="i", id=86365, name="Pattern: Contender's Satin Cuffs", src="Buy Pattern: Contender's Satin Cuffs or Pattern: Contender's Silk Cuffs from Esha the Loommaiden in Shrine of Two Moon, or from Raishen the Needle in Shrine of Seven Stars."},
           } },
         },
       },

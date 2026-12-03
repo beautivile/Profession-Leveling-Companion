@@ -5,6 +5,7 @@
 ## X-Website: https://www.wow-professions.com
 ## X-Data-Source: https://www.wow-professions.com
 ## X-Credits: All guide data by WoW-Professions.com
+## OptionalDeps: TomTom
 ## SavedVariables: WoWProfessionsDB
 ## AddonCompartmentFunc: WoWProfessions_OnAddonCompartmentClick
 ## IconTexture: Interface\Icons\INV_Misc_Book_09

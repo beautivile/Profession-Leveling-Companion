@@ -68,6 +68,31 @@ function ns.ItemCount(id)
     return 0
 end
 
+-- ---------------------------------------------------------------- waypoints
+-- list = { {m = uiMapID, x = 0-100, y = 0-100, name = "NPC"}, ... }
+-- Uses TomTom when installed, otherwise the built-in map pin where the client
+-- has one, otherwise just prints the coordinates.
+function ns.SetWaypoints(list)
+    for i, w in ipairs(list) do
+        local where = ("%s (%.1f, %.1f)"):format(w.name, w.x, w.y)
+        if TomTom and TomTom.AddWaypoint then
+            TomTom:AddWaypoint(w.m, w.x / 100, w.y / 100, {
+                title = w.name, from = "WoW-Professions Guides", persistent = false,
+            })
+            ns.Print("TomTom waypoint set: " .. where)
+        elseif i == 1 and C_Map and C_Map.SetUserWaypoint and UiMapPoint
+            and (not C_Map.CanSetUserWaypointOnMap or C_Map.CanSetUserWaypointOnMap(w.m)) then
+            C_Map.SetUserWaypoint(UiMapPoint.CreateFromCoordinates(w.m, w.x / 100, w.y / 100))
+            if C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint then
+                C_SuperTrack.SetSuperTrackedUserWaypoint(true)
+            end
+            ns.Print("Map pin set: " .. where)
+        else
+            ns.Print(where .. " - install the TomTom addon to get a waypoint arrow.")
+        end
+    end
+end
+
 -- ---------------------------------------------------------------- commands
 local function About()
     ns.Print(("%s data for %s (game %s, interface %d)."):format(

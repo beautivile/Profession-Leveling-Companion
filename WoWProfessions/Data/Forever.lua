@@ -42,6 +42,12 @@ ns.data = {
           {n=80, t="i", id=3372, name="Leaded Vial", note="(vendor)", label="225 - 300"},
           {n=75, t="i", id=8925, name="Crystal Vial", note="(vendor)", label="225 - 300"},
         },
+        recipes = {
+          {n=0, t="i", id=6057, name="Recipe: Nature Protection Potion", src="Recipe: Nature Protection Potion (190) - (Binds when picked up) If you are below level 35, buy it from Glyx Brewright in Booty Bay instead - 20 - Tanaris: Alchemist Pestlezugg", way={{m=1434, x=28.1, y=78, name="Glyx Brewright"}, {m=1446, x=50.9, y=27, name="Alchemist Pestlezugg"}}},
+          {n=0, t="i", id=9303, name="Recipe: Philosopher's Stone", src="Recipe: Philosopher's Stone (225) You only need it for the transmutes, not for leveling - 80"},
+          {n=0, t="i", id=12958, name="Recipe: Transmute Arcanite", src="Recipe: Transmute Arcanite (275) Not for leveling, but I highly recommend it once you are level 35, because an Arcanite Bar is worth a lot more than its materials - 5"},
+          {n=0, t="i", id=13478, name="Recipe: Elixir of Superior Defense", src="Recipe: Elixir of Superior Defense (265) Teaches the Elixir of Greater Defense - 1 30 - Orgrimmar: Kor'geld Ironforge: Soolie Berryfizz", way={{m=1454, x=55.9, y=33.6, name="Kor'geld"}, {m=1455, x=66.5, y=55, name="Soolie Berryfizz"}}},
+        },
         sections = {
           { range="1 - 11", steps = {
             {n=10, t="s", id=1245250, name="Elixir of Minor Force", mats="10 Silverleaf, 10 Empty Vial"},
@@ -55,8 +61,8 @@ ns.data = {
           { range="70 - 90", steps = {
             {n=23, t="s", id=2334, name="Elixir of Minor Fortitude", mats="46 Earthroot, 23 Peacebloom, 23 Empty Vial"},
             {n=20, t="s", id=6617, name="Rage Potion", mats="20 Sharp Claw, 20 Briarthorn, 20 Empty Vial.", label="Alternative recipe"},
-          }, refs = {
-            {n=0, t="i", id=5640, name="Recipe: Rage Potion"},
+          }, recipes = {
+            {n=0, t="i", id=5640, name="Recipe: Rage Potion", way={{m=1454, x=46, y=45.9, name="Hagrus"}, {m=1413, x=61.9, y=38.7, name="Ranik"}, {m=1432, x=82.6, y=63.3, name="Xandar Goodbeard"}}},
           } },
           { range="90 - 120", steps = {
             {n=30, t="s", id=3171, name="Elixir of Wisdom", mats="30 Mageroyal, 60 Briarthorn, 30 Empty Vial"},
@@ -72,12 +78,11 @@ ns.data = {
           } },
           { range="166 - 195", steps = {
             {n=35, t="s", id=3452, name="Mana Potion", mats="35 Stranglekelp, 35 Kingsblood, 35 Leaded Vial"},
-          }, refs = {
-            {n=0, t="i", id=6057, name="Recipe: Nature Protection Potion"},
-            {n=0, t="i", id=9303, name="Recipe: Philosopher's Stone"},
-            {n=0, t="i", id=12958, name="Recipe: Transmute Arcanite"},
-            {n=0, t="i", id=9304, name="Recipe: Transmute Iron to Gold"},
-            {n=0, t="i", id=9305, name="Recipe: Transmute Mithril to Truesilver"},
+          }, recipes = {
+            {n=0, t="i", id=6057, name="Recipe: Nature Protection Potion", src="Recipe: Nature Protection Potion - 20 (for the 195-225 step)"},
+            {n=0, t="i", id=9303, name="Recipe: Philosopher's Stone", src="Recipe: Philosopher's Stone - 80 (you need the stone for every transmute)"},
+            {n=0, t="i", id=12958, name="Recipe: Transmute Arcanite", src="Recipe: Transmute Arcanite - 5 (you can learn it at 275)"},
+            {n=0, t="i", id=9304, name="Recipe: Transmute Iron to Gold", src="Pestlezugg also sells Recipe: Transmute Iron to Gold and Recipe: Transmute Mithril to Truesilver. They are not that great, but you can level with them as an alternative (see 225-235)."},
           } },
           { range="195 - 225", steps = {
             {n=36, t="s", id=7259, name="Nature Protection Potion", mats="36 Liferoot, 36 Stranglekelp, 36 Leaded Vial"},
@@ -86,9 +91,10 @@ ns.data = {
             {n=31, t="s", id=7259, name="Nature Protection Potion", mats="31 Liferoot, 31 Stranglekelp, 31 Leaded Vial"},
             {n=1, t="s", id=11459, name="Philosopher's Stone", mats="4 Iron Bar, 1 Black Vitriol, 4 Purple Lotus, 4 Firebloom"},
           }, refs = {
-            {n=0, t="i", id=9303, name="Recipe: Philosopher's Stone"},
             {n=0, t="s", id=11479, name="Transmute: Iron to Gold"},
             {n=0, t="s", id=11480, name="Transmute: Mithril to Truesilver"},
+          }, recipes = {
+            {n=0, t="i", id=9303, name="Recipe: Philosopher's Stone", src="If you didn't buy Recipe: Philosopher's Stone at 195, it's sold by Alchemist Pestlezugg in Tanaris (see Transmute: Arcanite).", way={{m=1446, x=50.9, y=27, name="Alchemist Pestlezugg"}}},
           } },
           { range="235 - 250", steps = {
             {n=15, t="s", id=11465, name="Elixir of Greater Intellect", mats="15 Blindweed, 15 Khadgar's Whisker, 15 Crystal Vial"},
@@ -104,10 +110,10 @@ ns.data = {
           { range="265 - 300", steps = {
             {n=44, t="s", id=17554, name="Elixir of Greater Defense", mats="88 Stonescale Oil, 44 Sungrass, 44 Crystal Vial"},
             {n=55, t="s", id=17553, name="Superior Mana Potion", mats="110 Sungrass, 110 Blindweed, 55 Crystal Vial.", label="Alternative recipe"},
-          }, refs = {
-            {n=0, t="i", id=13478, name="Recipe: Elixir of Superior Defense"},
-            {n=0, t="i", id=12958, name="Recipe: Transmute Arcanite"},
-            {n=0, t="i", id=13477, name="Recipe: Superior Mana Potion"},
+          }, recipes = {
+            {n=0, t="i", id=13478, name="Recipe: Elixir of Superior Defense", src="Recipe: Elixir of Superior Defense is sold by Kor'geld in Orgrimmar and Soolie Berryfizz in Ironforge. For some reason the recipe has a different name, but it teaches the Elixir of Greater Defense (probably a bug).", way={{m=1454, x=55.9, y=33.6, name="Kor'geld"}, {m=1455, x=66.5, y=55, name="Soolie Berryfizz"}}},
+            {n=0, t="i", id=12958, name="Recipe: Transmute Arcanite", src="If you bought Recipe: Transmute Arcanite in Tanaris, learn it when you reach 275."},
+            {n=0, t="i", id=13477, name="Recipe: Superior Mana Potion", src="Recipe: Superior Mana Potion is sold by Algernon in Undercity and Ulthir in Darnassus.", way={{m=1458, x=51.8, y=74.5, name="Algernon"}, {m=1457, x=56, y=24.5, name="Ulthir"}}},
           } },
         },
       },
@@ -139,6 +145,9 @@ ns.data = {
           {n=9, t="i", id=7971, name="Black Pearl", label="210 - 245"},
           {n=36, t="i", id=1210, name="Shadowgem", label="210 - 245"},
           {n=28, t="i", id=7912, name="Solid Stone", label="210 - 245"},
+        },
+        recipes = {
+          {n=0, t="i", id=7989, name="Plans: Mithril Spurs"},
         },
         sections = {
           { range="1 - 75", steps = {
@@ -184,8 +193,8 @@ ns.data = {
           } },
           { range="175 - 180", steps = {
             {n=8, t="s", id=9920, name="Solid Grinding Stone", mats="32 Solid Stone"},
-          }, refs = {
-            {n=0, t="i", id=7989, name="Plans: Mithril Spurs"},
+          }, recipes = {
+            {n=0, t="i", id=7989, name="Plans: Mithril Spurs", src="If you already have the Plans: Mithril Spurs, you can make all the Solid Grinding Stones for the spurs here. You will need 129 in total (516 Solid Stone). They take you to 185, so you can skip the next step."},
           } },
           { range="180 - 185", steps = {
             {n=28, t="s", id=9918, name="Solid Sharpening Stone", mats="28 Solid Stone"},
@@ -201,7 +210,7 @@ ns.data = {
             {n=17, t="s", id=9931, name="Mithril Plate Pants", mats="204 Mithril Bar"},
           } },
           { range="210 - 300", steps = {
-          }, refs = {
+          }, recipes = {
             {n=0, t="i", id=7989, name="Plans: Mithril Spurs"},
           } },
           { range="210 - 215", steps = {
@@ -227,15 +236,15 @@ ns.data = {
           } },
           { range="235 - 245", steps = {
             {n=28, t="s", id=9964, name="Mithril Spurs", mats="112 Mithril Bar, 84 Solid Grinding Stone"},
-          }, refs = {
-            {n=0, t="i", id=251438, name="Plans: Blessed Plate Pauldrons"},
-            {n=0, t="i", id=251439, name="Plans: Blessed Plate Boots"},
-            {n=0, t="i", id=251440, name="Plans: Blessed Plate Gauntlet"},
-            {n=0, t="i", id=251442, name="Plans: Blessed Plate Bracers"},
-            {n=0, t="i", id=251443, name="Plans: Blessed Plate Leggings"},
-            {n=0, t="i", id=251444, name="Plans: Blessed Plate Belt"},
-            {n=0, t="i", id=251445, name="Plans: Blessed Plate Helm"},
-            {n=0, t="i", id=251446, name="Plans: Blessed Plate Chest"},
+          }, recipes = {
+            {n=0, t="i", id=251438, name="Plans: Blessed Plate Pauldrons", src="Plans: Blessed Plate Pauldrons - 240-280 - Highborne Lichling in Azshara"},
+            {n=0, t="i", id=251439, name="Plans: Blessed Plate Boots", src="Plans: Blessed Plate Boots - 240-280 - Dark Iron Lookout in Searing Gorge"},
+            {n=0, t="i", id=251440, name="Plans: Blessed Plate Gauntlet", src="Plans: Blessed Plate Gauntlet - 245-285 - Deadwood Pathfinder in Felwood"},
+            {n=0, t="i", id=251442, name="Plans: Blessed Plate Bracers", src="Plans: Blessed Plate Bracers - 255-295 - Jadefire Betrayer in Felwood"},
+            {n=0, t="i", id=251443, name="Plans: Blessed Plate Leggings", src="Plans: Blessed Plate Leggings - 270-300 - Raging Owlbeast in Winterspring"},
+            {n=0, t="i", id=251444, name="Plans: Blessed Plate Belt", src="Plans: Blessed Plate Belt - 270-300 - Plaguebat in Eastern Plaguelands"},
+            {n=0, t="i", id=251445, name="Plans: Blessed Plate Helm", src="Plans: Blessed Plate Helm - 275-300 - Scarlet Paladin in Western Plaguelands"},
+            {n=0, t="i", id=251446, name="Plans: Blessed Plate Chest", src="Plans: Blessed Plate Chest - 280-300 - Wormwing Windwitch, Wormwing Harpy, Wormwing Ambusher and Zarrat Wormwing in Mount Hyjal"},
           } },
           { range="245 - 255", steps = {
             {n=21, t="s", id=10005, name="Dazzling Mithril Rapier"},
@@ -246,11 +255,11 @@ ns.data = {
             {n=144, t="i", id=12359, name="Thorium Bar", mats=", 48 Blue Power Crystal"},
             {n=16, t="s", id=16643, name="Thorium Belt"},
             {n=192, t="i", id=12359, name="Thorium Bar", mats=", 64 Red Power Crystal"},
-          }, refs = {
-            {n=0, t="i", id=7993, name="Plans: Dazzling Mithril Rapier"},
-            {n=0, t="i", id=8028, name="Plans: Runed Mithril Hammer"},
-            {n=0, t="i", id=12684, name="Plans: Thorium Bracers"},
-            {n=0, t="i", id=12683, name="Plans: Thorium Belt"},
+          }, recipes = {
+            {n=0, t="i", id=7993, name="Plans: Dazzling Mithril Rapier", src="Plans: Dazzling Mithril Rapier - 21x Dazzling Mithril Rapier - 294 Mithril Bar, 21 Aquamarine, 42 Lesser Moonstone, 42 Moss Agate, 21 Solid Grinding Stone, 42 Mageweave Cloth"},
+            {n=0, t="i", id=8028, name="Plans: Runed Mithril Hammer", src="Plans: Runed Mithril Hammer - 15x Runed Mithril Hammer - 270 Mithril Bar, 30 Core of Earth, 15 Solid Grinding Stone, 60 Thick Leather"},
+            {n=0, t="i", id=12684, name="Plans: Thorium Bracers", src="Plans: Thorium Bracers - 12x Thorium Bracers - 144 Thorium Bar, 48 Blue Power Crystal"},
+            {n=0, t="i", id=12683, name="Plans: Thorium Belt", src="Plans: Thorium Belt - 16x Thorium Belt - 192 Thorium Bar, 64 Red Power Crystal"},
           } },
           { range="255 - 270", steps = {
             {n=17, t="s", id=16649, name="Imperial Plate Bracers", mats="340 Thorium Bar, 17 Star Ruby"},
@@ -260,9 +269,8 @@ ns.data = {
           } },
           { range="245 - 270", steps = {
             {n=27, t="s", id=16649, name="Imperial Plate Bracers", mats="540 Thorium Bar, 27 Star Ruby"},
-          }, refs = {
-            {n=0, t="s", id=1252300, name="Officer's Gloves"},
-            {n=0, t="i", id=251403, name="Plans: Officer's Gloves"},
+          }, recipes = {
+            {n=0, t="i", id=251403, name="Plans: Officer's Gloves", src="The Officer's Gloves are usually cheaper than the bracers, but only from 250 to 255. The Plans: Officer's Gloves bind when picked up and drop in dungeons, so make them only if you already have the plans."},
           } },
           { range="270 - 300", steps = {
             {n=22, t="s", id=16656, name="Radiant Boots", sub="270 - 290", mats="308 Thorium Bar, 88 Heart of Fire", label="Radiant Boots and Radiant Leggings"},
@@ -279,10 +287,9 @@ ns.data = {
             {n=40, t="i", id=7910, name="Star Ruby", label="Imperial Plate Boots and Leggings"},
             {n=20, t="i", id=7909, name="Aquamarine", label="Imperial Plate Boots and Leggings"},
             {n=10, t="s", id=16730, name="Imperial Plate Leggings", sub="290 - 300", mats="440 Thorium Bar, 20 Star Ruby", label="Imperial Plate Boots and Leggings"},
-          }, refs = {
-            {n=0, t="i", id=12697, name="Plans: Radiant Boots"},
-            {n=0, t="i", id=12713, name="Plans: Radiant Leggings"},
-            {n=0, t="i", id=12704, name="Plans: Thorium Leggings"},
+          }, recipes = {
+            {n=0, t="i", id=12697, name="Plans: Radiant Boots", src="If you can buy the Plans: Radiant Boots and the Plans: Radiant Leggings, make these"},
+            {n=0, t="i", id=12704, name="Plans: Thorium Leggings", src="If you can only buy the Plans: Thorium Leggings, make these. You learn them at 275, so make a few more Imperial Plate Bracers first. Most players need 8 or fewer, but you might need up to 11, so stop when you reach 275"},
           } },
         },
       },
@@ -305,6 +312,15 @@ ns.data = {
           {n=18, t="i", id=13759, name="Raw Nightfin Snapper", label="225 - 300"},
           {n=18, t="i", id=159, name="Refreshing Spring Water", note="(vendor)", label="225 - 300"},
         },
+        recipes = {
+          {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish", src="Recipe: Brilliant Smallfish (1) - 40 - Thunder Bluff: Sewa Mistrunner and Naal Mistrunner Undercity: Lizbeth Cromwell and Ronald Burch", way={{m=1456, x=56.1, y=46.9, name="Sewa Mistrunner"}, {m=1456, x=51.4, y=52.7, name="Naal Mistrunner"}, {m=1458, x=81.2, y=30.5, name="Lizbeth Cromwell"}, {m=1458, x=62.1, y=43.2, name="Ronald Burch"}}},
+          {n=0, t="i", id=6328, name="Recipe: Longjaw Mud Snapper", src="Recipe: Longjaw Mud Snapper (50) - 4"},
+          {n=0, t="i", id=6330, name="Recipe: Bristle Whisker Catfish", src="Recipe: Bristle Whisker Catfish (100) - 12"},
+          {n=0, t="i", id=12228, name="Recipe: Roast Raptor", src="Recipe: Roast Raptor (175) - (Binds when picked up) - 50 - Arathi Highlands: Keena Dustwallow Marsh: Ogg'marr Stranglethorn Vale: Nerrist", way={{m=1417, x=74, y=32.8, name="Keena"}, {m=1445, x=36.7, y=31, name="Ogg'marr"}, {m=1434, x=32.7, y=29.2, name="Nerrist"}}},
+          {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish", src="Recipe: Brilliant Smallfish (1) - 40 - Stormwind City: Catherine Leland", way={{m=1453, x=55, y=69.6, name="Catherine Leland"}}},
+          {n=0, t="i", id=6368, name="Recipe: Rainbow Fin Albacore", src="Recipe: Rainbow Fin Albacore (50) - 4"},
+          {n=0, t="i", id=12228, name="Recipe: Roast Raptor", src="Recipe: Roast Raptor (175) - (Binds when picked up) - 50 - Arathi Highlands: Hammon Karwn Dustwallow Marsh: Helenia Olden", way={{m=1417, x=46.3, y=47.4, name="Hammon Karwn"}, {m=1445, x=66.4, y=51.4, name="Helenia Olden"}}},
+        },
         sections = {
           { range="1 - 50", steps = {
             {n=55, t="s", id=7751, name="Brilliant Smallfish"},
@@ -320,8 +336,8 @@ ns.data = {
           } },
           { range="100 - 150", steps = {
             {n=53, t="s", id=7755, name="Bristle Whisker Catfish", mats="53 Raw Bristle Whisker Catfish"},
-          }, refs = {
-            {n=0, t="i", id=6330, name="Recipe: Bristle Whisker Catfish"},
+          }, recipes = {
+            {n=0, t="i", id=6330, name="Recipe: Bristle Whisker Catfish", src="Recipe: Bristle Whisker Catfish is sold by these vendors"},
           } },
           { range="150 - 225", steps = {
           }, refs = {
@@ -343,8 +359,8 @@ ns.data = {
             {n=0, t="i", id=12207, name="Giant Egg"},
             {n=0, t="i", id=7974, name="Zesty Clam Meat"},
             {n=0, t="i", id=8932, name="Alterac Swiss"},
-            {n=0, t="i", id=13939, name="Recipe: Spotted Yellowtail"},
-            {n=0, t="i", id=13945, name="Recipe: Nightfin Soup"},
+          }, recipes = {
+            {n=0, t="i", id=13939, name="Recipe: Spotted Yellowtail", src="Before you leave Tanaris, buy Recipe: Spotted Yellowtail and Recipe: Nightfin Soup from Gikkix in Steamwheedle Port, you need them in the next steps.", way={{m=1446, x=66.7, y=22.1, name="Gikkix"}}},
           } },
           { range="225 - 285", steps = {
             {n=72, t="s", id=18238, name="Spotted Yellowtail"},
@@ -355,8 +371,8 @@ ns.data = {
           { range="285 - 300", steps = {
             {n=18, t="s", id=18243, name="Nightfin Soup", mats="18 Raw Nightfin Snapper, 18 Refreshing Spring Water"},
             {n=69, t="s", id=18241, name="Filet of Redgill", mats="69 Raw Redgill", label="Alternative recipe"},
-          }, refs = {
-            {n=0, t="i", id=13945, name="Recipe: Nightfin Soup"},
+          }, recipes = {
+            {n=0, t="i", id=13945, name="Recipe: Nightfin Soup", src="Recipe: Nightfin Soup is sold by Gikkix in Steamwheedle Port, Tanaris.", way={{m=1446, x=66.7, y=22.1, name="Gikkix"}}},
           } },
         },
       },
@@ -395,6 +411,15 @@ ns.data = {
           {n=1, t="i", id=16206, name="Arcanite Rod", label="225 - 300"},
           {n=1, t="i", id=13926, name="Golden Pearl", label="225 - 300"},
         },
+        recipes = {
+          {n=0, t="i", id=6349, name="Formula: Enchant 2H Weapon - Lesser Intellect", src="Formula: Enchant 2H Weapon - Lesser Intellect (100) Only if you level 70-150 with Lesser Magic Essence - 5 - Orgrimmar: Kithas Thunder Bluff: Nata Dawnstrider Silverpine Forest: Leo Sarn Ironforge: Tilli Thistlefuzz", way={{m=1454, x=53.7, y=38, name="Kithas"}, {m=1456, x=44.9, y=39, name="Nata Dawnstrider"}, {m=1421, x=54, y=82.1, name="Leo Sarn"}, {m=1455, x=60.8, y=44.1, name="Tilli Thistlefuzz"}}},
+          {n=0, t="i", id=20752, name="Formula: Minor Mana Oil", src="Formula: Minor Mana Oil (150) - 30 - The Enchanting Supplies vendor in every capital city (right next to the Enchanting trainer)"},
+          {n=0, t="i", id=20753, name="Formula: Lesser Wizard Oil", src="Formula: Lesser Wizard Oil (200) - 40"},
+          {n=0, t="i", id=20754, name="Formula: Lesser Mana Oil", src="Formula: Lesser Mana Oil (250) - 1 - Silithus: Kania", way={{m=1451, x=52, y=39.6, name="Kania"}}},
+          {n=0, t="i", id=20755, name="Formula: Wizard Oil", src="Formula: Wizard Oil (275) - 2"},
+          {n=0, t="i", id=16217, name="Formula: Enchant Shield - Greater Stamina", src="Formula: Enchant Shield - Greater Stamina (265) - (Binds when picked up) - 1 20 - Undercity: Daniel Bartlett Darnassus: Mythrin'dir", way={{m=1458, x=64.2, y=37.7, name="Daniel Bartlett"}, {m=1457, x=61, y=18.2, name="Mythrin'dir"}}},
+          {n=0, t="i", id=16243, name="Formula: Runed Arcanite Rod", src="Formula: Runed Arcanite Rod (290) - (Binds when picked up) - 2 20 - Moonglade: Lorelae Wintersong", way={{m=1450, x=48.3, y=40.2, name="Lorelae Wintersong"}}},
+        },
         sections = {
           { range="1 - 2", steps = {
             {n=1, t="s", id=7421, name="Runed Copper Rod", mats="1 Copper Rod, 1 Mote of Magic"},
@@ -425,10 +450,9 @@ ns.data = {
           { range="125 - 150", steps = {
             {n=37, t="s", id=7793, name="Enchant 2H Weapon - Lesser Intellect", mats="148 Lesser Magic Essence"},
             {n=25, t="s", id=7863, name="Enchant Boots - Minor Stamina", mats="100 Strange Dust", label="Alternative recipe"},
-          }, refs = {
-            {n=0, t="i", id=6349, name="Formula: Enchant 2H Weapon - Lesser Intellect"},
-            {n=0, t="i", id=20752, name="Formula: Minor Mana Oil"},
-            {n=0, t="i", id=20753, name="Formula: Lesser Wizard Oil"},
+          }, recipes = {
+            {n=0, t="i", id=6349, name="Formula: Enchant 2H Weapon - Lesser Intellect", src="Formula: Enchant 2H Weapon - Lesser Intellect is sold by these vendors"},
+            {n=0, t="i", id=20752, name="Formula: Minor Mana Oil", src="Buy Formula: Minor Mana Oil and Formula: Lesser Wizard Oil from them too, you will need them at 150 and 200."},
           } },
           { range="70 - 85", steps = {
             {n=21, t="s", id=7420, name="Enchant Chest - Inferior Stamina", mats="21 Strange Dust"},
@@ -454,9 +478,8 @@ ns.data = {
             {n=20, t="s", id=13501, name="Enchant Bracer - Lesser Stamina", mats="20 Soul Dust.", label="Alternative recipe"},
           } },
           { range="150 - 225", steps = {
-          }, refs = {
-            {n=0, t="i", id=20752, name="Formula: Minor Mana Oil"},
-            {n=0, t="i", id=20753, name="Formula: Lesser Wizard Oil"},
+          }, recipes = {
+            {n=0, t="i", id=20752, name="Formula: Minor Mana Oil", src="Buy Formula: Minor Mana Oil and Formula: Lesser Wizard Oil from the Enchanting Supplies vendor next to your trainer, you need them at 151 and 200."},
           } },
           { range="150 - 151", steps = {
             {n=1, t="s", id=13628, name="Runed Golden Rod", mats="1 Golden Rod, 1 Iridescent Pearl, 1 Greater Astral Essence, 1 Soul Dust"},
@@ -464,10 +487,11 @@ ns.data = {
           { range="151 - 165", steps = {
             {n=16, t="s", id=25125, name="Minor Mana Oil", mats="16 Soul Dust, 32 Maple Seed, 16 Leaded Vial"},
           }, refs = {
-            {n=0, t="i", id=20752, name="Formula: Minor Mana Oil"},
-            {n=0, t="i", id=20753, name="Formula: Lesser Wizard Oil"},
             {n=0, t="i", id=17034, name="Maple Seed"},
             {n=0, t="i", id=3372, name="Leaded Vial"},
+          }, recipes = {
+            {n=0, t="i", id=20752, name="Formula: Minor Mana Oil", src="Formula: Minor Mana Oil is sold by these vendors"},
+            {n=0, t="i", id=20753, name="Formula: Lesser Wizard Oil", src="Buy Formula: Lesser Wizard Oil from them too, you will need it at 200."},
           } },
           { range="165 - 200", steps = {
             {n=44, t="s", id=13637, name="Enchant Boots - Lesser Agility", mats="44 Soul Dust"},
@@ -479,9 +503,10 @@ ns.data = {
           { range="201 - 220", steps = {
             {n=25, t="s", id=25126, name="Lesser Wizard Oil", mats="25 Vision Dust, 50 Stranglethorn Seed, 25 Leaded Vial"},
           }, refs = {
-            {n=0, t="i", id=20753, name="Formula: Lesser Wizard Oil"},
             {n=0, t="i", id=17035, name="Stranglethorn Seed"},
             {n=0, t="i", id=3372, name="Leaded Vial"},
+          }, recipes = {
+            {n=0, t="i", id=20753, name="Formula: Lesser Wizard Oil", src="If you didn't buy Formula: Lesser Wizard Oil yet, the vendors are listed at the 151-165 step above."},
           } },
           { range="220 - 225", steps = {
             {n=5, t="s", id=13746, name="Enchant Cloak - Greater Defense", mats="5 Vision Dust"},
@@ -506,28 +531,27 @@ ns.data = {
           { range="250 - 270", steps = {
             {n=26, t="s", id=25127, name="Lesser Mana Oil", mats="26 Dream Dust, 26 Purple Lotus, 26 Crystal Vial"},
             {n=23, t="s", id=13939, name="Enchant Bracer - Greater Strength", mats="23 Dream Dust, 46 Lesser Nether Essence", label="Alternative recipe"},
-          }, refs = {
-            {n=0, t="i", id=20754, name="Formula: Lesser Mana Oil"},
-            {n=0, t="i", id=8925, name="Crystal Vial"},
-            {n=0, t="i", id=20755, name="Formula: Wizard Oil"},
+          }, recipes = {
+            {n=0, t="i", id=20754, name="Formula: Lesser Mana Oil", src="Formula: Lesser Mana Oil is sold by Kania in Silithus, she is upstairs in the inn. Crystal Vial is sold by Mishta in Silithus or any Alchemy Supply vendor.", way={{m=1451, x=52, y=39.6, name="Kania"}, {m=1451, x=49.9, y=36.5, name="Mishta"}}},
+            {n=0, t="i", id=20755, name="Formula: Wizard Oil", src="While you are at Kania, buy the Formula: Wizard Oil too, you will need it at 275."},
           } },
           { range="270 - 275", steps = {
             {n=5, t="s", id=20017, name="Enchant Shield - Greater Stamina", mats="30 Dream Dust"},
-          }, refs = {
-            {n=0, t="i", id=16217, name="Formula: Enchant Shield - Greater Stamina"},
+          }, recipes = {
+            {n=0, t="i", id=16217, name="Formula: Enchant Shield - Greater Stamina", src="Formula: Enchant Shield - Greater Stamina is sold by Daniel Bartlett in Undercity and Mythrin'dir in Darnassus. It's bind on pickup, so don't buy it on an alt.", way={{m=1458, x=64.2, y=37.7, name="Daniel Bartlett"}, {m=1457, x=61, y=18.2, name="Mythrin'dir"}}},
           } },
           { range="275 - 295", steps = {
             {n=26, t="s", id=25128, name="Wizard Oil", mats="78 Illusion Dust, 52 Firebloom, 26 Crystal Vial"},
-          }, refs = {
-            {n=0, t="i", id=20755, name="Formula: Wizard Oil"},
+          }, recipes = {
+            {n=0, t="i", id=20755, name="Formula: Wizard Oil", src="Formula: Wizard Oil is sold by Kania in Silithus.", way={{m=1451, x=52, y=39.6, name="Kania"}}},
           } },
           { range="295 - 299", steps = {
             {n=8, t="s", id=20017, name="Enchant Shield - Greater Stamina", mats="48 Dream Dust"},
           } },
           { range="299 - 300", steps = {
             {n=1, t="s", id=20051, name="Runed Arcanite Rod", mats="1 Arcanite Rod, 1 Golden Pearl, 10 Illusion Dust, 4 Greater Eternal Essence, 4 Small Brilliant Shard, 2 Large Brilliant Shard"},
-          }, refs = {
-            {n=0, t="i", id=16243, name="Formula: Runed Arcanite Rod"},
+          }, recipes = {
+            {n=0, t="i", id=16243, name="Formula: Runed Arcanite Rod", src="Formula: Runed Arcanite Rod is sold by Lorelae Wintersong in Moonglade at Nighthaven.", way={{m=1450, x=48.3, y=40.2, name="Lorelae Wintersong"}}},
           } },
         },
       },
@@ -558,6 +582,11 @@ ns.data = {
           {n=88, t="i", id=12365, name="Dense Stone", label="225 - 300"},
           {n=174, t="i", id=12359, name="Thorium Bar", label="225 - 300"},
           {n=28, t="i", id=14047, name="Runecloth", label="225 - 300"},
+        },
+        recipes = {
+          {n=0, t="i", id=16042, name="Schematic: Thorium Widget", src="Schematic: Thorium Widget (260) - 1 20 - Orgrimmar: Sovik Ironforge: Gearcutter Cogspinner", way={{m=1454, x=75.6, y=25.2, name="Sovik"}, {m=1455, x=67.6, y=43, name="Gearcutter Cogspinner"}}},
+          {n=0, t="i", id=16041, name="Schematic: Thorium Grenade", src="Schematic: Thorium Grenade (260) Only if you play on a PvP ruleset - 1 20"},
+          {n=0, t="i", id=16047, name="Schematic: Thorium Tube", src="Schematic: Thorium Tube (275) - (Binds when picked up) - 1 60 - Winterspring: Xizzer Fizzbolt Riverglades: Kor'gar", way={{m=1452, x=60.8, y=38.5, name="Xizzer Fizzbolt"}, {m=2548, x=77.6, y=50.9, name="Kor'gar"}}},
         },
         sections = {
           { range="1 - 56", steps = {
@@ -621,8 +650,8 @@ ns.data = {
             {n=6, t="s", id=12589, name="Mithril Tube", mats="18 Mithril Bar"},
           } },
           { range="200 - 300", steps = {
-          }, refs = {
-            {n=0, t="i", id=16042, name="Schematic: Thorium Widget"},
+          }, recipes = {
+            {n=0, t="i", id=16042, name="Schematic: Thorium Widget", src="Buy Schematic: Thorium Widget from Sovik in Orgrimmar or Gearcutter Cogspinner in Ironforge, you will need it at 260.", way={{m=1454, x=75.6, y=25.2, name="Sovik"}, {m=1455, x=67.6, y=43, name="Gearcutter Cogspinner"}}},
           } },
           { range="200 - 215", steps = {
             {n=21, t="s", id=12591, name="Unstable Trigger", mats="21 Mithril Bar, 21 Mageweave Cloth, 21 Solid Blasting Powder"},
@@ -640,9 +669,9 @@ ns.data = {
             {n=20, t="s", id=19791, name="Thorium Widget", mats="60 Thorium Bar, 20 Runecloth"},
             {n=10, t="s", id=19791, name="Thorium Widget", mats="30 Thorium Bar, 10 Runecloth"},
             {n=10, t="s", id=19790, name="Thorium Grenade", mats="10 Thorium Widget, 30 Thorium Bar, 30 Dense Blasting Powder, 30 Runecloth"},
-          }, refs = {
-            {n=0, t="i", id=16042, name="Schematic: Thorium Widget"},
-            {n=0, t="i", id=16041, name="Schematic: Thorium Grenade"},
+          }, recipes = {
+            {n=0, t="i", id=16042, name="Schematic: Thorium Widget", src="Schematic: Thorium Widget is sold by Sovik in Orgrimmar and Gearcutter Cogspinner in Ironforge.", way={{m=1454, x=75.6, y=25.2, name="Sovik"}, {m=1455, x=67.6, y=43, name="Gearcutter Cogspinner"}}},
+            {n=0, t="i", id=16041, name="Schematic: Thorium Grenade", src="Schematic: Thorium Grenade is sold by the same two vendors."},
           } },
           { range="280 - 286", steps = {
             {n=8, t="s", id=19791, name="Thorium Widget", mats="24 Thorium Bar, 8 Runecloth"},
@@ -650,9 +679,9 @@ ns.data = {
           { range="286 - 300", steps = {
             {n=15, t="s", id=19795, name="Thorium Tube", mats="90 Thorium Bar"},
             {n=14, t="s", id=19800, name="Thorium Shells", mats="28 Thorium Bar, 14 Dense Blasting Powder", label="Alternative recipe"},
-          }, refs = {
-            {n=0, t="i", id=16047, name="Schematic: Thorium Tube"},
-            {n=0, t="i", id=16051, name="Schematic: Thorium Shells"},
+          }, recipes = {
+            {n=0, t="i", id=16047, name="Schematic: Thorium Tube", src="You can buy the Schematic: Thorium Tube from Xizzer Fizzbolt in Winterspring or from Kor'gar in the Riverglades. It's bind on pickup in Forever, so buy it with the character that levels Engineering.", way={{m=1452, x=60.8, y=38.5, name="Xizzer Fizzbolt"}, {m=2548, x=77.6, y=50.9, name="Kor'gar"}}},
+            {n=0, t="i", id=16051, name="Schematic: Thorium Shells", src="Schematic: Thorium Shells is a world drop. If you have it, make these instead of the tubes"},
           } },
         },
       },
@@ -669,6 +698,10 @@ ns.data = {
           {n=19, t="i", id=4338, name="Mageweave Cloth", label="1 - 225"},
           {n=89, t="i", id=4338, name="Mageweave Cloth", label="225 - 300"},
           {n=71, t="i", id=14047, name="Runecloth", label="225 - 300"},
+        },
+        recipes = {
+          {n=0, t="i", id=16112, name="Manual: Heavy Silk Bandage", src="Manual: Heavy Silk Bandage (180) - 22"},
+          {n=0, t="i", id=16113, name="Manual: Mageweave Bandage", src="Manual: Mageweave Bandage (210) - 50"},
         },
         sections = {
           { range="1 - 75", steps = {
@@ -710,6 +743,7 @@ ns.data = {
           }, refs = {
             {n=0, t="s", id=7928, name="Silk Bandage"},
             {n=0, t="i", id=16084, name="Expert First Aid - Under Wraps"},
+          }, recipes = {
             {n=0, t="i", id=16112, name="Manual: Heavy Silk Bandage"},
             {n=0, t="i", id=16113, name="Manual: Mageweave Bandage"},
           } },
@@ -731,8 +765,8 @@ ns.data = {
           { range="260 - 290", steps = {
             {n=47, t="s", id=18629, name="Runecloth Bandage", mats="47 Runecloth"},
             {n=30, t="s", id=1244436, name="Major Healing Potion", mats="30 Golden Sansam, 90 Soothing Spices, 30 Crystal Vial", label="Alternative recipe"},
-          }, refs = {
-            {n=0, t="i", id=255729, name="Manual: Major Healing Potion"},
+          }, recipes = {
+            {n=0, t="i", id=255729, name="Manual: Major Healing Potion", src="The recipe is Manual: Major Healing Potion. Check the Auction House first, and buy it there if it costs less than 8g."},
           } },
           { range="290 - 300", steps = {
             {n=12, t="s", id=18630, name="Heavy Runecloth Bandage", mats="24 Runecloth"},
@@ -769,59 +803,63 @@ ns.data = {
         url="https://www.wow-professions.com/forever/fishing-and-cooking-leveling-guide",
         shopping = {
         },
+        recipes = {
+          {n=0, t="i", id=6326, name="Recipe: Slitherskin Mackerel", src="Buy Recipe: Slitherskin Mackerel from Zansoa in Sen'jin Village.", way={{m=1411, x=56.1, y=73.4, name="Zansoa"}}},
+          {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish", src="Buy Recipe: Brilliant Smallfish and Recipe: Longjaw Mud Snapper from Harn Longcast in Bloodhoof Village.", way={{m=1412, x=46.7, y=59.2, name="Harn Longcast"}}},
+          {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish", src="Buy Recipe: Brilliant Smallfish from Martine Tramblay at the Death's Watch Waystation, south-east of Brill.", way={{m=1420, x=65.8, y=59.7, name="Martine Tramblay"}}},
+          {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish", src="When you get to Thunder Bluff, buy Recipe: Brilliant Smallfish from Sewa Mistrunner and Recipe: Longjaw Mud Snapper from Naal Mistrunner. They stand next to each other.", way={{m=1456, x=56.1, y=46.9, name="Sewa Mistrunner"}, {m=1456, x=51.4, y=52.7, name="Naal Mistrunner"}}},
+          {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish", src="Buy Recipe: Brilliant Smallfish and Recipe: Longjaw Mud Snapper from Tharynn Bouden in Goldshire.", way={{m=1429, x=41.9, y=67.1, name="Tharynn Bouden"}}},
+          {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish", src="Buy Recipe: Brilliant Smallfish from Gretta Ganter at Iceflow Lake.", way={{m=1426, x=31.6, y=44.7, name="Gretta Ganter"}}},
+          {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish", src="Buy Recipe: Brilliant Smallfish and Recipe: Longjaw Mud Snapper from Nyoma in Dolanaar.", way={{m=1438, x=57.2, y=61.1, name="Nyoma"}}},
+          {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish", src="When you get to Stormwind City, buy Recipe: Brilliant Smallfish and Recipe: Longjaw Mud Snapper from Tharynn Bouden in Goldshire, right outside the city.", way={{m=1429, x=41.9, y=67.1, name="Tharynn Bouden"}}},
+          {n=0, t="i", id=17062, name="Recipe: Mithril Head Trout", src="Learn Recipe: Mithril Head Trout and cook your Raw Mithril Head Trout into Mithril Headed Trout until 225. Keep the rest, you cook them after the Artisan Cooking quest."},
+        },
         sections = {
           { range="1 - 100", steps = {
           }, refs = {
             {n=0, t="i", id=6291, name="Raw Brilliant Smallfish"},
             {n=0, t="i", id=6289, name="Raw Longjaw Mud Snapper"},
             {n=0, t="i", id=6308, name="Raw Bristle Whisker Catfish"},
-            {n=0, t="i", id=6330, name="Recipe: Bristle Whisker Catfish"},
-            {n=0, t="i", id=6328, name="Recipe: Longjaw Mud Snapper"},
+          }, recipes = {
+            {n=0, t="i", id=6330, name="Recipe: Bristle Whisker Catfish", src="Buy Recipe: Bristle Whisker Catfish from Naal Mistrunner in Thunder Bluff or Ronald Burch in Undercity, you need it in the next part.", way={{m=1456, x=51.4, y=52.7, name="Naal Mistrunner"}, {m=1458, x=62.1, y=43.2, name="Ronald Burch"}}},
+            {n=0, t="i", id=6328, name="Recipe: Longjaw Mud Snapper", src="If you don't have Recipe: Longjaw Mud Snapper yet, buy it from Naal Mistrunner in Thunder Bluff or Lizbeth Cromwell in Undercity.", way={{m=1456, x=51.4, y=52.7, name="Naal Mistrunner"}, {m=1458, x=81.2, y=30.5, name="Lizbeth Cromwell"}}},
           } },
           { range="1 - 50", steps = {
-          }, refs = {
-            {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish"},
-            {n=0, t="i", id=6291, name="Raw Brilliant Smallfish"},
-            {n=0, t="s", id=7751, name="Brilliant Smallfish"},
-            {n=0, t="i", id=6303, name="Raw Slitherskin Mackerel"},
-            {n=0, t="i", id=6326, name="Recipe: Slitherskin Mackerel"},
-            {n=0, t="s", id=7752, name="Slitherskin Mackerel"},
+          }, recipes = {
+            {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish", way={{m=1456, x=50.8, y=52.9, name="Aska Mistrunner"}, {m=1458, x=62.2, y=44.6, name="Eunice Burch"}, {m=1454, x=57.5, y=53.9, name="Zamja"}}},
           } },
           { range="50 - 100", steps = {
           }, refs = {
-            {n=0, t="i", id=6328, name="Recipe: Longjaw Mud Snapper"},
-            {n=0, t="i", id=6289, name="Raw Longjaw Mud Snapper"},
-            {n=0, t="s", id=7753, name="Longjaw Mud Snapper"},
             {n=0, t="i", id=6291, name="Raw Brilliant Smallfish"},
+            {n=0, t="i", id=6289, name="Raw Longjaw Mud Snapper"},
             {n=0, t="i", id=6308, name="Raw Bristle Whisker Catfish"},
-            {n=0, t="i", id=6330, name="Recipe: Bristle Whisker Catfish"},
             {n=0, t="i", id=8932, name="Alterac Swiss"},
+          }, recipes = {
+            {n=0, t="i", id=6328, name="Recipe: Longjaw Mud Snapper", src="Learn Journeyman Cooking from the same trainer. Then learn Recipe: Longjaw Mud Snapper and cook all your Raw Longjaw Mud Snapper into Longjaw Mud Snapper. Your Cooking skill should go above 100."},
+            {n=0, t="i", id=6330, name="Recipe: Bristle Whisker Catfish", src="Find Catherine Leland in Stormwind City and buy Recipe: Bristle Whisker Catfish. If you don't have Recipe: Longjaw Mud Snapper yet, buy it from Tharynn Bouden in Goldshire.", way={{m=1453, x=55, y=69.6, name="Catherine Leland"}, {m=1429, x=41.9, y=67.1, name="Tharynn Bouden"}}},
           } },
           { range="1 - 50", steps = {
-          }, refs = {
-            {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish"},
-            {n=0, t="i", id=6291, name="Raw Brilliant Smallfish"},
-            {n=0, t="s", id=7751, name="Brilliant Smallfish"},
+          }, recipes = {
+            {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish", src="Learn Cooking from Stephen Ryback if you haven't yet. Then learn Recipe: Brilliant Smallfish and cook all your Raw Brilliant Smallfish into Brilliant Smallfish. This should take your Cooking skill to 50.", way={{m=1453, x=78.2, y=53.2, name="Stephen Ryback"}}},
           } },
           { range="50 - 100", steps = {
-          }, refs = {
-            {n=0, t="i", id=6328, name="Recipe: Longjaw Mud Snapper"},
-            {n=0, t="i", id=6289, name="Raw Longjaw Mud Snapper"},
-            {n=0, t="s", id=7753, name="Longjaw Mud Snapper"},
+          }, recipes = {
+            {n=0, t="i", id=6328, name="Recipe: Longjaw Mud Snapper", src="Learn Journeyman Cooking from Stephen Ryback in Stormwind City. Then learn Recipe: Longjaw Mud Snapper and cook all your Raw Longjaw Mud Snapper into Longjaw Mud Snapper. Your Cooking skill should go above 100.", way={{m=1453, x=78.2, y=53.2, name="Stephen Ryback"}}},
           } },
           { range="100 - 175", steps = {
           }, refs = {
             {n=0, t="i", id=16083, name="Expert Fishing - The Bass and You"},
-            {n=0, t="i", id=17062, name="Recipe: Mithril Head Trout"},
-            {n=0, t="i", id=13941, name="Recipe: Filet of Redgill"},
             {n=0, t="i", id=6530, name="Nightcrawlers"},
             {n=0, t="i", id=6289, name="Raw Longjaw Mud Snapper"},
             {n=0, t="i", id=6308, name="Raw Bristle Whisker Catfish"},
             {n=0, t="i", id=16072, name="Expert Cookbook"},
             {n=0, t="i", id=8932, name="Alterac Swiss"},
             {n=0, t="s", id=7753, name="Longjaw Mud Snapper"},
-            {n=0, t="i", id=6330, name="Recipe: Bristle Whisker Catfish"},
-            {n=0, t="s", id=7755, name="Bristle Whisker Catfish"},
+          }, recipes = {
+            {n=0, t="i", id=17062, name="Recipe: Mithril Head Trout", src="Recipe: Mithril Head Trout: 22"},
+            {n=0, t="i", id=13941, name="Recipe: Filet of Redgill", src="Recipe: Filet of Redgill: 1 60"},
+            {n=0, t="i", id=17062, name="Recipe: Mithril Head Trout", src="Find Kelsey Yance and buy these two recipes: Recipe: Mithril Head Trout, Recipe: Filet of Redgill.", way={{m=1434, x=28.2, y=74.4, name="Kelsey Yance"}}},
+            {n=0, t="i", id=6330, name="Recipe: Bristle Whisker Catfish", src="Learn Recipe: Bristle Whisker Catfish and cook all your Raw Bristle Whisker Catfish into Bristle Whisker Catfish. Your Cooking skill will hopefully get close to 175."},
           } },
           { range="225 - 250", steps = {
           }, refs = {
@@ -829,10 +867,8 @@ ns.data = {
             {n=0, t="s", id=20916, name="Mithril Headed Trout"},
           } },
           { range="250 - 300", steps = {
-          }, refs = {
-            {n=0, t="i", id=13941, name="Recipe: Filet of Redgill"},
-            {n=0, t="i", id=13758, name="Raw Redgill"},
-            {n=0, t="s", id=18241, name="Filet of Redgill"},
+          }, recipes = {
+            {n=0, t="i", id=13941, name="Recipe: Filet of Redgill", src="Learn Recipe: Filet of Redgill and cook your Raw Redgill into Filet of Redgill until 300."},
           } },
         },
       },
@@ -917,6 +953,11 @@ ns.data = {
           {n=36, t="i", id=2325, name="Black Dye", note="(vendor)", label="225 - 265"},
           {n=36, t="i", id=14341, name="Rune Thread", note="(vendor)", label="225 - 265"},
         },
+        recipes = {
+          {n=0, t="i", id=5973, name="Pattern: Barbaric Leggings", src="Pattern: Barbaric Leggings (145) - (Binds when picked up) Only if you don't have Heavy Hides - 6 50 - Thousand Needles: Jandia Ashenvale: Lardan", way={{m=1441, x=46.2, y=51.5, name="Jandia"}, {m=1440, x=34.8, y=49.8, name="Lardan"}}},
+          {n=0, t="i", id=15725, name="Pattern: Wicked Leather Gauntlets", src="Pattern: Wicked Leather Gauntlets (235) - (Binds when picked up) - 1 20 - Tirisfal Glades: Werg Thickblade Western Plaguelands: Leonard Porter", way={{m=1420, x=83.2, y=69.7, name="Werg Thickblade"}, {m=1422, x=43.1, y=84.3, name="Leonard Porter"}}},
+          {n=0, t="i", id=15756, name="Pattern: Runic Leather Headband", src="Pattern: Runic Leather Headband (265) - (Binds when picked up) - 2 20 - Eastern Plaguelands: Jase Farlane", way={{m=1423, x=70.8, y=48.1, name="Jase Farlane"}}},
+        },
         sections = {
           { range="1 - 30", steps = {
             {n=35, t="s", id=2881, name="Light Leather", mats="105 Ruined Leather Scraps"},
@@ -958,14 +999,14 @@ ns.data = {
           }, refs = {
             {n=0, t="s", id=1255096, name="Mystic Heavy Armor Kits"},
             {n=0, t="s", id=1255095, name="Forceful Heavy Armor Kits"},
-            {n=0, t="i", id=252811, name="Pattern: Mystic Heavy Armor Kit"},
-            {n=0, t="i", id=252812, name="Pattern: Forceful Heavy Armor Kit"},
+          }, recipes = {
+            {n=0, t="i", id=252811, name="Pattern: Mystic Heavy Armor Kit", src="Pattern: Mystic Heavy Armor Kit and Pattern: Forceful Heavy Armor Kit are sold by Mahu in Thunder Bluff and Saenorion in Darnassus.", way={{m=1456, x=43.8, y=44.8, name="Mahu"}, {m=1457, x=63.5, y=22.6, name="Saenorion"}}},
           } },
           { range="150 - 165", steps = {
             {n=15, t="s", id=7151, name="Barbaric Shoulders", mats="120 Heavy Leather, 15 Cured Heavy Hide, 30 Fine Thread"},
             {n=15, t="s", id=7149, name="Barbaric Leggings", mats="150 Heavy Leather, 15 Moss Agate, 30 Fine Thread", label="Alternative recipe"},
-          }, refs = {
-            {n=0, t="i", id=5973, name="Pattern: Barbaric Leggings"},
+          }, recipes = {
+            {n=0, t="i", id=5973, name="Pattern: Barbaric Leggings", src="If you don't have the hides, buy the Pattern: Barbaric Leggings from Jandia in Freewind Post or Lardan in Astranaar and make these instead. Buy the Moss Agate on the Auction House.", way={{m=1441, x=46.2, y=51.5, name="Jandia"}, {m=1440, x=34.8, y=49.8, name="Lardan"}}},
           } },
           { range="165 - 175", steps = {
             {n=10, t="s", id=7156, name="Guardian Gloves", mats="40 Heavy Leather, 10 Cured Heavy Hide, 10 Silken Thread"},
@@ -979,9 +1020,8 @@ ns.data = {
             {n=22, t="s", id=10507, name="Nightscape Headband", mats="110 Thick Leather, 44 Silken Thread"},
           } },
           { range="205 - 300", steps = {
-          }, refs = {
+          }, recipes = {
             {n=0, t="i", id=15725, name="Pattern: Wicked Leather Gauntlets"},
-            {n=0, t="i", id=15756, name="Pattern: Runic Leather Headband"},
           } },
           { range="205 - 235", steps = {
             {n=36, t="s", id=10548, name="Nightscape Pants", mats="504 Thick Leather, 144 Silken Thread"},
@@ -989,12 +1029,14 @@ ns.data = {
           { range="235 - 265", steps = {
             {n=36, t="s", id=19049, name="Wicked Leather Gauntlets", mats="288 Rugged Leather, 36 Black Dye, 36 Rune Thread"},
             {n=5, t="s", id=19049, name="Wicked Leather Gauntlets", sub="235 - 240", label="Other patterns"},
-            {n=27, t="s", id=1255042, name="Tooled Leather Boots", sub="240 - 265", mats="Pattern: Blue Suede Shoes", label="Other patterns"},
-            {n=36, t="s", id=1255048, name="Blue Suede Shoes", mats="Pattern: Wicked Leather Headband", label="Other patterns"},
+            {n=27, t="s", id=1255042, name="Tooled Leather Boots", sub="240 - 265", label="Other patterns"},
+            {n=36, t="s", id=1255048, name="Blue Suede Shoes", label="Other patterns"},
             {n=20, t="s", id=19049, name="Wicked Leather Gauntlets", sub="235 - 255", label="Other patterns"},
             {n=10, t="s", id=19071, name="Wicked Leather Headband", sub="255 - 265", label="Other patterns"},
-          }, refs = {
-            {n=0, t="i", id=252865, name="Pattern: Tooled Leather Boots"},
+          }, recipes = {
+            {n=0, t="i", id=252865, name="Pattern: Tooled Leather Boots", src="Pattern: Tooled Leather Boots - 235-240: 5x Wicked Leather Gauntlets 240-265: 27x Tooled Leather Boots"},
+            {n=0, t="i", id=252859, name="Pattern: Blue Suede Shoes", src="Pattern: Blue Suede Shoes - 36x Blue Suede Shoes"},
+            {n=0, t="i", id=15744, name="Pattern: Wicked Leather Headband", src="Pattern: Wicked Leather Headband - 235-255: 20x Wicked Leather Gauntlets 255-265: 10x Wicked Leather Headband"},
           } },
           { range="265 - 300", steps = {
             {n=49, t="s", id=19082, name="Runic Leather Headband", mats="686 Rugged Leather, 490 Runecloth, 49 Rune Thread"},
@@ -1034,13 +1076,14 @@ ns.data = {
             {n=150, t="i", id=14047, name="Runecloth", label="Blue Suede Hat"},
             {n=80, t="i", id=6260, name="Blue Dye", label="Blue Suede Hat"},
             {n=35, t="i", id=14341, name="Rune Thread", label="Blue Suede Hat"},
-          }, refs = {
-            {n=0, t="i", id=252888, name="Pattern: Blue Suede Bracers"},
-            {n=0, t="i", id=252885, name="Pattern: Tooled Leather Bracers"},
-            {n=0, t="i", id=252881, name="Pattern: Blue Suede Shoulders"},
-            {n=0, t="i", id=15768, name="Pattern: Wicked Leather Belt"},
-            {n=0, t="i", id=15744, name="Pattern: Wicked Leather Headband"},
-            {n=0, t="i", id=252890, name="Pattern: Blue Suede Hat"},
+          }, recipes = {
+            {n=0, t="i", id=252888, name="Pattern: Blue Suede Bracers", src="Pattern: Blue Suede Bracers - 265-275: 10x Runic Leather Headband 275-300: 27x Blue Suede Bracers"},
+            {n=0, t="i", id=252885, name="Pattern: Tooled Leather Bracers", src="Pattern: Tooled Leather Bracers - 265-270: 5x Runic Leather Headband 270-300: 36x Tooled Leather Bracers"},
+            {n=0, t="i", id=252881, name="Pattern: Blue Suede Shoulders", src="Pattern: Blue Suede Shoulders - 265-290: 31x Blue Suede Shoulders 290-300: 27x Runic Leather Headband"},
+            {n=0, t="i", id=15768, name="Pattern: Wicked Leather Belt", src="Pattern: Wicked Leather Belt - 265-295: 36x Runic Leather Headband 295-300: 7x Wicked Leather Belt"},
+            {n=0, t="i", id=15744, name="Pattern: Wicked Leather Headband", src="Pattern: Wicked Leather Headband - 265-275: 10x Wicked Leather Headband 275-300: 39x Runic Leather Headband"},
+            {n=0, t="i", id=252890, name="Pattern: Blue Suede Hat", src="If you can use one and have Pattern: Blue Suede Hat, make these"},
+            {n=0, t="i", id=252890, name="Pattern: Blue Suede Hat", src="Pattern: Blue Suede Hat - 265-280: 15x Runic Leather Headband 280-300: 20x Blue Suede Hat"},
           } },
         },
       },
@@ -1147,6 +1190,10 @@ ns.data = {
           {n=44, t="i", id=8170, name="Rugged Leather", label="225 - 280"},
           {n=39, t="i", id=14227, name="Ironweb Spider Silk", label="225 - 280"},
         },
+        recipes = {
+          {n=0, t="i", id=14481, name="Pattern: Runecloth Gloves", src="Pattern: Runecloth Gloves (230) - (Binds when picked up) - 1 60 - Winterspring: Qia", way={{m=1452, x=61.2, y=37.2, name="Qia"}}},
+          {n=0, t="i", id=254124, name="Pattern: Runecloth Cuffs", src="Pattern: Runecloth Cuffs (250) - (Binds when picked up) - 10 - Mount Hyjal: Pexmit Horde can also get it from a quest"},
+        },
         sections = {
           { range="1 - 55", steps = {
           }, refs = {
@@ -1225,8 +1272,8 @@ ns.data = {
             {n=10, t="s", id=18402, name="Runecloth Belt", mats="30 Bolt of Runecloth, 10 Rune Thread.", label="Alternative recipe"},
           }, refs = {
             {n=0, t="s", id=18560, name="Mooncloth"},
-            {n=0, t="i", id=14526, name="Pattern: Mooncloth"},
-            {n=0, t="i", id=14481, name="Pattern: Runecloth Gloves"},
+          }, recipes = {
+            {n=0, t="i", id=14526, name="Pattern: Mooncloth", src="The Pattern: Mooncloth is sold by Qia in Winterspring. If you are there, also buy the Pattern: Runecloth Gloves, you will need it at 240.", way={{m=1452, x=61.2, y=37.2, name="Qia"}}},
           } },
           { range="225 - 240", steps = {
             {n=24, t="s", id=18402, name="Runecloth Belt", mats="72 Bolt of Runecloth, 24 Rune Thread"},
@@ -1234,15 +1281,15 @@ ns.data = {
           { range="240 - 250", steps = {
             {n=11, t="s", id=18417, name="Runecloth Gloves", mats="44 Bolt of Runecloth, 44 Rugged Leather, 11 Rune Thread"},
             {n=11, t="s", id=18420, name="Brightcloth Cloak", mats="44 Bolt of Runecloth, 22 Gold Bar, 11 Rune Thread", label="Alternative recipe"},
-          }, refs = {
-            {n=0, t="i", id=14526, name="Pattern: Mooncloth"},
-            {n=0, t="i", id=14484, name="Pattern: Brightcloth Cloak"},
+          }, recipes = {
+            {n=0, t="i", id=14526, name="Pattern: Mooncloth", src="The pattern is sold by Qia in Winterspring. It's bind on pickup, so buy it with the character that levels Tailoring. Don't forget to buy the Pattern: Mooncloth too.", way={{m=1452, x=61.2, y=37.2, name="Qia"}}},
+            {n=0, t="i", id=14484, name="Pattern: Brightcloth Cloak", src="If you have the Pattern: Brightcloth Cloak, make these"},
           } },
           { range="250 - 280", steps = {
             {n=39, t="s", id=1257487, name="Runecloth Cuffs", mats="195 Bolt of Runecloth, 39 Ironweb Spider Silk, 39 Rune Thread"},
             {n=19, t="s", id=18417, name="Runecloth Gloves", mats="76 Bolt of Runecloth, 76 Rugged Leather, 19 Rune Thread", label="Alternative recipes"},
             {n=21, t="s", id=18449, name="Runecloth Shoulders", mats="147 Bolt of Runecloth, 42 Ironweb Spider Silk, 84 Rugged Leather, 21 Rune Thread", label="Alternative recipes"},
-          }, refs = {
+          }, recipes = {
             {n=0, t="i", id=14504, name="Pattern: Runecloth Shoulders"},
           } },
           { range="280 - 300", steps = {

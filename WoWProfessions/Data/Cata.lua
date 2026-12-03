@@ -96,7 +96,8 @@ ns.data = {
             {n=0, t="s", id=3452, name="Mana Potion"},
             {n=0, t="s", id=3448, name="Lesser Invisibility Potion"},
             {n=0, t="s", id=7259, name="Nature Protection Potion"},
-            {n=0, t="i", id=6057, name="Recipe: Nature Protection Potion"},
+          }, recipes = {
+            {n=0, t="i", id=6057, name="Recipe: Nature Protection Potion", src="Recipe: Nature Protection Potion is sold by these vendors. It's a limited supply item, so it can take a while to respawn when someone else purchases the recipe before you."},
           } },
           { range="210 - 215", steps = {
             {n=5, t="i", id=8951, name="Elixir of Greater Defense", mats="5 Steelbloom, 5 Goldthorn"},
@@ -142,8 +143,8 @@ ns.data = {
           } },
           { range="340 - 350", steps = {
             {n=10, t="s", id=28555, name="Super Mana Potion", mats="20 Dreaming Glory, 10 Felweed"},
-          }, refs = {
-            {n=0, t="i", id=22907, name="Recipe: Super Mana Potion"},
+          }, recipes = {
+            {n=0, t="i", id=22907, name="Recipe: Super Mana Potion", src="Recipe: Super Mana Potion is sold by Daga Ramba and Haalrun."},
           } },
           { range="350 - 360", steps = {
             {n=10, t="s", id=53838, name="Resurgent Healing Potion", mats="20 Goldclover"},
@@ -314,8 +315,8 @@ ns.data = {
           } },
           { range="200 - 210", steps = {
             {n=30, t="s", id=9920, name="Solid Grinding Stone", mats="120 Solid Stone"},
-          }, refs = {
-            {n=0, t="i", id=7989, name="Plans: Mithril Spurs"},
+          }, recipes = {
+            {n=0, t="i", id=7989, name="Plans: Mithril Spurs", src="Keep all of them if you bought the Plans: Mithril Spurs, and you must make another 15. (you can make them later, too)"},
           } },
           { range="210 - 225", steps = {
             {n=15, t="s", id=9928, name="Heavy Mithril Gauntlet", mats="90 Mithril Bar, 60 Mageweave Cloth"},
@@ -326,8 +327,8 @@ ns.data = {
           { range="235 - 250", steps = {
             {n=15, t="s", id=9964, name="Mithril Spurs", mats="60 Mithril Bar, 45 Solid Grinding Stone"},
             {n=15, t="s", id=9961, name="Mithril Coif", mats="150 Mithril Bar, 90 Mageweave Cloth"},
-          }, refs = {
-            {n=0, t="i", id=7989, name="Plans: Mithril Spurs"},
+          }, recipes = {
+            {n=0, t="i", id=7989, name="Plans: Mithril Spurs", src="Buy Plans: Mithril Spurs from the Auction House."},
           } },
           { range="250 - 260", steps = {
             {n=20, t="i", id=12404, name="Dense Sharpening Stone", mats="20 Dense Stone"},
@@ -432,8 +433,8 @@ ns.data = {
           } },
           { range="500 - 512", steps = {
             {n=4, t="i", id=55032, name="Redsteel Breastplate", mats="60 Elementium Bar, 60 Volatile Earth"},
-          }, refs = {
-            {n=0, t="i", id=66103, name="Plans: Pyrium Weapon Chain"},
+          }, recipes = {
+            {n=0, t="i", id=66103, name="Plans: Pyrium Weapon Chain", src="You can also buy the Plans: Pyrium Weapon Chain recipe for 20 Elementium Bar and make Weapon Chains up to 510 if Pyrium is cheap."},
           } },
           { range="512 - 515", steps = {
             {n=3, t="s", id=76466, name="Bloodthirsty Ornate Pyrium Gauntlets", mats="30 Elementium Bar, 30 Volatile Water"},
@@ -511,18 +512,19 @@ ns.data = {
             {n=0, t="s", id=7755, name="Bristle Whisker Catfish"},
             {n=0, t="i", id=6308, name="Raw Bristle Whisker Catfish"},
             {n=0, t="i", id=6330, name="sold by these vendors"},
-            {n=0, t="i", id=3735, name="Recipe: Hot Lion Chops"},
-            {n=0, t="i", id=3731, name="Lion Meat"},
+          }, recipes = {
+            {n=0, t="i", id=3735, name="Recipe: Hot Lion Chops", src="Horde players can also get Recipe: Hot Lion Chops from Zargh in The Barrens at Crossroads. It's a good alternative if you can get some Lion Meat."},
           } },
           { range="175 - 225", steps = {
             {n=50, t="s", id=15855, name="Roast Raptor", mats="50 Raptor Flesh"},
           }, refs = {
-            {n=0, t="i", id=12228, name="Recipe: Roast Raptor"},
             {n=0, t="s", id=3400, name="Soothing Turtle Bisque"},
             {n=0, t="i", id=3712, name="Turtle Meat"},
             {n=0, t="s", id=20916, name="Mithril Headed Trout"},
             {n=0, t="i", id=8365, name="Raw Mithril Head Trout"},
             {n=0, t="i", id=17062, name="sold by these vendors"},
+          }, recipes = {
+            {n=0, t="i", id=12228, name="Recipe: Roast Raptor", src="The Recipe: Roast Raptor is sold by Hammon Karwn and by Keena in Arathi Highlands."},
           } },
           { range="225 - 250", steps = {
             {n=25, t="s", id=20626, name="Undermine Clam Chowder", mats="50 Zesty Clam Meat"},
@@ -530,7 +532,7 @@ ns.data = {
             {n=25, t="s", id=15933, name="Monster Omelet", mats="25 Giant Egg"},
             {n=25, t="s", id=22480, name="Tender Wolf Steak", mats="25 Tender Wolf Meat"},
             {n=25, t="s", id=18241, name="Filet of Redgill", mats="25 Raw Redgill"},
-          }, refs = {
+          }, recipes = {
             {n=0, t="i", id=16767, name="Recipe: Undermine Clam Chowder"},
             {n=0, t="i", id=16110, name="Recipe: Monster Omelet"},
             {n=0, t="i", id=18046, name="Recipe: Tender Wolf Steak"},
@@ -553,18 +555,17 @@ ns.data = {
           { range="300 - 325", steps = {
             {n=30, t="s", id=33284, name="Ravager Dog", mats="30x Ravager Flesh"},
             {n=30, t="i", id=27651, name="Buzzard Bites", mats="30x Buzzard Meat"},
-          }, refs = {
-            {n=0, t="i", id=27688, name="Recipe: Ravager Dog"},
-            {n=0, t="i", id=27684, name="Recipe: Buzzard Bites"},
+          }, recipes = {
+            {n=0, t="i", id=27688, name="Recipe: Ravager Dog", src="Recipe: Ravager Dog is sold by Cookie One-Eye (Horde) and Sid Limbardi (Alliance) in Hellfire Peninsula."},
+            {n=0, t="i", id=27684, name="Recipe: Buzzard Bites", src="You have to complete a quest chain for Recipe: Buzzard Bites. You can pick up the first quest from Legassi in Hellfire Penninsula. /way 49.2 74.8"},
           } },
           { range="325 - 350", steps = {
             {n=40, t="s", id=33289, name="Talbuk Steak", mats="40x Talbuk Venison"},
             {n=40, t="s", id=33287, name="Roasted Clefthoof", mats="40x Clefthoof Meat"},
             {n=40, t="s", id=33288, name="Warp Burger", mats="40x Warped Flesh"},
-          }, refs = {
-            {n=0, t="i", id=27693, name="Recipe: Talbuk Steak"},
-            {n=0, t="i", id=27691, name="Recipe: Roasted Clefthoof"},
-            {n=0, t="i", id=27692, name="Recipe: Warp Burger"},
+          }, recipes = {
+            {n=0, t="i", id=27693, name="Recipe: Talbuk Steak", src="Recipe: Talbuk Steak and Recipe: Roasted Clefthoof is sold by Nula the Butcher (Horde) and by Uriku (Alliance) in Nagrand. (read the Kurenai part below if you can't talk to Uriku)"},
+            {n=0, t="i", id=27692, name="Recipe: Warp Burger", src="Recipe: Warp Burger is sold by Innkeeper Grilka (Horde) and by Supply Officer Mills in Terrokar Forest."},
           } },
           { range="350 - 365", steps = {
             {n=23, t="s", id=57421, name="Northern Stew", mats="23 Chilled Meat"},
@@ -607,46 +608,32 @@ ns.data = {
           } },
           { range="450 - 475", steps = {
           }, refs = {
-            {n=0, t="i", id=53067, name="Striped Lurker"},
-            {n=0, t="i", id=65412, name="Recipe: Lightly Fried Lurker"},
-            {n=0, t="i", id=53068, name="Lavascale Catfish"},
-            {n=0, t="i", id=65407, name="Recipe: Lavascale Fillet"},
             {n=0, t="i", id=62791, name="Blood Shrimp"},
-            {n=0, t="i", id=65406, name="Recipe: Whitecrest Gumbo"},
-            {n=0, t="i", id=62779, name="Monstrous Claw"},
-            {n=0, t="i", id=65413, name="Recipe: Seasoned Crab"},
-            {n=0, t="i", id=62780, name="Snake Eye"},
-            {n=0, t="i", id=65410, name="Recipe: Salted Eye"},
             {n=0, t="i", id=52340, name="Abyssal Clam"},
+          }, recipes = {
+            {n=0, t="i", id=65412, name="Recipe: Lightly Fried Lurker", src="Striped Lurker - Recipe: Lightly Fried Lurker"},
+            {n=0, t="i", id=65407, name="Recipe: Lavascale Fillet", src="Lavascale Catfish - Recipe: Lavascale Fillet"},
+            {n=0, t="i", id=65406, name="Recipe: Whitecrest Gumbo", src="Blood Shrimp - Recipe: Whitecrest Gumbo"},
+            {n=0, t="i", id=65413, name="Recipe: Seasoned Crab", src="Monstrous Claw - Recipe: Seasoned Crab"},
+            {n=0, t="i", id=65410, name="Recipe: Salted Eye", src="Snake Eye - Recipe: Salted Eye"},
           } },
           { range="475 - 500", steps = {
-          }, refs = {
-            {n=0, t="i", id=53064, name="Highland Guppy"},
-            {n=0, t="i", id=65417, name="Recipe: Pickled Guppy"},
-            {n=0, t="i", id=62791, name="Blood Shrimp"},
-            {n=0, t="i", id=65418, name="Recipe: Hearty Seafood Soup"},
-            {n=0, t="i", id=62781, name="Giant Turtle Tongue"},
-            {n=0, t="i", id=65419, name="Recipe: Tender Baked Turtle"},
+          }, recipes = {
+            {n=0, t="i", id=65417, name="Recipe: Pickled Guppy", src="Highland Guppy - Recipe: Pickled Guppy"},
+            {n=0, t="i", id=65418, name="Recipe: Hearty Seafood Soup", src="Blood Shrimp - Recipe: Hearty Seafood Soup"},
+            {n=0, t="i", id=65419, name="Recipe: Tender Baked Turtle", src="Giant Turtle Tongue - Recipe: Tender Baked Turtle"},
           } },
           { range="500 - 525", steps = {
             {n=25, t="s", id=88011, name="Broiled Dragon Feast", mats="75x Dragon Flank, 50x Delicate Wing", label="Alternative recipe"},
-          }, refs = {
-            {n=0, t="i", id=53071, name="Algaefin Rockfish"},
-            {n=0, t="i", id=65426, name="Recipe: Baked Rockfish"},
-            {n=0, t="i", id=62783, name="Basilisk \"Liver\""},
-            {n=0, t="i", id=65427, name="Recipe: Basilisk Liverdog"},
-            {n=0, t="i", id=62784, name="Crocolisk Tail"},
-            {n=0, t="i", id=65429, name="Recipe: Beer-Basted Crocolisk"},
-            {n=0, t="i", id=53066, name="Blackbelly Mudfish"},
-            {n=0, t="i", id=65424, name="Recipe: Blackbelly Sushi"},
-            {n=0, t="i", id=53072, name="Deepsea Sagefish"},
-            {n=0, t="i", id=65422, name="Recipe: Delicious Sagefish Tail"},
-            {n=0, t="i", id=62782, name="Dragon Flank"},
-            {n=0, t="i", id=65428, name="Recipe: Grilled Dragon"},
-            {n=0, t="i", id=53068, name="Lavascale Catfish"},
-            {n=0, t="i", id=65409, name="Recipe: Lavascale Minestrone"},
-            {n=0, t="i", id=53070, name="Fathom Eel"},
-            {n=0, t="i", id=65425, name="Recipe: Skewered Eel"},
+          }, recipes = {
+            {n=0, t="i", id=65426, name="Recipe: Baked Rockfish", src="Algaefin Rockfish - Recipe: Baked Rockfish"},
+            {n=0, t="i", id=65427, name="Recipe: Basilisk Liverdog", src="Basilisk \"Liver\" - Recipe: Basilisk Liverdog"},
+            {n=0, t="i", id=65429, name="Recipe: Beer-Basted Crocolisk", src="Crocolisk Tail - Recipe: Beer-Basted Crocolisk"},
+            {n=0, t="i", id=65424, name="Recipe: Blackbelly Sushi", src="Blackbelly Mudfish - Recipe: Blackbelly Sushi"},
+            {n=0, t="i", id=65422, name="Recipe: Delicious Sagefish Tail", src="Deepsea Sagefish - Recipe: Delicious Sagefish Tail"},
+            {n=0, t="i", id=65428, name="Recipe: Grilled Dragon", src="Dragon Flank - Recipe: Grilled Dragon"},
+            {n=0, t="i", id=65409, name="Recipe: Lavascale Minestrone", src="Lavascale Catfish - Recipe: Lavascale Minestrone"},
+            {n=0, t="i", id=65425, name="Recipe: Skewered Eel", src="Fathom Eel - Recipe: Skewered Eel"},
             {n=0, t="i", id=62799, name="Recipe: Broiled Dragon Feast"},
           } },
         },
@@ -723,9 +710,8 @@ ns.data = {
           { range="110 - 135", steps = {
             {n=25, t="s", id=13419, name="Enchant Cloak: Minor Agility", mats="25 Lesser Astral Essence"},
             {n=28, t="s", id=7745, name="Enchant 2H Weapon - Minor Impact", mats="112 Strange Dust, 28 Small Glimmering Shard", label="Alternative"},
-          }, refs = {
-            {n=0, t="i", id=11101, name="Formula: Enchant Bracer - Lesser Strength"},
-            {n=0, t="i", id=11039, name="Formula: Enchant Cloak - Minor Agility"},
+          }, recipes = {
+            {n=0, t="i", id=11101, name="Formula: Enchant Bracer - Lesser Strength", src="Buy these two recipes Formula: Enchant Bracer - Lesser Strength, Formula: Enchant Cloak - Minor Agility from Kulwia (Horde) in Stonetalon Mountains, or from Dalria (Alliance) in Ashenvale."},
           } },
           { range="135 - 155", steps = {
             {n=20, t="s", id=13501, name="Enchant Bracer - Lesser Stamina", mats="40 Soul Dust"},
@@ -761,14 +747,15 @@ ns.data = {
           } },
           { range="235 - 250", steps = {
             {n=25, t="s", id=13858, name="Enchant Chest: Superior Health", mats="150 Vision Dust"},
-          }, refs = {
-            {n=0, t="i", id=11225, name="Formula: Enchant Bracer - Greater Stamina"},
+          }, recipes = {
+            {n=0, t="i", id=11225, name="Formula: Enchant Bracer - Greater Stamina", src="Try to hunt for Formula: Enchant Bracer - Greater Stamina at the Auction House. It's a random world drop, but this recipe is the best to level Enchanting from 245 to 265 or even 285."},
           } },
           { range="250 - 265", steps = {
             {n=20, t="s", id=25127, name="Lesser Mana Oil", mats="60 Dream Dust, 40 Purple Lotus, 20 Crystal Vial"},
           }, refs = {
-            {n=0, t="i", id=20754, name="Formula: Lesser Mana Oil"},
             {n=0, t="i", id=3371, name="Crystal Vial"},
+          }, recipes = {
+            {n=0, t="i", id=20754, name="Formula: Lesser Mana Oil", src="Kania sells the Formula: Lesser Mana Oil in Silithus. She is upstairs in the Inn."},
           } },
           { range="265 - 290", steps = {
             {n=27, t="s", id=20017, name="Enchant Shield: Greater Stamina", mats="135 Dream Dust"},
@@ -799,12 +786,12 @@ ns.data = {
             {n=5, t="s", id=34009, name="Shield - Major Stamina", mats="75 Arcane Dust"},
             {n=6, t="s", id=33990, name="Chest - Major Spirit", mats="12 Greater Planar Essence", label="Alternative recipe"},
           }, refs = {
-            {n=0, t="i", id=22563, name="Formula: Superior Wizard Oil"},
             {n=0, t="s", id=28877, name="Arcane Affinity"},
             {n=0, t="i", id=22449, name="Large Prismatic Shard"},
             {n=0, t="i", id=22448, name="Small Prismatic Shard"},
-            {n=0, t="i", id=22565, name="Formula: Large Prismatic Shard"},
-            {n=0, t="s", id=42615, name="Small Prismatic Shard"},
+          }, recipes = {
+            {n=0, t="i", id=22563, name="Formula: Superior Wizard Oil"},
+            {n=0, t="i", id=22565, name="Formula: Large Prismatic Shard", src="The Formula: Large Prismatic Shard is sold by these NPCs, and the Small Prismatic Shard recipe is taught by your trainer."},
           } },
           { range="335 - 340", steps = {
             {n=5, t="s", id=44383, name="Shield - Resilience", mats="5 Large Prismatic Shard, 20 Lesser Planar Essence"},
@@ -901,9 +888,8 @@ ns.data = {
           } },
           { range="520 - 525", steps = {
             {n=1, t="s", id=92370, name="Runed Elementium Rod", mats="1x Runed Titanium Rod, 10x Hypnotic Dust, 6x Greater Celestial Essence, 6x Heavenly Shard, 1x Elementium Rod"},
-          }, refs = {
-            {n=0, t="i", id=65359, name="Formula: Runed Elementium Rod"},
-            {n=0, t="i", id=52721, name="Heavenly Shard"},
+          }, recipes = {
+            {n=0, t="i", id=65359, name="Formula: Runed Elementium Rod", src="The Formula: Runed Elementium Rod is sold by the Enchanting supply vendor near your trainer in the major cities. The recipe costs 1x Heavenly Shard"},
           } },
         },
       },
@@ -1026,8 +1012,8 @@ ns.data = {
           } },
           { range="335 - 350", steps = {
             {n=40, t="s", id=30341, name="White Smoke Flare", mats="40x Elemental Blasting Powder, 40x Netherweave Cloth"},
-          }, refs = {
-            {n=0, t="i", id=23811, name="Schematic: White Smoke Flare"},
+          }, recipes = {
+            {n=0, t="i", id=23811, name="Schematic: White Smoke Flare", src="The Schematic: White Smoke Flare recipe is sold by these vendors"},
           } },
           { range="350 - 375", steps = {
             {n=35, t="s", id=56349, name="Handful of Cobalt Bolts", mats="70 Cobalt Bar"},
@@ -1172,9 +1158,10 @@ ns.data = {
           }, refs = {
             {n=0, t="i", id=6530, name="Nightcrawlers"},
             {n=0, t="i", id=6522, name="Deviate Fish"},
-            {n=0, t="i", id=6661, name="Recipe: Savory Deviate Delight"},
             {n=0, t="s", id=8238, name="Savory Deviate Delight"},
             {n=0, t="i", id=6532, name="Bright Baubles"},
+          }, recipes = {
+            {n=0, t="i", id=6661, name="Recipe: Savory Deviate Delight", src="You can buy the Recipe: Savory Deviate Delight recipe from the Auction House if it's not that expensive and cook them yourself, then sell Savory Deviate Delight, or you can just sell them raw."},
           } },
           { range="200 - 275", steps = {
           } },
@@ -1189,6 +1176,31 @@ ns.data = {
       { prof="Fishing & Cooking", title="Cataclysm Classic Fishing and Cooking Leveling Guide 1-525",
         url="https://www.wow-professions.com/cataclysm/fishing-and-cooking-leveling-guide-cataclysm-classic",
         shopping = {
+        },
+        recipes = {
+          {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish", src="Buy Recipe: Brilliant Smallfish and Recipe: Longjaw Mud Snapper from Harn Longcast"},
+          {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish", src="Buy Recipe: Brilliant Smallfish and Recipe: Longjaw Mud Snapper from Tharynn Bouden"},
+          {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish", src="Learn the recipe Recipe: Brilliant Smallfish, and cook all your fish. This should take your cooking skill above 50. Stop making them at 65 if you caught too many and sell the rest at the Auction House."},
+          {n=0, t="i", id=6328, name="Recipe: Longjaw Mud Snapper", src="Learn Journeyman Cooking from Aska Mistrunner. Then learn Recipe: Longjaw Mud Snapper, and cook all your Longjaw Mud Snapper. Your cooking skill should rise to above 100. (the precise number is not important)."},
+          {n=0, t="i", id=6330, name="Recipe: Bristle Whisker Catfish", src="Buy the Recipe: Bristle Whisker Catfish from Naal Mistrunner in Thunder Bluff."},
+          {n=0, t="i", id=6330, name="Recipe: Bristle Whisker Catfish", src="Find Catherine Leland in Stormwind City and buy Recipe: Bristle Whisker Catfish."},
+          {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish", src="Learn the recipe Recipe: Brilliant Smallfish and cook all your fish. This should take your cooking skill above 50. Stop making them at 65 if you caught too many and sell the rest at the Auction House."},
+          {n=0, t="i", id=6328, name="Recipe: Longjaw Mud Snapper"},
+          {n=0, t="i", id=6330, name="Recipe: Bristle Whisker Catfish", src="Learn Recipe: Bristle Whisker Catfish and then cook all your fish. Your cooking skill must reach at least 150."},
+          {n=0, t="i", id=17062, name="Recipe: Mithril Head Trout", src="Buy these two recipes: Recipe: Mithril Head Trout, Recipe: Filet of Redgill."},
+          {n=0, t="i", id=17062, name="Recipe: Mithril Head Trout", src="Learn Recipe: Mithril Head Trout and start cooking Mithril Head Trout."},
+          {n=0, t="i", id=13949, name="Recipe: Baked Salmon", src="Travel to Feralas and buy Recipe: Baked Salmon from Sheendra Tallgrass / Vivianna."},
+          {n=0, t="i", id=13941, name="Recipe: Filet of Redgill", src="Learn Recipe: Filet of Redgill and make as many as you can."},
+          {n=0, t="i", id=13949, name="Recipe: Baked Salmon", src="Learn Recipe: Baked Salmon and cook Baked Salmon until Cooking 300. You can sell any remaining Fish at the Auction House."},
+          {n=0, t="i", id=27699, name="Recipe: Golden Fish Sticks", src="Buy Recipe: Golden Fish Sticks from Innkeeper Biribi / Rungor."},
+          {n=0, t="i", id=27695, name="Recipe: Feltail Delight", src="Buy Recipe: Feltail Delight from Zurai / Doba (read the \"Kurenai Reputation\" at the bottom of this section below if you can't talk to Doba)"},
+          {n=0, t="i", id=27694, name="Recipe: Blackened Trout", src="Buy Recipe: Blackened Trout from Gambarinka / Doba."},
+          {n=0, t="i", id=27695, name="Recipe: Feltail Delight", src="Learn Recipe: Feltail Delight and cook all your fish."},
+          {n=0, t="i", id=27694, name="Recipe: Blackened Trout", src="Learn Recipe: Blackened Trout and cook Blackened Trout until 320"},
+          {n=0, t="i", id=27699, name="Recipe: Golden Fish Sticks", src="Learn Recipe: Golden Fish Sticks, then cook all your Golden Darter. Your cooking skill will be around 350."},
+          {n=0, t="i", id=65412, name="Recipe: Lightly Fried Lurker", src="(450) Recipe: Lightly Fried Lurker or Recipe: Lurker Lunch"},
+          {n=0, t="i", id=65417, name="Recipe: Pickled Guppy", src="(475) Recipe: Pickled Guppy"},
+          {n=0, t="i", id=65422, name="Recipe: Delicious Sagefish Tail", src="(500) Recipe: Delicious Sagefish Tail or Recipe: Baked Rockfish"},
         },
         sections = {
           { range="415 - 440", steps = {
@@ -1417,17 +1429,16 @@ ns.data = {
           } },
           { range="482 - 490", steps = {
             {n=15, t="s", id=92027, name="Dust of Disappearance", mats="15 Blackfallow Ink"},
-          }, refs = {
+          }, recipes = {
             {n=0, t="i", id=65649, name="Technique: Origami Slime"},
-            {n=0, t="i", id=39502, name="Resilient Parchment"},
           } },
           { range="490 - 500", steps = {
-          }, refs = {
-            {n=0, t="i", id=65650, name="Technique: Origami Rock"},
+          }, recipes = {
+            {n=0, t="i", id=65650, name="Technique: Origami Rock", src="Go to Deepholm and kill Twilight Bloodsmith mobs until you get Technique: Origami Rock. The recipe is a zone drop, so other mobs can drop it too. Learn the recipe and make it until you reach 500."},
           } },
           { range="500 - 510", steps = {
-          }, refs = {
-            {n=0, t="i", id=65651, name="Technique: Origami Beetle"},
+          }, recipes = {
+            {n=0, t="i", id=65651, name="Technique: Origami Beetle", src="Head to Uldum and just kill everything that moves until you get Technique: Origami Beetle (zone drop). Learn the recipe and make it until you reach 510."},
           } },
           { range="510 - 520", steps = {
           }, refs = {
@@ -1511,6 +1522,7 @@ ns.data = {
             {n=0, t="s", id=25339, name="Amulet of the Moon"},
             {n=0, t="i", id=1705, name="Lesser Moonstone"},
             {n=0, t="i", id=1206, name="Moss Agate"},
+          }, recipes = {
             {n=0, t="i", id=20854, name="Design: Amulet of the Moon"},
           } },
           { range="150 - 180", steps = {
@@ -1629,6 +1641,7 @@ ns.data = {
             {n=0, t="s", id=73476, name="Forlorn Shadowspirit Diamond"},
             {n=0, t="i", id=52303, name="Shadowspirit Diamond"},
             {n=0, t="s", id=73478, name="Fire Prism"},
+          }, recipes = {
             {n=0, t="i", id=68782, name="Design: Reverberating Shadowspirit Diamond"},
             {n=0, t="i", id=68783, name="Design: Burning Shadowspirit Diamond"},
             {n=0, t="i", id=68781, name="Design: Agile Shadowspirit Diamond"},
@@ -1720,9 +1733,10 @@ ns.data = {
           { range="180 - 190", steps = {
             {n=10, t="s", id=7149, name="Barbaric Leggings", mats="100x Heavy Leather, 20x Fine Thread, 10x Moss Agate"},
           }, refs = {
-            {n=0, t="i", id=5973, name="Pattern: Barbaric Leggings"},
             {n=0, t="i", id=1206, name="Moss Agate"},
             {n=0, t="i", id=4234, name="Heavy Leather"},
+          }, recipes = {
+            {n=0, t="i", id=5973, name="Pattern: Barbaric Leggings", src="Pattern: Barbaric Leggings is sold by these NPCs."},
           } },
           { range="185 - 200", steps = {
             {n=15, t="s", id=9201, name="Dusky Bracers", mats="240x Heavy Leather, 15x Black Dye, 30x Silken Thread"},
@@ -1908,7 +1922,8 @@ ns.data = {
           { range="1 - 60", steps = {
           }, refs = {
             {n=0, t="i", id=7005, name="Skinning Knife"},
-            {n=0, t="i", id=11166, name="Formula: Enchant Gloves - Skinning"},
+          }, recipes = {
+            {n=0, t="i", id=11166, name="Formula: Enchant Gloves - Skinning", src="If you enchant your gloves with Formula: Enchant Gloves - Skinning, then you can skin an enemy 1 level higher than you normally would be able to do so."},
           } },
           { range="60 - 110", steps = {
           } },
@@ -2025,8 +2040,8 @@ ns.data = {
           } },
           { range="325 - 331", steps = {
             {n=6, t="s", id=26747, name="Bolt of Imbued Netherweave", mats="18 Bolt of Netherweave, 12 Arcane Dust"},
-          }, refs = {
-            {n=0, t="i", id=21892, name="Pattern: Bolt of Imbued Netherweave"},
+          }, recipes = {
+            {n=0, t="i", id=21892, name="Pattern: Bolt of Imbued Netherweave", src="The Pattern: Bolt of Imbued Netherweave is sold by Eiin in Shattrath City."},
           } },
           { range="331 - 336", steps = {
             {n=5, t="s", id=26771, name="Netherweave Pants", mats="30 Bolt of Netherweave, 5 Rune Thread"},

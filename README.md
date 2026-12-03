@@ -12,9 +12,12 @@ did not create, and claims no ownership of or credit for, any of the guide data.
 
 - The addon is unofficial and is not affiliated with or endorsed by WoW-Professions.com.
 - It bundles only the structured facts of each leveling guide (item/spell IDs,
-  quantities, skill ranges). The explanations, maps, routes, trainer locations
-  and alternatives are **not** copied - every guide shows a link to the full
-  original on the site, which is where you should go for the real thing.
+  quantities, skill ranges), plus the site's short lines saying where a needed
+  recipe (Plans, Pattern, Formula, Schematic ...) comes from - those lines are
+  quoted from the site, up to 220 characters each. The explanations, maps,
+  routes, trainer locations and alternatives are **not** copied - every guide
+  shows a link to the full original on the site, which is where you should go
+  for the real thing.
 - The credit line is shown permanently in the addon window, in the `.toc`,
   in `/wowprof about`, and at the top of every generated data file.
 - If you intend to publish this addon (CurseForge, Wago, GitHub ...), ask
@@ -26,6 +29,19 @@ did not create, and claims no ownership of or credit for, any of the guide data.
 - `/wowprof` (or `/wprof`, or the addon-compartment button on retail) opens the window.
 - Pick a profession: shopping list (with how many you already own, bank
   included) and the crafts per skill range. Hover a line for the item/spell tooltip.
+- Blue "Recipe:" lines say where to get a recipe the guide needs (vendor,
+  drop, reputation ...), under the skill range that needs it or in a
+  "Recipes to get" block at the top.
+- When the site links the vendor, trainer or quest giver on such a line, the
+  line ends in "[click for waypoint]". Clicking it sets a
+  [TomTom](https://www.curseforge.com/wow/addons/tomtom) waypoint (one per NPC
+  when there is an Alliance and a Horde one). Without TomTom it sets the
+  built-in map pin where the client has one, otherwise it prints the
+  coordinates. The coordinates come from the site's NPC pages. Currently the
+  site only links NPCs in its Classic Era, Burning Crusade Classic and WoW
+  Forever guides, so only those have waypoints.
+- Tooltips use the addon's own tooltip frame, so hovering a line does not pop
+  up the "currently equipped" item comparison.
 - The link to the full guide sits in a box at the bottom - click it and press Ctrl+C.
 - `/wowprof about` prints the detected game version, data date and credits.
 

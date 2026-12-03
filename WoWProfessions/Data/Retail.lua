@@ -469,6 +469,13 @@ ns.data = {
         url="https://www.wow-professions.com/guides/wow-fishing-leveling-guide",
         shopping = {
         },
+        recipes = {
+          {n=0, t="i", id=244817, name="Recipe: Blood Hunter Lure", src="Blood Hunter Lure - Recipe: Blood Hunter Lure - 5x Gore Guppy"},
+          {n=0, t="i", id=244816, name="Recipe: Lucky Loa Lure", src="Lucky Loa Lure - Recipe: Lucky Loa Lure - 5x Sin'dorei Swarmer"},
+          {n=0, t="i", id=244815, name="Recipe: Ominous Octopus Lure", src="Ominous Octopus Lure - Recipe: Ominous Octopus Lure - 5x Null Voidfish"},
+          {n=0, t="i", id=258511, name="Recipe: Sunwell Fish Lure", src="Sunwell Fish Lure - Recipe: Sunwell Fish Lure - 5x Sin'dorei Swarmer"},
+          {n=0, t="i", id=244791, name="Recipe: Amani Angler's Ward", src="Amani Angler's Ward - Recipe: Amani Angler's Ward - 2x Blood Hunter"},
+        },
         sections = {
         },
       },
@@ -750,6 +757,7 @@ ns.data = {
             {n=0, t="s", id=430607, name="Vicious Flask of Classical Spirits"},
             {n=0, t="s", id=430608, name="Vicious Flask of Honor"},
             {n=0, t="s", id=430610, name="Vicious Flask of Manifested Fury"},
+          }, recipes = {
             {n=0, t="i", id=224020, name="Recipe: Vicious Flask of the Wrecking Ball"},
             {n=0, t="i", id=224017, name="Recipe: Vicious Flask of Honor"},
             {n=0, t="i", id=224018, name="Recipe: Vicious Flask of Classical Spirits"},
@@ -854,13 +862,13 @@ ns.data = {
             {n=10, t="s", id=445111, name="Outsider's Provisions", label="Alternative recipes if you don't want to do the Quest"},
             {n=500, t="i", id=222741, name="Fresh Fillet", label="Alternative recipes if you don't want to do the Quest"},
             {n=200, t="i", id=222739, name="Spiced Meat Stock", mats="Sold by Collector Z'til in the City of Threads.", label="Alternative recipes if you don't want to do the Quest"},
-          }, refs = {
-            {n=0, t="i", id=225894, name="Recipe: Beledar's Bounty"},
+          }, recipes = {
+            {n=0, t="i", id=225894, name="Recipe: Beledar's Bounty", src="Learn the Recipe: Beledar's Bounty recipe, then make 15."},
           } },
           { range="85 - 100", steps = {
             {n=5, t="s", id=445115, name="Everything Stew", mats="75x Portioned Steak, 75x Spiced Meat Stock, 75x Chopped Mycobloom, 75x Fresh Fillet"},
-          }, refs = {
-            {n=0, t="i", id=224418, name="Recipe: Everything Stew"},
+          }, recipes = {
+            {n=0, t="i", id=224418, name="Recipe: Everything Stew", src="The Recipe: Everything Stew is sold by Waxmonger Squick in The Ring of Deeps for 1000x Resonance Crystals."},
           } },
         },
       },
@@ -1109,6 +1117,9 @@ ns.data = {
           {n=2, t="i", id=212495, name="Radiant Ruby"},
           {n=1, t="i", id=212508, name="Stunning Sapphire"},
           {n=17, t="i", id=213753, name="Decorative Lens"},
+        },
+        recipes = {
+          {n=0, t="i", id=224763, name="Design: Cubic Blasphemia", src="Make sure that you don't accidentally buy the Design: Cubic Blasphemia recipe."},
         },
         sections = {
           { range="1 - 15", steps = {
@@ -1488,15 +1499,12 @@ ns.data = {
             {n=28, t="s", id=381393, name="Seamoth Surprise", label="Cooking Discovery"},
             {n=56, t="i", id=194967, name="Aileron Seamoth", mats=", 56x Assorted Exotic Spices, 56x Ribbed Mollusk Meat", label="Cooking Discovery"},
           }, refs = {
-            {n=0, t="i", id=201786, name="Recipe: Salt-Baked Fishcake"},
-            {n=0, t="i", id=197781, name="Salt-Baked Fishcake"},
-            {n=0, t="i", id=201784, name="Recipe: Timely Demise"},
-            {n=0, t="i", id=197778, name="Timely Demise"},
-            {n=0, t="i", id=201787, name="Recipe: Filet of Fangs"},
-            {n=0, t="i", id=197779, name="Filet of Fangs"},
-            {n=0, t="i", id=201785, name="Recipe: Seamoth Surprise"},
-            {n=0, t="i", id=197780, name="Seamoth Surprise"},
             {n=0, t="i", id=198438, name="Draconic Recipe in a Bottle"},
+          }, recipes = {
+            {n=0, t="i", id=201786, name="Recipe: Salt-Baked Fishcake", src="Recipe: Salt-Baked Fishcake - Salt-Baked Fishcake (Mastery)"},
+            {n=0, t="i", id=201784, name="Recipe: Timely Demise", src="Recipe: Timely Demise - Timely Demise (Haste)"},
+            {n=0, t="i", id=201787, name="Recipe: Filet of Fangs", src="Recipe: Filet of Fangs - Filet of Fangs (Critical Strike)"},
+            {n=0, t="i", id=201785, name="Recipe: Seamoth Surprise", src="Recipe: Seamoth Surprise - Seamoth Surprise (Versatility)"},
           } },
           { range="75 - 100", steps = {
             {n=40, t="s", id=381396, name="Feisty Fish Sticks"},
@@ -1527,6 +1535,9 @@ ns.data = {
           {n=180, t="i", id=194124, name="Vibrant Shard"},
           {n=8, t="i", id=191470, name="Writhebark"},
           {n=3, t="i", id=189143, name="Draconium Ore"},
+        },
+        recipes = {
+          {n=0, t="i", id=204976, name="Formula: Spore Keeper's Baton", src="Go to Dustmonger Topuiz and buy Formula: Spore Keeper's Baton."},
         },
         sections = {
           { range="1 - 2", steps = {
@@ -2036,8 +2047,8 @@ ns.data = {
           { range="110 - 120", steps = {
             {n=14, t="s", id=307122, name="Ground Widowbloom", mats="28 Widowbloom"},
             {n=10, t="s", id=343678, name="Crafter's Mark II", mats="150 Death Blossom, 50 Rune Etched Vial, 50 Distilled Death Extract", label="Alternative recipe"},
-          }, refs = {
-            {n=0, t="i", id=183870, name="Recipe: Crafter's Mark II"},
+          }, recipes = {
+            {n=0, t="i", id=183870, name="Recipe: Crafter's Mark II", src="The Recipe: Crafter's Mark II is sold by Ve'nari for 300x Stygia."},
           } },
           { range="120 - 125", steps = {
             {n=7, t="s", id=322301, name="Potion of Sacrificial Anima", mats="42 Widowbloom"},
@@ -2059,7 +2070,7 @@ ns.data = {
           } },
           { range="170 - 175", steps = {
             {n=5, t="s", id=343678, name="Crafter's Mark II", mats="75 Death Blossom, 25 Rune Etched Vial, 25 Distilled Death Extract", label="Alternative recipe"},
-          }, refs = {
+          }, recipes = {
             {n=0, t="i", id=183106, name="Recipe: Eternal Cauldron"},
           } },
         },
@@ -2294,7 +2305,7 @@ ns.data = {
             {n=2, t="s", id=310501, name="Flexible Ectoplasmic Specs", mats="6 Wormfed Gear Assembly, 10 Handful of Laestrite Bolts, 4 Umbryl, 20 Shrouded Cloth"},
           } },
           { range="97 - 100", steps = {
-          }, refs = {
+          }, recipes = {
             {n=0, t="i", id=183097, name="Schematic: PHA7-YNX"},
           } },
         },
@@ -2645,7 +2656,8 @@ ns.data = {
             {n=0, t="i", id=137642, name="Mark of Honor"},
             {n=0, t="i", id=185834, name="Orboreal Distinguishment"},
             {n=0, t="i", id=152668, name="Expulsom"},
-            {n=0, t="i", id=165289, name="Recipe: Sinister Combatant's Plate Armguards"},
+          }, recipes = {
+            {n=0, t="i", id=165289, name="Recipe: Sinister Combatant's Plate Armguards", src="Buy the rank 2 and rank 3 Recipe: Sinister Combatant's Plate Armguards recipe for 6x Mark of Honor."},
           } },
           { range="115 - 120", steps = {
             {n=5, t="s", id=269444, name="Rank 1 - Honorable Combatant's Plate Greaves", mats="250 Storm Silver Ore"},
@@ -2698,10 +2710,10 @@ ns.data = {
             {n=80, t="s", id=259434, name="Rank 2 - Seasoned Loins", mats="800 Stringy Loins, 400 Foosaka"},
             {n=80, t="s", id=259415, name="Rank 2 - Honey-Glazed Haunches", mats="800 Meaty Haunch, 400 Choral Honey"},
             {n=80, t="s", id=259440, name="Rank 2 - Sailor's Pie", mats="800 Briny Flesh, 400 Wild Flour, 320 Foosaka, 320 Fresh Potato"},
-          }, refs = {
-            {n=0, t="i", id=162286, name="Recipe: Honey-Glazed Haunches"},
-            {n=0, t="i", id=162293, name="Recipe: Seasoned Loins"},
-            {n=0, t="i", id=162295, name="Recipe: Sailor's Pie"},
+          }, recipes = {
+            {n=0, t="i", id=162286, name="Recipe: Honey-Glazed Haunches", src="Recipe: Honey-Glazed Haunches - Reward from the World Quest: \"Work Order: Honey-Glazed Haunches\" (this one will show up randomly sometimes on your map)"},
+            {n=0, t="i", id=162293, name="Recipe: Seasoned Loins", src="Recipe: Seasoned Loins - Requires Tortollan Seekers - Revered. Sold by Collector Kojo"},
+            {n=0, t="i", id=162295, name="Recipe: Sailor's Pie", src="Recipe: Sailor's Pie - Reward from the World Quest: \"Work Order: Sailor's Pie\" (this one will show up randomly sometimes on your map)"},
           } },
           { range="140 - 155", steps = {
             {n=15, t="s", id=297084, name="Rank 1 - Abyssal-Fried Rissole", mats="120 Moist Fillet, 45 Foosaka, 75 Wild Flour"},
@@ -2725,11 +2737,11 @@ ns.data = {
         },
         sections = {
           { range="35 - 60", steps = {
-          }, refs = {
-            {n=0, t="i", id=162298, name="Formula: Enchant Ring - Seal of Critical Strike"},
-            {n=0, t="i", id=162301, name="Formula: Enchant Ring - Seal of Versatility"},
-            {n=0, t="i", id=162300, name="Formula: Enchant Ring - Seal of Mastery"},
-            {n=0, t="i", id=162299, name="Formula: Enchant Ring - Seal of Haste"},
+          }, recipes = {
+            {n=0, t="i", id=162298, name="Formula: Enchant Ring - Seal of Critical Strike", src="Formula: Enchant Ring - Seal of Critical Strike - Sold by Collector Kojo. It requires Tortollan Seekers - Revered."},
+            {n=0, t="i", id=162301, name="Formula: Enchant Ring - Seal of Versatility", src="Formula: Enchant Ring - Seal of Versatility - Sold by Collector Kojo. It requires Tortollan Seekers - Revered."},
+            {n=0, t="i", id=162300, name="Formula: Enchant Ring - Seal of Mastery", src="Formula: Enchant Ring - Seal of Mastery - Reward from World quest \"Work Order: Enchant Ring - Seal of Mastery\""},
+            {n=0, t="i", id=162299, name="Formula: Enchant Ring - Seal of Haste", src="Formula: Enchant Ring - Seal of Haste - Reward from World Quest \"Work Order: Enchant Ring - Seal of Haste\""},
           } },
           { range="60 - 75", steps = {
             {n=30, t="s", id=265106, name="Enchanter's Umbral Wand", mats="30 Star Wood, 600 Gloom Dust, 30 Umbra Shard"},
@@ -2749,9 +2761,9 @@ ns.data = {
           } },
           { range="95 - 120", steps = {
             {n=40, t="s", id=255104, name="Rank 2 - Coastal Surge", mats="160 Umbra Shard, 720 Gloom Dust, 40 Veiled Crystal"},
-          }, refs = {
-            {n=0, t="i", id=162315, name="Formula: Enchant Weapon - Coastal Surge"},
-            {n=0, t="i", id=162319, name="Formula: Enchant Weapon - Torrent of Elements"},
+          }, recipes = {
+            {n=0, t="i", id=162315, name="Formula: Enchant Weapon - Coastal Surge", src="Formula: Enchant Weapon - Coastal Surge - Work Order: Enchant Weapon - Coastal Surge Work Order: Enchant Weapon - Coastal Surge"},
+            {n=0, t="i", id=162319, name="Formula: Enchant Weapon - Torrent of Elements", src="Formula: Enchant Weapon - Torrent of Elements - Work Order: Enchant Weapon - Torrent of Elements Work Order: Enchant Weapon - Torrent of Elements"},
             {n=0, t="i", id=162318, name="Formula: Enchant Weapon - Gale-Force Striking"},
             {n=0, t="i", id=162723, name="Formula: Enchant Weapon - Siphoning"},
           } },
@@ -2763,7 +2775,7 @@ ns.data = {
           { range="125 - 150", steps = {
             {n=25, t="s", id=268895, name="Quick Navigation", mats="150 Umbra Shard, 450 Gloom Dust, 25 Veiled Crystal"},
             {n=25, t="s", id=285644, name="Enchanted Tiki Mask", mats="500 Gloom Dust, 50 Umbra Shard", label="Alternative recipe"},
-          }, refs = {
+          }, recipes = {
             {n=0, t="i", id=165696, name="Formula: Enchanted Tiki Mask"},
           } },
           { range="150 - 155", steps = {
@@ -2780,9 +2792,8 @@ ns.data = {
           { range="165 - 175", steps = {
             {n=10, t="s", id=298439, name="Rank 2 - Force Multiplier", mats="50 Umbra Shard, 220 Gloom Dust, 30 Veiled Crystal"},
             {n=10, t="s", id=294783, name="Rank 3 - Notorious Combatant's Sorcerous Scepter", mats="10 Star Wood, 200 Gloom Dust, 50 Umbra Shard, 10 Expulsom", label="Alternative recipe"},
-          }, refs = {
-            {n=0, t="i", id=169540, name="Formula: Notorious Combatant's Sorcerous Scepter"},
-            {n=0, t="i", id=137642, name="Mark of Honor"},
+          }, recipes = {
+            {n=0, t="i", id=169540, name="Formula: Notorious Combatant's Sorcerous Scepter", src="Buy the Rank 3 Formula: Notorious Combatant's Sorcerous Scepter recipe for 4 Mark of Honor from the same NPCs as the rank 2."},
           } },
         },
       },
@@ -2795,6 +2806,9 @@ ns.data = {
           {n=900, t="i", id=163569, name="Insulated Wiring"},
           {n=405, t="i", id=168185, name="Osmenite Ore"},
           {n=55, t="i", id=152668, name="Expulsom"},
+        },
+        recipes = {
+          {n=0, t="i", id=166276, name="Schematic: Unstable Temporal Time Shifter - Rank 3"},
         },
         sections = {
           { range="1 - 30", steps = {
@@ -2818,9 +2832,8 @@ ns.data = {
           } },
           { range="110 - 150", steps = {
             {n=35, t="s", id=283916, name="Rank 3 - Unstable Temporal Time Shifter", mats="280 Monelite Ore, 210 Storm Silver Ore, 525 Insulated Wiring"},
-          }, refs = {
-            {n=0, t="i", id=165844, name="Schematic: Mechantula"},
-            {n=0, t="i", id=165835, name="Pristine Gizmo"},
+          }, recipes = {
+            {n=0, t="i", id=165844, name="Schematic: Mechantula", src="If you complete the Pet Battle Challenge: Gnomeregan, you can buy the Schematic: Mechantula for one Pristine Gizmo."},
           } },
           { range="110 - 125", steps = {
             {n=25, t="s", id=283914, name="Unstable Temporal Time Shifter", mats="300 Monelite Ore, 200 Storm Silver Ore, 400 Insulated Wiring"},
@@ -2929,7 +2942,8 @@ ns.data = {
             {n=5, t="s", id=256245, name="Rank 2 - Darkmoon Card of War", mats="5 Light Parchment, 50 Viridescent Ink, 5 Expulsom"},
           }, refs = {
             {n=0, t="i", id=152668, name="Expulsom"},
-            {n=0, t="i", id=162377, name="Recipe: Darkmoon Card of War"},
+          }, recipes = {
+            {n=0, t="i", id=162377, name="Recipe: Darkmoon Card of War", src="If you are Revered with the Tortollan Seekers, then you can buy the Rank 3 Recipe: Darkmoon Card of War from Collector Kojo. The rank 3 recipe cost fewer Viridescent Ink."},
           } },
           { range="145 - 175", steps = {
             {n=100, t="s", id=298929, name="Maroon Ink", mats="100 Distilled Water, 100 Maroon Pigment"},
@@ -3068,7 +3082,7 @@ ns.data = {
           } },
           { range="75 - 150", steps = {
             {n=150, t="s", id=272440, name="Embroidered Deep Sea Satin", mats="150 Deep Sea Satin, 150 Tidespray Linen, 750 Nylon Thread"},
-          }, refs = {
+          }, recipes = {
             {n=0, t="i", id=163027, name="Pattern: Embroidered Deep Sea Bag"},
           } },
           { range="150 - 160", steps = {
@@ -3079,15 +3093,15 @@ ns.data = {
           { range="160 - 170", steps = {
             {n=10, t="s", id=294845, name="Rank 2 - Notorious Combatant's Satin Bracers", mats="80 Gilded Seaweave, 50 Deep Sea Satin, 60 Nylon Thread, 20 Expulsom"},
           }, refs = {
-            {n=0, t="i", id=169582, name="Recipe: Notorious Combatant's Satin Bracers"},
             {n=0, t="i", id=137642, name="Mark of Honor"},
             {n=0, t="i", id=185834, name="Orboreal Distinguishment"},
+          }, recipes = {
+            {n=0, t="i", id=169582, name="Recipe: Notorious Combatant's Satin Bracers", src="Buy the rank 2 Recipe: Notorious Combatant's Satin Bracers recipe for 2 Mark of Honor from Dazzerian (Horde) / Crafticus Mindbender (Alliance) at Nazjatar."},
           } },
           { range="170 - 175", steps = {
             {n=5, t="s", id=294846, name="Rank 3 - Notorious Combatant's Satin Bracers", mats="35 Gilded Seaweave, 20 Deep Sea Satin, 25 Nylon Thread, 5 Expulsom"},
-          }, refs = {
-            {n=0, t="i", id=169583, name="Recipe: Notorious Combatant's Satin Bracers"},
-            {n=0, t="i", id=137642, name="Mark of Honor"},
+          }, recipes = {
+            {n=0, t="i", id=169583, name="Recipe: Notorious Combatant's Satin Bracers", src="Buy the rank 3 Recipe: Notorious Combatant's Satin Bracers recipe for 4 Mark of Honor from the same NPCs as the rank 2."},
           } },
         },
       },
@@ -3138,6 +3152,9 @@ ns.data = {
           {n=120, t="i", id=123919, name="Felslate"},
           {n=28, t="i", id=124124, name="Blood of Sargeras"},
         },
+        recipes = {
+          {n=0, t="i", id=123920, name="Recipe: Demonsteel Armguards", src="The last quest is Tribal Knowledge, and the reward is [Recipe: Demonsteel Armguards]. You can buy the rest of the armor set from Urael at Suramar after you complete the quest."},
+        },
         sections = {
           { range="1 - 60", steps = {
             {n=60, t="s", id=184442, name="Demonsteel Bar", mats="120 x Felslate, 60 x Leystone Ore"},
@@ -3145,15 +3162,24 @@ ns.data = {
           { range="60 - 100", steps = {
             {n=14, t="s", id=182983, name="Rank 3 - Demonsteel Waistguard", mats="56 Demonsteel Bar, 28 Blood of Sargeras."},
           }, refs = {
-            {n=0, t="i", id=123921, name="Recipe: Demonsteel Waistguard"},
             {n=0, t="s", id=182945, name="Rank 1 - Demonsteel Waistguard"},
-            {n=0, t="i", id=123949, name="Recipe: Demonsteel Waistguard - Rank 3"},
+          }, recipes = {
+            {n=0, t="i", id=123921, name="Recipe: Demonsteel Waistguard", src="You can buy the Recipe: Demonsteel Waistguard recipe from Urael at Suramar. I recommend the Waistguard because it's really easy to get the rank 3 version of this recipe."},
+            {n=0, t="i", id=123949, name="Recipe: Demonsteel Waistguard - Rank 3", src="[Recipe: Demonsteel Waistguard - Rank 3] is sold by Strap Bucklebolt for 500 Sightless Eye at the Dalaran Sewers. Check out my Sightless Eye farming guide, and you can get the 500 in about 15-20 minutes."},
           } },
         },
       },
       { prof="Cooking", title="Legion Cooking Leveling Guide 1-100",
         url="https://www.wow-professions.com/guides/legion-cooking-leveling",
         shopping = {
+        },
+        recipes = {
+          {n=0, t="i", id=133827, name="Recipe: Bear Tartare", src="[Recipe: Bear Tartare] - Dropped by Mordvigbjorn at Stormheim."},
+          {n=0, t="i", id=133818, name="Recipe: Barracuda Mrglgagh"},
+          {n=0, t="i", id=133810, name="Recipe: Salt and Pepper Shank"},
+          {n=0, t="i", id=133812, name="Recipe: Deep-Fried Mossgill"},
+          {n=0, t="i", id=133816, name="Recipe: Leybeque Ribs", src="[Recipe: Leybeque Ribs] - Dropped by Myonix at Suramar."},
+          {n=0, t="i", id=133828, name="Recipe: Fighter Chow"},
         },
         sections = {
           { range="1 - 50", steps = {
@@ -3165,8 +3191,6 @@ ns.data = {
           } },
           { range="50 - 100", steps = {
           }, refs = {
-            {n=0, t="i", id=142331, name="Recipe: Spiced Falcosaur Omelet"},
-            {n=0, t="i", id=142336, name="Falcosaur Egg"},
             {n=0, t="s", id=201555, name="Azshari Salad"},
             {n=0, t="i", id=124117, name="Lean Shank"},
             {n=0, t="i", id=124111, name="Runescale Koi"},
@@ -3187,12 +3211,19 @@ ns.data = {
             {n=0, t="s", id=201554, name="The Hungry Magister"},
             {n=0, t="i", id=124118, name="Fatty Bearsteak"},
             {n=0, t="i", id=124119, name="Big Gamy Ribs"},
+          }, recipes = {
+            {n=0, t="i", id=142331, name="Recipe: Spiced Falcosaur Omelet", src="If you are revered with the Wardens, then you can buy [Recipe: Spiced Falcosaur Omelet] from Marin Bladewing at Azsuna and use that to level to 100. You will need a lot of [Falcosaur Egg], around 120-150."},
           } },
         },
       },
       { prof="Enchanting", title="Legion Enchanting Leveling Guide 1-100",
         url="https://www.wow-professions.com/guides/legion-enchanting-leveling",
         shopping = {
+        },
+        recipes = {
+          {n=0, t="i", id=128582, name="Formula: Enchant Ring - Word of Versatility", src="2 - The Last Few - Buy and learn Formula: Enchant Ring - Word of Versatility from the quest giver before you make these."},
+          {n=0, t="i", id=140634, name="Formula: Ley Shatter", src="Formula: Ley Shatter is sold by Ildine Sorrowspear."},
+          {n=0, t="i", id=152658, name="Formula: Chaos Shatter"},
         },
         sections = {
           { range="6 - 25", steps = {
@@ -3206,19 +3237,19 @@ ns.data = {
             {n=55, t="s", id=191010, name="Rank 3 - Word of Haste", mats="550 x Arkhana", label="Alternative recipes"},
             {n=55, t="s", id=191011, name="Rank 3 - Word of Mastery", mats="550 x Arkhana", label="Alternative recipes"},
             {n=55, t="s", id=191012, name="Rank 3 - Word of Versatility", mats="550 x Arkhana", label="Alternative recipes"},
-          }, refs = {
-            {n=0, t="i", id=128599, name="Formula: Enchant Ring - Word of Versatility - Rank 3"},
+          }, recipes = {
+            {n=0, t="i", id=128599, name="Formula: Enchant Ring - Word of Versatility - Rank 3", src="You can get the Formula: Enchant Ring - Word of Versatility - Rank 3 recipe from Sylvia Hartshorn if you are honored with the Dreamweavers."},
           } },
           { range="70 - 100", steps = {
             {n=30, t="s", id=191013, name="Rank 3 - Binding of Critical Strike", mats="120 x Chaos Crystal, 1050 x Arkhana"},
             {n=30, t="s", id=191014, name="Rank 3 - Binding of Haste", mats="120 x Chaos Crystal, 1050 x Arkhana"},
             {n=30, t="s", id=191015, name="Rank 3 - Binding of Mastery", mats="120 x Chaos Crystal, 1050 x Arkhana"},
             {n=30, t="s", id=191016, name="Rank 3 - Binding of Versatility", mats="120 x Chaos Crystal, 1050 x Arkhana"},
-          }, refs = {
-            {n=0, t="i", id=128600, name="Formula: Enchant Ring - Binding of Critical Strike"},
-            {n=0, t="i", id=128601, name="Formula: Enchant Ring - Binding of Haste"},
-            {n=0, t="i", id=128602, name="Formula: Enchant Ring - Binding of Mastery"},
-            {n=0, t="i", id=128603, name="Formula: Enchant Ring - Binding of Versatility"},
+          }, recipes = {
+            {n=0, t="i", id=128600, name="Formula: Enchant Ring - Binding of Critical Strike", src="Formula: Enchant Ring - Binding of Critical Strike - The Nightfallen - Exalted - Sold by First Arcanist Thalyssra at Suramar."},
+            {n=0, t="i", id=128601, name="Formula: Enchant Ring - Binding of Haste", src="Formula: Enchant Ring - Binding of Haste - Dreamweavers - Exalted - Sold by Sylvia Hartshorn at Val'sharah."},
+            {n=0, t="i", id=128602, name="Formula: Enchant Ring - Binding of Mastery", src="Formula: Enchant Ring - Binding of Mastery - The Nightfallen - Exalted - Sold by First Arcanist Thalyssra at Suramar."},
+            {n=0, t="i", id=128603, name="Formula: Enchant Ring - Binding of Versatility", src="Formula: Enchant Ring - Binding of Versatility - The Nightfallen - Exalted - Sold by First Arcanist Thalyssra at Suramar."},
           } },
         },
       },
@@ -3257,6 +3288,9 @@ ns.data = {
         url="https://www.wow-professions.com/guides/legion-inscription-leveling",
         shopping = {
         },
+        recipes = {
+          {n=0, t="i", id=152725, name="Technique: Mass Mill Astral Glory"},
+        },
         sections = {
           { range="1 - 25", steps = {
           }, refs = {
@@ -3265,8 +3299,9 @@ ns.data = {
           { range="25 - 40", steps = {
             {n=20, t="s", id=227043, name="Tome of the Tranquil Mind", mats="20 x Sallow Pigment"},
           }, refs = {
-            {n=0, t="i", id=141447, name="Technique: Tome of the Tranquil Mind"},
             {n=0, t="i", id=39354, name="Light Parchment"},
+          }, recipes = {
+            {n=0, t="i", id=141447, name="Technique: Tome of the Tranquil Mind", src="Look for a scroll behind your trainer on the counter in the back of The Scribes Sacellum in Dalaran and loot Technique: Tome of the Tranquil Mind from it. (it's near the small blue rug with a chair on it)."},
           } },
           { range="40 - 100", steps = {
           }, refs = {
@@ -3366,6 +3401,9 @@ ns.data = {
         url="https://www.wow-professions.com/guides/legion-leatherworking-leveling",
         shopping = {
         },
+        recipes = {
+          {n=0, t="i", id=140644, name="Recipe: Gravenscale Armbands"},
+        },
         sections = {
           { range="1 - 75", steps = {
             {n=90, t="s", id=194711, name="Rank 3 - Warhide Bindings", mats="810 x Stonehide Leather"},
@@ -3382,10 +3420,11 @@ ns.data = {
             {n=25, t="s", id=194772, name="Rank 3 - Gravenscale Grips", mats="2750 x Stormscale"},
           }, refs = {
             {n=0, t="i", id=124124, name="Blood of Sargeras"},
-            {n=0, t="i", id=137924, name="Recipe: Gravenscale Armbands"},
-            {n=0, t="i", id=137892, name="Recipe: Dreadleather Bindings"},
-            {n=0, t="i", id=137897, name="Recipe: Dreadleather Gloves"},
-            {n=0, t="i", id=137929, name="Recipe: Gravenscale Grips"},
+          }, recipes = {
+            {n=0, t="i", id=137924, name="Recipe: Gravenscale Armbands", src="[Recipe: Gravenscale Armbands] is a world drop at Broken Isle, so you can get this by basically playing a game, doing quests and killing mobs. I'm not sure if it drops from instances."},
+            {n=0, t="i", id=137892, name="Recipe: Dreadleather Bindings", src="[Recipe: Dreadleather Bindings] can be found in the Small Treasure Chest at the end of Withered Army Training scenario. Read this wowhead comment on how to unlock this."},
+            {n=0, t="i", id=137897, name="Recipe: Dreadleather Gloves", src="[Recipe: Dreadleather Gloves] is dropped by Advisor Vandros in The Arcway dungeon."},
+            {n=0, t="i", id=137929, name="Recipe: Gravenscale Grips", src="[Recipe: Gravenscale Grips] is dropped by Advisor Melandrus in the Court of Stars dungeon."},
           } },
         },
       },
@@ -3417,10 +3456,11 @@ ns.data = {
           }, refs = {
             {n=0, t="i", id=127681, name="Sharp Spritethorn"},
             {n=0, t="i", id=127037, name="Runic Catgut"},
+          }, recipes = {
             {n=0, t="i", id=137956, name="Pattern: Silkweave Pantaloons"},
-            {n=0, t="i", id=137954, name="Pattern: Silkweave Cinch rank 2"},
-            {n=0, t="i", id=138015, name="Pattern: Silkweave Pantaloons"},
-            {n=0, t="i", id=137962, name="Pattern: Silkweave Cinch Rank 3"},
+            {n=0, t="i", id=137954, name="Pattern: Silkweave Cinch rank 2", src="[Pattern: Silkweave Cinch rank 2] - is sold by Strap Bucklebolt for 250 [Sightless Eye] at the Dalaran Sewers. Check out my Sightless Eye farming guide, and you can get the 250 in about 10-15 minutes."},
+            {n=0, t="i", id=138015, name="Pattern: Silkweave Pantaloons", src="[Pattern: Silkweave Pantaloons] requires Honored reputation with Court of Farondis. (just do quests at Azsuna to get the reputation). The recipe is sold by Veridis Fallon at Azsuna."},
+            {n=0, t="i", id=137962, name="Pattern: Silkweave Cinch Rank 3", src="[Pattern: Silkweave Cinch Rank 3] - is sold by Strap Bucklebolt for 500 [Sightless Eye] at the Dalaran Sewers."},
           } },
           { range="54 - 60", steps = {
             {n=6, t="s", id=185962, name="Imbued Silkweave", mats="60 x [Shal'dorei Silk], 18 x [Arkhana]"},
@@ -3433,11 +3473,12 @@ ns.data = {
           }, refs = {
             {n=0, t="i", id=127681, name="Sharp Spritethorn"},
             {n=0, t="i", id=127037, name="Runic Catgut"},
-            {n=0, t="i", id=127022, name="Pattern: Imbued Silkweave Cinch"},
-            {n=0, t="i", id=127027, name="Pattern: Imbued Silkweave Slippers"},
+          }, recipes = {
+            {n=0, t="i", id=127022, name="Pattern: Imbued Silkweave Cinch", src="[Pattern: Imbued Silkweave Cinch] - sold by Leyweaver Erenyi at Val'sharah."},
+            {n=0, t="i", id=127027, name="Pattern: Imbued Silkweave Slippers", src="[Pattern: Imbued Silkweave Slippers] - sold by Leyweaver Yaphisteia at Highmountain."},
             {n=0, t="i", id=137966, name="Pattern: Imbued Silkweave Cinch"},
-            {n=0, t="i", id=137974, name="Pattern: Imbued Silkweave Cinch"},
-            {n=0, t="i", id=137979, name="Pattern: Imbued Silkweave Slippers"},
+            {n=0, t="i", id=137974, name="Pattern: Imbued Silkweave Cinch", src="[Pattern: Imbued Silkweave Cinch] - sold by Strap Bucklebolt for 500 [Sightless Eye] at the Dalaran Sewers."},
+            {n=0, t="i", id=137979, name="Pattern: Imbued Silkweave Slippers", src="[Pattern: Imbued Silkweave Slippers] - The Nightfallen - Exalted - Sold by First Arcanist Thalyssra at Suramar."},
           } },
         },
       },
@@ -3479,12 +3520,17 @@ ns.data = {
         url="https://www.wow-professions.com/guides/draenor-blacksmithing-leveling",
         shopping = {
         },
+        recipes = {
+          {n=0, t="i", id=118044, name="Recipe: Truesteel Reshaper"},
+          {n=0, t="i", id=122705, name="Recipe: Riddle of Truesteel"},
+        },
         sections = {
           { range="1 - 100", steps = {
             {n=99, t="s", id=182116, name="Riddle of Truesteel", mats="99 x Primal Spirit, 495 x True Iron Ore, 495 x Blackrock Ore"},
           }, refs = {
-            {n=0, t="i", id=122705, name="Recipe: Riddle of Truesteel"},
             {n=0, t="i", id=120945, name="Primal Spirit"},
+          }, recipes = {
+            {n=0, t="i", id=122705, name="Recipe: Riddle of Truesteel", src="You can buy the [Recipe: Riddle of Truesteel] recipe from the Ore Trader for 60 x True Iron Ore"},
           } },
         },
       },
@@ -3552,16 +3598,16 @@ ns.data = {
           } },
           { range="30 - 100", steps = {
             {n=70, t="s", id=169078, name="Didi's Delicate Assembly", mats="1050 True Iron Ore, 1050 Blackrock Ore"},
-          }, refs = {
-            {n=0, t="s", id=177054, name="Secrets of Draenor Engineering"},
+          }, recipes = {
             {n=0, t="i", id=118493, name="Schematic: Didi's Delicate Assembly"},
             {n=0, t="i", id=122712, name="Schematic: Primal Welding"},
           } },
           { range="30 - 100", steps = {
             {n=70, t="s", id=182120, name="Primal Welding", mats="70 x Primal Spirit, 350 x True Iron Ore, 350 x Blackrock Ore"},
           }, refs = {
-            {n=0, t="i", id=122712, name="Schematic: Primal Welding"},
             {n=0, t="i", id=120945, name="Primal Spirit"},
+          }, recipes = {
+            {n=0, t="i", id=122712, name="Schematic: Primal Welding", src="You can buy the [Schematic: Primal Welding] recipe from the Ore Trader for 60 x Blackrock Ore"},
           } },
         },
       },
@@ -3590,24 +3636,27 @@ ns.data = {
           }, refs = {
             {n=0, t="i", id=39505, name="Virtuoso Inking Set"},
             {n=0, t="i", id=39354, name="Light Parchment"},
-            {n=0, t="s", id=177045, name="Secrets of Draenor Inscription"},
+          }, recipes = {
             {n=0, t="i", id=118614, name="Technique: Volatile Crystal"},
             {n=0, t="i", id=122713, name="Technique: The Spirit of War"},
           } },
           { range="25 - 100", steps = {
             {n=75, t="s", id=182125, name="The Spirit of War", mats="75 x Primal Spirit, 300 Cerulean Pigment"},
           }, refs = {
-            {n=0, t="i", id=122713, name="Technique: The Spirit of War"},
-            {n=0, t="i", id=114931, name="Cerulean Pigment"},
             {n=0, t="i", id=120945, name="Primal Spirit"},
             {n=0, t="i", id=109126, name="Gorgrond Flytrap"},
             {n=0, t="i", id=109124, name="Frostweed"},
+          }, recipes = {
+            {n=0, t="i", id=122713, name="Technique: The Spirit of War", src="You can buy the Technique: The Spirit of War recipe from the Herb Trader for 20 Cerulean Pigment"},
           } },
         },
       },
       { prof="Jewelcrafting", title="Draenor Jewelcrafting Leveling Guide 1 - 100",
         url="https://www.wow-professions.com/guides/draenor-jewelcrafting-leveling",
         shopping = {
+        },
+        recipes = {
+          {n=0, t="i", id=116108, name="Recipe: Reflecting Prism"},
         },
         sections = {
           { range="55 - 100", steps = {
@@ -3628,23 +3677,24 @@ ns.data = {
         sections = {
           { range="1 - 55", steps = {
             {n=55, t="s", id=178208, name="Drums of Fury", mats="275 Raw Beast Hide"},
-          }, refs = {
-            {n=0, t="s", id=176089, name="Secrets of Draenor Leatherworking"},
+          }, recipes = {
             {n=0, t="i", id=120258, name="Recipe: Drums of Fury"},
           } },
           { range="55 - 100", steps = {
             {n=45, t="s", id=171266, name="Leather Refurbishing Kit", mats="1350 x Raw Beast Hide"},
           }, refs = {
             {n=0, t="s", id=176089, name="Secrets of Draenor Leatherworking"},
+          }, recipes = {
             {n=0, t="i", id=116325, name="Recipe: Leather Refurbishing Kit"},
             {n=0, t="i", id=122715, name="Recipe: Spiritual Leathercraft"},
           } },
           { range="55 - 100", steps = {
             {n=45, t="s", id=182121, name="Spiritual Leathercraft", mats="45 x Primal Spirit, 450 x Raw Beast Hide"},
           }, refs = {
-            {n=0, t="i", id=122715, name="Recipe: Spiritual Leathercraft"},
-            {n=0, t="i", id=110609, name="Raw Beast Hide"},
             {n=0, t="i", id=120945, name="Primal Spirit"},
+            {n=0, t="i", id=110609, name="Raw Beast Hide"},
+          }, recipes = {
+            {n=0, t="i", id=122715, name="Recipe: Spiritual Leathercraft", src="You can buy the [Recipe: Spiritual Leathercraft] from the Leather Trader for 60 [Raw Beast Hide]"},
           } },
         },
       },
@@ -3672,14 +3722,15 @@ ns.data = {
           { range="1 - 2", steps = {
           }, refs = {
             {n=0, t="s", id=176058, name="Secrets of Draenor Tailoring"},
-            {n=0, t="i", id=114852, name="Pattern: Hexweave Embroidery"},
+          }, recipes = {
+            {n=0, t="i", id=114852, name="Pattern: Hexweave Embroidery", src="Buy [Pattern: Hexweave Embroidery] at Ashran from Steven Cochrane (Alliance) at Stormshield, or from Petir Starocean (Horde) at Warspear.(you can also buy it at the Tailoring Emporium at your garrison)"},
           } },
           { range="2 - 50", steps = {
             {n=150, t="s", id=172539, name="Antiseptic Bandage", mats="750 x Sumptuous Fur"},
           } },
           { range="50 - 100", steps = {
             {n=50, t="s", id=168836, name="Hexweave Embroidery", mats="1500 x Sumptuous Fur"},
-          }, refs = {
+          }, recipes = {
             {n=0, t="i", id=122716, name="Pattern: Primal Weaving"},
           } },
           { range="1 - 25", steps = {
@@ -3688,8 +3739,9 @@ ns.data = {
           { range="25 - 100", steps = {
             {n=75, t="s", id=182123, name="Primal Weaving", mats="75 x Primal Spirit, 750 x Sumptuous Fur"},
           }, refs = {
-            {n=0, t="i", id=122716, name="Pattern: Primal Weaving"},
             {n=0, t="i", id=120945, name="Primal Spirit"},
+          }, recipes = {
+            {n=0, t="i", id=122716, name="Pattern: Primal Weaving", src="You can buy the [Pattern: Primal Weaving] recipe from the Fur Trader for 60 x Sumptuous Fur"},
           } },
         },
       },
@@ -3947,9 +3999,10 @@ ns.data = {
           { range="51 - 75", steps = {
             {n=24, t="s", id=124608, name="Contender's Leather Bracers", mats="288 Mist-Touched Leather"},
           }, refs = {
-            {n=0, t="i", id=86250, name="Pattern: Contender's Leather Bracers"},
             {n=0, t="i", id=76061, name="Spirit of Harmony"},
             {n=0, t="i", id=89112, name="Mote of Harmony"},
+          }, recipes = {
+            {n=0, t="i", id=86250, name="Pattern: Contender's Leather Bracers", src="Pattern: Contender's Leather Bracers is sold by Krogo Darkhide (Horde) in Shrine of Two Moons and Tanner Pang (Alliance) in Shrine of Seven Stars for 1 Spirit of Harmony."},
           } },
         },
       },
@@ -3990,9 +4043,10 @@ ns.data = {
           { range="60 - 75", steps = {
             {n=15, t="s", id=125544, name="Contender's Satin Cuffs", mats="45 Bolt of Windwool Cloth"},
           }, refs = {
-            {n=0, t="i", id=86365, name="Pattern: Contender's Satin Cuffs"},
             {n=0, t="i", id=76061, name="Spirit of Harmony"},
             {n=0, t="i", id=89112, name="Mote of Harmony"},
+          }, recipes = {
+            {n=0, t="i", id=86365, name="Pattern: Contender's Satin Cuffs", src="[Pattern: Contender's Satin Cuffs] is sold by Esha the Loommaiden (Horde) at Shrine of Two Moons and by Raishen the Needle (Alliance) at Shrine of Seven Stars for one [Spirit of Harmony]."},
           } },
         },
       },
@@ -4097,8 +4151,7 @@ ns.data = {
             {n=10, t="s", id=76261, name="Hardened Obsidium Breastplate", mats="40 x Folded Obsidium, 60 x Elementium Bar"},
           }, refs = {
             {n=0, t="s", id=76269, name="Redsteel Helm"},
-            {n=0, t="s", id=76442, name="Pyrium Weapon Chain"},
-            {n=0, t="i", id=51950, name="Pyrium Bar"},
+          }, recipes = {
             {n=0, t="i", id=66103, name="Plans: Pyrium Weapon Chain"},
           } },
           { range="60 - 70", steps = {
@@ -4128,45 +4181,31 @@ ns.data = {
           } },
           { range="10 - 25", steps = {
           }, refs = {
-            {n=0, t="i", id=53067, name="Striped Lurker"},
-            {n=0, t="i", id=65412, name="Recipe: Lightly Fried Lurker"},
-            {n=0, t="i", id=53068, name="Lavascale Catfish"},
-            {n=0, t="i", id=65407, name="Recipe: Lavascale Fillet"},
             {n=0, t="i", id=62791, name="Blood Shrimp"},
-            {n=0, t="i", id=65406, name="Recipe: Whitecrest Gumbo"},
-            {n=0, t="i", id=62779, name="Monstrous Claw"},
-            {n=0, t="i", id=65413, name="Recipe: Seasoned Crab"},
-            {n=0, t="i", id=62780, name="Snake Eye"},
-            {n=0, t="i", id=65410, name="Recipe: Salted Eye"},
             {n=0, t="i", id=52340, name="Abyssal Clam"},
+          }, recipes = {
+            {n=0, t="i", id=65412, name="Recipe: Lightly Fried Lurker", src="[Striped Lurker] - [Recipe: Lightly Fried Lurker]"},
+            {n=0, t="i", id=65407, name="Recipe: Lavascale Fillet", src="[Lavascale Catfish] - [Recipe: Lavascale Fillet]"},
+            {n=0, t="i", id=65406, name="Recipe: Whitecrest Gumbo", src="[Blood Shrimp] - [Recipe: Whitecrest Gumbo]"},
+            {n=0, t="i", id=65413, name="Recipe: Seasoned Crab", src="[Monstrous Claw] - [Recipe: Seasoned Crab]"},
+            {n=0, t="i", id=65410, name="Recipe: Salted Eye", src="[Snake Eye] - [Recipe: Salted Eye]"},
           } },
           { range="25 - 50", steps = {
-          }, refs = {
-            {n=0, t="i", id=53064, name="Highland Guppy"},
-            {n=0, t="i", id=65417, name="Recipe: Pickled Guppy"},
-            {n=0, t="i", id=62791, name="Blood Shrimp"},
-            {n=0, t="i", id=65418, name="Recipe: Hearty Seafood Soup"},
-            {n=0, t="i", id=62781, name="Giant Turtle Tongue"},
-            {n=0, t="i", id=65419, name="Recipe: Tender Baked Turtle"},
+          }, recipes = {
+            {n=0, t="i", id=65417, name="Recipe: Pickled Guppy", src="[Highland Guppy] - [Recipe: Pickled Guppy]"},
+            {n=0, t="i", id=65418, name="Recipe: Hearty Seafood Soup", src="[Blood Shrimp] - [Recipe: Hearty Seafood Soup]"},
+            {n=0, t="i", id=65419, name="Recipe: Tender Baked Turtle", src="[Giant Turtle Tongue] - [Recipe: Tender Baked Turtle]"},
           } },
           { range="50 - 75", steps = {
-          }, refs = {
-            {n=0, t="i", id=53071, name="Algaefin Rockfish"},
-            {n=0, t="i", id=65426, name="Recipe: Baked Rockfish"},
-            {n=0, t="i", id=62783, name="Basilisk \"Liver\""},
-            {n=0, t="i", id=65427, name="Recipe: Basilisk Liverdog"},
-            {n=0, t="i", id=62784, name="Crocolisk Tail"},
-            {n=0, t="i", id=65429, name="Recipe: Beer-Basted Crocolisk"},
-            {n=0, t="i", id=53066, name="Blackbelly Mudfish"},
-            {n=0, t="i", id=65424, name="Recipe: Blackbelly Sushi"},
-            {n=0, t="i", id=53072, name="Deepsea Sagefish"},
-            {n=0, t="i", id=65422, name="Recipe: Delicious Sagefish Tail"},
-            {n=0, t="i", id=62782, name="Dragon Flank"},
-            {n=0, t="i", id=65428, name="Recipe: Grilled Dragon"},
-            {n=0, t="i", id=53068, name="Lavascale Catfish"},
-            {n=0, t="i", id=65409, name="Recipe: Lavascale Minestrone"},
-            {n=0, t="i", id=53070, name="Fathom Eel"},
-            {n=0, t="i", id=65425, name="Recipe: Skewered Eel"},
+          }, recipes = {
+            {n=0, t="i", id=65426, name="Recipe: Baked Rockfish", src="[Algaefin Rockfish] - [Recipe: Baked Rockfish]"},
+            {n=0, t="i", id=65427, name="Recipe: Basilisk Liverdog", src="[Basilisk \"Liver\"] - [Recipe: Basilisk Liverdog]"},
+            {n=0, t="i", id=65429, name="Recipe: Beer-Basted Crocolisk", src="[Crocolisk Tail] - [Recipe: Beer-Basted Crocolisk]"},
+            {n=0, t="i", id=65424, name="Recipe: Blackbelly Sushi", src="[Blackbelly Mudfish] - [Recipe: Blackbelly Sushi]"},
+            {n=0, t="i", id=65422, name="Recipe: Delicious Sagefish Tail", src="[Deepsea Sagefish] - [Recipe: Delicious Sagefish Tail]"},
+            {n=0, t="i", id=65428, name="Recipe: Grilled Dragon", src="[Dragon Flank] - [Recipe: Grilled Dragon]"},
+            {n=0, t="i", id=65409, name="Recipe: Lavascale Minestrone", src="[Lavascale Catfish] - [Recipe: Lavascale Minestrone]"},
+            {n=0, t="i", id=65425, name="Recipe: Skewered Eel", src="[Fathom Eel] - [Recipe: Skewered Eel]"},
           } },
         },
       },
@@ -4269,8 +4308,9 @@ ns.data = {
           { range="1 - 60", steps = {
             {n=100, t="s", id=86646, name="Origami Beetle", mats="300 x Light Parchment"},
           }, refs = {
-            {n=0, t="i", id=65651, name="Technique: Origami Beetle"},
             {n=0, t="i", id=39354, name="Light Parchment"},
+          }, recipes = {
+            {n=0, t="i", id=65651, name="Technique: Origami Beetle"},
           } },
           { range="60 - 61", steps = {
             {n=1, t="s", id=86654, name="Forged Documents", mats="1 x Light Parchment, 1 x Blackfallow Ink"},
@@ -4358,8 +4398,8 @@ ns.data = {
           } },
           { range="60 - 65", steps = {
             {n=5, t="s", id=78446, name="Vicious Leather Bracers", mats="50 Heavy Savage Leather, 50 Volatile Fire"},
-          }, refs = {
-            {n=0, t="i", id=67046, name="Pattern: Vicious Leather Bracers"},
+          }, recipes = {
+            {n=0, t="i", id=67046, name="Pattern: Vicious Leather Bracers", src="Pattern: Vicious Leather Bracers is sold by the same vendors mentioned previously."},
           } },
           { range="65 - 70", steps = {
             {n=5, t="s", id=78454, name="Vicious Leather Boots", mats="50 Heavy Savage Leather, 50 Volatile Fire"},
@@ -4563,15 +4603,14 @@ ns.data = {
           } },
           { range="60 - 65", steps = {
             {n=5, t="s", id=47672, name="Enchant Cloak - Mighty Stamina", mats="75 Infinite Dust, 10 Greater Cosmic Essence"},
-          }, refs = {
-            {n=0, t="i", id=44471, name="Formula: Enchant Cloak - Mighty Stamina"},
+          }, recipes = {
+            {n=0, t="i", id=44471, name="Formula: Enchant Cloak - Mighty Stamina", src="[Formula: Enchant Cloak - Mighty Stamina] is sold by Vanessa Sellers at Northrend Dalaran for 4 Dream Shards. (The version of Vanessa Sellers in Legion Dalaran does not sell the Northrend enchant recipes)"},
           } },
           { range="65 - 75", steps = {
             {n=10, t="s", id=47899, name="Enchant Cloak - Wisdom", mats="60 Greater Cosmic Essence, 10 Abyss Crystal"},
             {n=10, t="s", id=44631, name="Shadow Armor", mats="120 Infinite Dust, 10 Abyss Crystal"},
-          }, refs = {
+          }, recipes = {
             {n=0, t="i", id=37349, name="Formula: Enchant Cloak - Shadow Armor"},
-            {n=0, t="i", id=44488, name="Formula: Enchant Cloak - Wisdom"},
           } },
         },
       },
@@ -4785,13 +4824,13 @@ ns.data = {
           } },
           { range="45 - 50", steps = {
             {n=5, t="i", id=43264, name="Overcast Bracers", mats="40 Heavy Borean Leather, 5 Eternal Water"},
-          }, refs = {
-            {n=0, t="i", id=44524, name="Pattern: Overcast Bracers"},
+          }, recipes = {
+            {n=0, t="i", id=44524, name="Pattern: Overcast Bracers", src="[Pattern: Overcast Bracers] is sold by Braeg Stoutbeard. (He is in front of the building where the Leatherworking trainer is)"},
           } },
           { range="50 - 60", steps = {
             {n=13, t="s", id=60721, name="Overcast Handwraps", mats="130 Heavy Borean Leather, 13 Eternal Water"},
-          }, refs = {
-            {n=0, t="i", id=44525, name="Pattern: Overcast Handwraps"},
+          }, recipes = {
+            {n=0, t="i", id=44525, name="Pattern: Overcast Handwraps", src="[Pattern: Overcast Handwraps] is sold by Braeg Stoutbeard. (He is in front of the building where the Leatherworking trainer is)"},
           } },
           { range="60 - 65", steps = {
             {n=5, t="s", id=50965, name="Frosthide Leg Armor", mats="10 Arctic Fur, 10 Nerubian Chitin, 5 Frozen Orb"},
@@ -4802,10 +4841,10 @@ ns.data = {
           { range="65 - 75", steps = {
             {n=10, t="s", id=60759, name="Trollwoven Girdle", mats="100 Heavy Borean Leather, 50 Eternal Shadow, 50 Eternal Fire, 10 Frozen Orb"},
           }, refs = {
-            {n=0, t="i", id=44551, name="Pattern: Trollwoven Girdle"},
-            {n=0, t="i", id=44128, name="Arctic Fur"},
             {n=0, t="s", id=60757, name="Revenant's Treads"},
             {n=0, t="s", id=62176, name="Windripper Boots"},
+          }, recipes = {
+            {n=0, t="i", id=44551, name="Pattern: Trollwoven Girdle", src="[Pattern: Trollwoven Girdle] is sold by Braeg Stoutbeard for 2 [Arctic Fur]."},
           } },
         },
       },
@@ -4866,14 +4905,14 @@ ns.data = {
           } },
           { range="40 - 55", steps = {
             {n=15, t="s", id=28555, name="Super Mana Potion", mats="30 Dreaming Glory, 15 Felweed"},
-          }, refs = {
-            {n=0, t="i", id=22907, name="Recipe: Super Mana Potion"},
-            {n=0, t="i", id=22911, name="Recipe: Major Dreamless Sleep Potion"},
+          }, recipes = {
+            {n=0, t="i", id=22907, name="Recipe: Super Mana Potion", src="[Recipe: Super Mana Potion] is sold by Daga Ramba (Horde) and Haalrun (Alliance)."},
+            {n=0, t="i", id=22911, name="Recipe: Major Dreamless Sleep Potion", src="IMPORTANT: Horde players should also buy [Recipe: Major Dreamless Sleep Potion] because you will need it in the next step."},
           } },
           { range="55 - 75", steps = {
             {n=40, t="s", id=28562, name="Major Dreamless Sleep Potion", mats="40 Dreaming Glory, 40 Nightmare Vine"},
-          }, refs = {
-            {n=0, t="i", id=22911, name="Recipe: Major Dreamless Sleep Potion"},
+          }, recipes = {
+            {n=0, t="i", id=22911, name="Recipe: Major Dreamless Sleep Potion", src="[Recipe: Major Dreamless Sleep Potion] is sold by Daga Ramba (Horde) and Leeli Longhaggle (Alliance)"},
           } },
         },
       },
@@ -4931,8 +4970,9 @@ ns.data = {
           }, refs = {
             {n=0, t="s", id=29619, name="Felsteel Gloves"},
             {n=0, t="s", id=29649, name="Earthpeace Breastplate"},
-            {n=0, t="i", id=23617, name="Plans: Earthpeace Breastplate"},
-            {n=0, t="i", id=23605, name="Plans: Felsteel Gloves"},
+          }, recipes = {
+            {n=0, t="i", id=23617, name="Plans: Earthpeace Breastplate", src="Plans: Earthpeace Breastplate is dropped by High Botanist Freywinn in The Botanica."},
+            {n=0, t="i", id=23605, name="Plans: Felsteel Gloves", src="Plans: Felsteel Gloves is dropped by Auchenai Monk in Auchenai Crypts."},
           } },
           { range="60 - 70", steps = {
             {n=10, t="s", id=29619, name="Felsteel Gloves", mats="60 Felsteel Bar"},
@@ -4955,18 +4995,17 @@ ns.data = {
           { range="1 - 25", steps = {
             {n=30, t="s", id=33284, name="Ravager Dog", mats="30 x [Ravager Flesh]"},
             {n=30, t="i", id=27651, name="Buzzard Bites", mats="30 x [Buzzard Meat]"},
-          }, refs = {
-            {n=0, t="i", id=27688, name="Recipe: Ravager Dog"},
-            {n=0, t="i", id=27684, name="Recipe: Buzzard Bites"},
+          }, recipes = {
+            {n=0, t="i", id=27688, name="Recipe: Ravager Dog", src="[Recipe: Ravager Dog] is sold by Cookie One-Eye (Horde) and by Sid Limbardi (Alliace) in Hellfire Peninsula."},
+            {n=0, t="i", id=27684, name="Recipe: Buzzard Bites", src="You have to complete a quest chain for [Recipe: Buzzard Bites]."},
           } },
           { range="25 - 55", steps = {
             {n=40, t="s", id=33289, name="Talbuk Steak", mats="40 x [Talbuk Venison]"},
             {n=40, t="s", id=33287, name="Roasted Clefthoof", mats="40 x [Clefthoof Meat]"},
             {n=40, t="s", id=33288, name="Warp Burger", mats="40 x [Warped Flesh]"},
-          }, refs = {
-            {n=0, t="i", id=27693, name="Recipe: Talbuk Steak"},
-            {n=0, t="i", id=27691, name="Recipe: Roasted Clefthoof"},
-            {n=0, t="i", id=27692, name="Recipe: Warp Burger"},
+          }, recipes = {
+            {n=0, t="i", id=27693, name="Recipe: Talbuk Steak", src="[Recipe: Talbuk Steak] and [Recipe: Roasted Clefthoof] are sold by Nula the Butcher (Horde) and by Uriku (Alliance) in Nagrand."},
+            {n=0, t="i", id=27692, name="Recipe: Warp Burger", src="[Recipe: Warp Burger] is sold by Innkeeper Grilka (Horde), and by Supply Officer Mills in Terrokar Forest."},
           } },
           { range="55 - 75", steps = {
             {n=60, t="s", id=38868, name="Crunchy Serpent", mats="60 x [Serpent Flesh]"},
@@ -4992,7 +5031,7 @@ ns.data = {
           } },
           { range="30 - 35", steps = {
             {n=5, t="s", id=34009, name="Major Stamina", mats="75 Arcane Dust"},
-          }, refs = {
+          }, recipes = {
             {n=0, t="i", id=22563, name="Formula: Superior Wizard Oil"},
           } },
           { range="35 - 40", steps = {
@@ -5012,11 +5051,12 @@ ns.data = {
           { range="70 - 75", steps = {
           }, refs = {
             {n=0, t="s", id=28028, name="Void Sphere"},
-            {n=0, t="i", id=22556, name="Formula: Enchant 2H Weapon - Major Agility"},
-            {n=0, t="i", id=28271, name="Formula: Enchant Gloves - Precise Strikes"},
-            {n=0, t="i", id=22553, name="Formula: Enchant Weapon - Potency"},
-            {n=0, t="i", id=22533, name="Formula: Enchant Bracer - Fortitude"},
-            {n=0, t="i", id=22555, name="Formula: Enchant Weapon - Major Spellpower"},
+          }, recipes = {
+            {n=0, t="i", id=22556, name="Formula: Enchant 2H Weapon - Major Agility", src="[Formula: Enchant 2H Weapon - Major Agility] - Dropped by Eredar Deathbringer at The Arcatraz dungeon."},
+            {n=0, t="i", id=28271, name="Formula: Enchant Gloves - Precise Strikes", src="[Formula: Enchant Gloves - Precise Strikes] - Cenarion Expedition - Revered"},
+            {n=0, t="i", id=22553, name="Formula: Enchant Weapon - Potency", src="[Formula: Enchant Weapon - Potency] - This is a world drop, but you can buy it from the Auction House."},
+            {n=0, t="i", id=22533, name="Formula: Enchant Bracer - Fortitude", src="[Formula: Enchant Bracer - Fortitude] - Dropped by Coilfang Oracle at The Steamvault dungeon."},
+            {n=0, t="i", id=22555, name="Formula: Enchant Weapon - Major Spellpower", src="[Formula: Enchant Weapon - Major Spellpower] - Dropped by these mobs at Blade's Edge Mountains."},
           } },
         },
       },
@@ -5056,7 +5096,7 @@ ns.data = {
           } },
           { range="70 - 75", steps = {
             {n=6, t="s", id=44391, name="Field Repair Bot 110G", mats="6 Khorium Power Core, 48 Handful of Fel Iron Bolts, 48 Adamantite Bar"},
-          }, refs = {
+          }, recipes = {
             {n=0, t="i", id=34114, name="Schematic: Field Repair Bot 110G"},
           } },
         },
@@ -5140,8 +5180,6 @@ ns.data = {
             {n=0, t="s", id=43493, name="Steady Talasite"},
             {n=0, t="i", id=23440, name="Dawnstone"},
             {n=0, t="i", id=23437, name="Talasite"},
-            {n=0, t="i", id=24208, name="Design: Mystic Dawnstone"},
-            {n=0, t="i", id=33783, name="Design: Steady Talasite"},
             {n=0, t="i", id=26044, name="Halaa Research Token"},
             {n=0, t="i", id=26042, name="Oshu'gun Crystal Powder Sample"},
             {n=0, t="s", id=31098, name="Rigid Star of Elune"},
@@ -5149,6 +5187,9 @@ ns.data = {
             {n=0, t="i", id=23441, name="Nightseye"},
             {n=0, t="i", id=23439, name="Noble Topaz"},
             {n=0, t="i", id=23438, name="Star of Elune"},
+          }, recipes = {
+            {n=0, t="i", id=24208, name="Design: Mystic Dawnstone"},
+            {n=0, t="i", id=33783, name="Design: Steady Talasite", src="Design: Steady Talasite is sold by Quartermaster Davian Vaclav (Alliance) and by Quartermaster Jaffrey Noreliqe (Horde) at Halaa for 4 Halaa Research Token."},
           } },
           { range="60 - 70", steps = {
           }, refs = {
@@ -5158,15 +5199,15 @@ ns.data = {
             {n=0, t="s", id=42593, name="Facet of Eternity"},
             {n=0, t="s", id=42590, name="Falling Star"},
             {n=0, t="i", id=23436, name="Living Ruby"},
-            {n=0, t="i", id=33155, name="Design: Kailee's Rose"},
+          }, recipes = {
+            {n=0, t="i", id=33155, name="Design: Kailee's Rose", src="Design: Kailee's Rose is sold by Almaador in Shattrath City. (The Sha'tar - Honored)"},
           } },
           { range="70 - 75", steps = {
             {n=5, t="s", id=32870, name="Insightful Earthstorm Diamond", mats="5x Earthstorm Diamond"},
             {n=5, t="s", id=32765, name="Transmute: Earthstorm Diamond", mats="15x Deep Peridot, 15x Shadow Draenite, 15x Golden Draenite, 10x Primal Earth, 10x Primal Water", label="Finding an Alchemist"},
-          }, refs = {
-            {n=0, t="i", id=25904, name="Design: Insightful Earthstorm Diamond"},
-            {n=0, t="i", id=25867, name="Earthstorm Diamond"},
-            {n=0, t="i", id=25869, name="Recipe: Transmute Earthstorm Diamond"},
+          }, recipes = {
+            {n=0, t="i", id=25904, name="Design: Insightful Earthstorm Diamond", src="Design: Insightful Earthstorm Diamond is sold by Almaador in Shattrat City. (The Sha'tar - Friendly)"},
+            {n=0, t="i", id=25869, name="Recipe: Transmute Earthstorm Diamond", src="Earthstorm Diamond is made by Outland Alchemists. Recipe: Transmute Earthstorm Diamond requires Honored reputation with Cenarion Expedition and Outland Alchemy 50."},
           } },
         },
       },
@@ -5389,16 +5430,14 @@ ns.data = {
           } },
           { range="225 - 236", steps = {
             {n=11, t="s", id=9937, name="Mithril Scale Bracers", mats="88 Mithril Bar"},
-          }, refs = {
+          }, recipes = {
             {n=0, t="i", id=7995, name="Plans: Mithril Scale Bracers"},
-            {n=0, t="s", id=9931, name="Mithril Scale Pants"},
-            {n=0, t="i", id=7975, name="Plans: Heavy Mithril Pants"},
+            {n=0, t="i", id=7975, name="Plans: Heavy Mithril Pants", src="Make Mithril Scale Pants if you do not want to wait for the recipe to respawn or check the Auction House and look for Plans: Heavy Mithril Pants"},
           } },
           { range="236 - 250", steps = {
             {n=14, t="s", id=9961, name="Mithril Coif", mats="140 Mithril Bar, 84 Mageweave Cloth"},
-          }, refs = {
-            {n=0, t="i", id=7989, name="Plans: Mithril Spurs"},
-            {n=0, t="s", id=9964, name="Mithril Spurs"},
+          }, recipes = {
+            {n=0, t="i", id=7989, name="Plans: Mithril Spurs", src="Check the Auction House, and buy Plans: Mithril Spurs if you can get it for a reasonable price, then make Mithril Spurs until 250."},
           } },
           { range="250 - 260", steps = {
             {n=20, t="s", id=16641, name="Dense Sharpening Stone", mats="20 Dense Stone"},
@@ -5433,8 +5472,8 @@ ns.data = {
             {n=0, t="s", id=6499, name="Boiled Clams"},
             {n=0, t="i", id=5523, name="Small Barnacled Clam"},
             {n=0, t="s", id=2544, name="Crab Cake"},
-            {n=0, t="i", id=2698, name="Recipe: Cooked Crab Claw"},
-            {n=0, t="i", id=2675, name="Crawler Claw"},
+          }, recipes = {
+            {n=0, t="i", id=2698, name="Recipe: Cooked Crab Claw", src="Alliance players should also buy [Recipe: Cooked Crab Claw] from Kendor Kabonka in Stormwind because some of the sea creatures will drop [Crawler Claw]."},
           } },
           { range="130 - 175", steps = {
             {n=50, t="s", id=3376, name="Curiously Tasty Omelet", mats="50 Raptor Egg"},
@@ -5454,8 +5493,9 @@ ns.data = {
           { range="250 - 285", steps = {
             {n=40, t="s", id=46688, name="Juicy Bear Burger", mats="40 Bear Flank"},
           }, refs = {
-            {n=0, t="i", id=18267, name="Recipe: Runn Tum Tuber Surprise"},
             {n=0, t="i", id=18255, name="Runn Tum Tuber"},
+          }, recipes = {
+            {n=0, t="i", id=18267, name="Recipe: Runn Tum Tuber Surprise", src="There is another really good recipe for the 275-300 part, but you have to run one Dire Maul East. The recipe is dropped by Pusillin and it's called [Recipe: Runn Tum Tuber Surprise]."},
           } },
           { range="285 - 300", steps = {
             {n=15, t="s", id=24801, name="Smoked Desert Dumplings", mats="15 Sandworm Meat"},
@@ -5621,6 +5661,14 @@ ns.data = {
         url="https://www.wow-professions.com/guides/vanilla-fishing-and-cooking-leveling",
         shopping = {
         },
+        recipes = {
+          {n=0, t="i", id=17062, name="Recipe: Mithril Head Trout", src="Go to Booty Bay and buy Recipe: Mithril Head Trout and Recipe: Filet of Redgill from Kelsey Yance. He is in the large building at the end of the ship dock in Booty Bay. Enter the building and make an immediate left."},
+          {n=0, t="i", id=13949, name="Recipe: Baked Salmon", src="You will also need to buy Recipe: Baked Salmon from these NPCs below"},
+          {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish", src="Buy Recipe: Brilliant Smallfish and Recipe: Bristle Whisker Catfish from Sewa Mistrunner, she is the NPC standing next to the fishing trainer."},
+          {n=0, t="i", id=6328, name="Recipe: Longjaw Mud Snapper", src="Now go to the Cooking trainer Aska Mistrunner, learn Cooking and buy the Recipe: Longjaw Mud Snapper from Naal Mistrunner near your Cooking trainer."},
+          {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish", src="Buy Recipe: Brilliant Smallfish and Recipe: Bristle Whisker Catfish from Catherine Leland, she is the NPC standing next to the fishing trainer."},
+          {n=0, t="i", id=6328, name="Recipe: Longjaw Mud Snapper", src="Go to Goldshire in Elwynn Forest and learn Cooking from Tomas, he is in the inn's kitchen. Find Tharynn Bouden in the center of Goldshire, buy Recipe: Longjaw Mud Snapper from him."},
+        },
         sections = {
           { range="1 - 100", steps = {
           }, refs = {
@@ -5629,25 +5677,26 @@ ns.data = {
             {n=0, t="i", id=6308, name="Raw Bristle Whisker Catfish"},
           } },
           { range="1 - 50", steps = {
-          }, refs = {
-            {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish"},
+          }, recipes = {
+            {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish", src="Learn the recipe Recipe: Brilliant Smallfish and cook all your fish. This should take your cooking skill to 50."},
           } },
           { range="50 - 100", steps = {
           }, refs = {
-            {n=0, t="i", id=6328, name="Recipe: Longjaw Mud Snapper"},
-            {n=0, t="i", id=3735, name="Recipe: Hot Lion Chops"},
             {n=0, t="i", id=6291, name="Raw Brilliant Smallfish"},
             {n=0, t="i", id=6289, name="Raw Longjaw Mud Snapper"},
             {n=0, t="i", id=6308, name="Raw Bristle Whisker Catfish"},
+          }, recipes = {
+            {n=0, t="i", id=6328, name="Recipe: Longjaw Mud Snapper", src="Learn Recipe: Longjaw Mud Snapper, and cook all your Longjaw Mud Snapper. Your cooking skill should rise to above 100."},
+            {n=0, t="i", id=3735, name="Recipe: Hot Lion Chops", src="IMPORTANT: Before you leave to Western Plaguelands, go and buy Recipe: Hot Lion Chops from Zargh in Northern Barrens at the Crossroads."},
           } },
           { range="1 - 50", steps = {
-          }, refs = {
-            {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish"},
+          }, recipes = {
+            {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish", src="Learn the recipe Recipe: Brilliant Smallfish and cook all your fish. This should take your cooking skill to 50."},
           } },
           { range="50 - 100", steps = {
-          }, refs = {
-            {n=0, t="i", id=6328, name="Recipe: Longjaw Mud Snapper"},
-            {n=0, t="i", id=3682, name="Recipe: Curiously Tasty Omelet"},
+          }, recipes = {
+            {n=0, t="i", id=6328, name="Recipe: Longjaw Mud Snapper", src="Learn Recipe: Longjaw Mud Snapper, and cook all your Longjaw Mud Snapper. Your cooking skill should rise to above 100."},
+            {n=0, t="i", id=3682, name="Recipe: Curiously Tasty Omelet", src="IMPORTANT: Before you leave to Western Plaguelands, go and buy Recipe: Curiously Tasty Omelet from Kendor Kabonka in Stormwind City."},
           } },
           { range="165 - 225", steps = {
           }, refs = {
@@ -5655,10 +5704,10 @@ ns.data = {
             {n=0, t="i", id=8365, name="Raw Mithril Head Trout"},
           } },
           { range="100 - 175", steps = {
-          }, refs = {
-            {n=0, t="i", id=6330, name="Recipe: Bristle Whisker Catfish"},
-            {n=0, t="i", id=3735, name="Recipe: Hot Lion Chops"},
-            {n=0, t="i", id=3682, name="Recipe: Curiously Tasty Omelet"},
+          }, recipes = {
+            {n=0, t="i", id=6330, name="Recipe: Bristle Whisker Catfish", src="Learn the recipe Recipe: Bristle Whisker Catfish, and cook all your Bristle Whisker Catfish. Your cooking skill must reach at least 175."},
+            {n=0, t="i", id=3735, name="Recipe: Hot Lion Chops", src="Horde: Learn Recipe: Hot Lion Chops, go to Hillsbrad Foothills and farm Foothill Stalkers until you have enough Lion Meat to reach Cooking 175."},
+            {n=0, t="i", id=3682, name="Recipe: Curiously Tasty Omelet", src="Alliance: Learn Recipe: Curiously Tasty Omelet, go to Arathi Highlands and farm Highland Fleshstalkers until you have enough Raptor Egg to reach cooking 175."},
           } },
           { range="225 - 275", steps = {
           }, refs = {
@@ -5668,12 +5717,12 @@ ns.data = {
             {n=0, t="i", id=13760, name="Raw Sunscale Salmon"},
           } },
           { range="175 - 225", steps = {
-          }, refs = {
-            {n=0, t="i", id=17062, name="Recipe: Mithril Head Trout"},
+          }, recipes = {
+            {n=0, t="i", id=17062, name="Recipe: Mithril Head Trout", src="Learn the recipe Recipe: Mithril Head Trout, and cook all your Mithril Head Trout. Your cooking skill should rise to above 225."},
           } },
           { range="225 - 250", steps = {
-          }, refs = {
-            {n=0, t="i", id=13941, name="Recipe: Filet of Redgill"},
+          }, recipes = {
+            {n=0, t="i", id=13941, name="Recipe: Filet of Redgill", src="Learn Recipe: Filet of Redgill, and cook all your fish. Your cooking skill must reach at least 250."},
           } },
           { range="250 - 275", steps = {
           }, refs = {
@@ -5686,8 +5735,8 @@ ns.data = {
             {n=0, t="i", id=13889, name="Raw Whitescale Salmon"},
           } },
           { range="275 - 300", steps = {
-          }, refs = {
-            {n=0, t="i", id=13949, name="Recipe: Baked Salmon"},
+          }, recipes = {
+            {n=0, t="i", id=13949, name="Recipe: Baked Salmon", src="Learn Recipe: Baked Salmon and cook Baked Salmon until your cooking skill reaches 300."},
           } },
         },
       },
@@ -5918,7 +5967,8 @@ ns.data = {
           { range="120 - 150", steps = {
             {n=30, t="s", id=25610, name="Pendant of the Agate Shield", mats="30 Moss Agate, 30 Bronze Settings"},
           }, refs = {
-            {n=0, t="i", id=1705, name="Lesser Moonstone"},
+            {n=0, t="i", id=20854, name="these NPCs"},
+          }, recipes = {
             {n=0, t="i", id=20854, name="Design: Amulet of the Moon"},
           } },
           { range="150 - 180", steps = {

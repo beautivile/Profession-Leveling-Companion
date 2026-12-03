@@ -74,6 +74,7 @@ FLAVOR_FILES = {
 INTERFACE_KEYS = ["standard", "mists", "cata", "wrath-titan", "wrath", "tbc", "camelot", "vanilla"]
 
 MAX_NOTE = 140  # longer free-text is prose, not data: it stays on the site
+MAX_SRC = 220   # "where to get this recipe" lines; longer ones stay on the site
 
 
 # --------------------------------------------------------------------------- fetching
@@ -113,6 +114,10 @@ def fetch(url: str, cache_name: str | None = None, force: bool = False) -> str:
 BLOCK_TAGS = {"h1", "h2", "h3", "h4", "p", "li", "td", "th"}
 LINK_RE = re.compile(r"(item|spell)[=/](\d+)")
 MARK = re.compile(r"\x01([is])(\d+)\x02(.*?)\x03", re.S)
+# links to the site's own NPC pages (vendors, trainers): \x05<path>\x06<name>\x07
+NPC_HREF = re.compile(r"^(?:https://www\.wow-professions\.com)?/((?:[a-z0-9-]+/)*npc/[a-z0-9/-]+)$")
+NPC_MARK = re.compile(r"\x05(.*?)\x06(.*?)\x07", re.S)
+WAY_RE = re.compile(r'/way #(\d+) (\d+(?:\.\d+)?) (\d+(?:\.\d+)?) ([^"<]*)')
 
 
 class GuideParser(HTMLParser):
@@ -130,8 +135,9 @@ class GuideParser(HTMLParser):
         self.tag = None
         self.cls = ""
         self.buf: list[str] = []
-        self.link_open = False
+        self.link_open = None      # closing marker of the link being read
         self.div_block = False
+        self.row = 0
 
     def flush(self):
         if self.tag:
@@ -151,19 +157,31 @@ class GuideParser(HTMLParser):
             return
         if tag in ("script", "style"):
             self.skip += 1
+        elif tag == "tr":
+            self.flush()
+            self.row += 1
         elif tag in BLOCK_TAGS:
             self.flush()
             self.tag, self.cls = tag, a.get("class") or ""
+            if tag == "td":
+                self.cls = "row:%d" % self.row     # lets a table row be read as one line
         elif tag == "div" and re.search(r"route-range|gdskill", a.get("class") or ""):
             self.flush()
             self.tag, self.cls, self.div_block = "h3", "gdskill", True
         elif tag == "br":
             self.buf.append("\n")
         elif tag == "a":
-            m = LINK_RE.search(a.get("href") or "")
-            if m and "wowhead" in (a.get("href") or ""):
+            href = a.get("href") or ""
+            m = LINK_RE.search(href)
+            nm = NPC_HREF.match(href)
+            if self.link_open or not self.tag:
+                pass
+            elif m and "wowhead" in href:
                 self.buf.append("\x01%s%s\x02" % (m.group(1)[0], m.group(2)))
-                self.link_open = True
+                self.link_open = "\x03"
+            elif nm:
+                self.buf.append("\x05%s\x06" % nm.group(1))
+                self.link_open = "\x07"
 
     def handle_endtag(self, tag):
         if tag == "article":
@@ -174,8 +192,8 @@ class GuideParser(HTMLParser):
         elif tag in ("script", "style"):
             self.skip = max(0, self.skip - 1)
         elif tag == "a" and self.link_open:
-            self.buf.append("\x03")
-            self.link_open = False
+            self.buf.append(self.link_open)
+            self.link_open = None
         elif tag in BLOCK_TAGS or (tag == "div" and self.div_block):
             self.flush()
             self.div_block = False
@@ -187,6 +205,7 @@ class GuideParser(HTMLParser):
 
 def plain(text: str) -> str:
     """Drop link markers, keeping the link text."""
+    text = NPC_MARK.sub(lambda m: m.group(2), text)
     return re.sub(r"\s+", " ", MARK.sub(lambda m: m.group(3), text)).strip(" -–:")
 
 
@@ -196,6 +215,14 @@ STEP_RE = re.compile(r"^(?:(\d{1,3})\s*[-\u2013]\s*(\d{1,3})\s*:?\s*)?(?:(?:Craf
 SHOP_RE = re.compile(r"^" + QTY_LINK + r"\s*(.*)$", re.S)
 PAREN_RANGE = re.compile(r"\((\d{1,3})\s*[-–]\s*(\d{1,3})\)\s*$")
 SHOP_HEAD = re.compile(r"shopping list|materials? (?:needed|required|list)", re.I)
+
+
+# Items that teach a recipe (Plans: X, Pattern: X, Formula: X ...)
+RECIPE_ITEM = re.compile(r"^\[?(?:Plans|Pattern|Recipe|Formula|Schematic|Design|Manual|Technique)\s*:", re.I)
+
+
+def recipe_marks(line: str) -> list[tuple[str, str, str]]:
+    return [m for m in MARK.findall(line) if m[0] == "i" and RECIPE_ITEM.match(m[2].strip())]
 
 
 def clean_name(text: str) -> str:
@@ -224,10 +251,42 @@ def parse_guide(page: str) -> dict:
     pending_sub = None   # table layouts: range cell, then recipe cell, then materials cell
     last_step = None
     label = None    # e.g. "Alternative recipes", applies to the following steps
+    recipes: list[dict] = []     # recipe sources mentioned outside a skill range
+    rows: dict[str, list[str]] = {}
+    for tag, cls, text in p.blocks:
+        if tag == "td":
+            rows.setdefault(cls, []).append(text.replace("\n", " "))
+    rows_done: set[str] = set()
+
+    def add_recipe(line, tag, cls):
+        """Record a line that says where a recipe item comes from. True if it did."""
+        if tag == "td":
+            if cls in rows_done:
+                return True
+            line = " - ".join(rows[cls])
+            rows_done.add(cls)
+        marks = recipe_marks(line)
+        if not marks:
+            return False
+        target = cur["recipes"] if cur is not None else recipes
+        src = plain(line)
+        t, rid, name = marks[0]
+        entry = {"n": 0, "t": t, "id": int(rid), "name": clean_name(name)}
+        npcs = []
+        for path, _name in NPC_MARK.findall(line):
+            if path not in npcs:
+                npcs.append(path)
+        if npcs:
+            entry["npcs"] = npcs      # resolved to map coordinates in main()
+        if len(src) <= MAX_SRC and src.strip(" .[]") != entry["name"]:
+            entry["src"] = src
+        if not any(r["id"] == entry["id"] and r.get("src") == entry.get("src") for r in target):
+            target.append(entry)
+        return True
 
     def open_section(lo, hi, origin):
         nonlocal cur, label, in_shopping
-        cur = {"range": "%s - %s" % (lo, hi), "steps": [], "refs": [], "origin": origin}
+        cur = {"range": "%s - %s" % (lo, hi), "steps": [], "refs": [], "recipes": [], "origin": origin}
         sections.append(cur)
         label, in_shopping = None, False
 
@@ -272,15 +331,19 @@ def parse_guide(page: str) -> dict:
                     if shop_label:
                         item["label"] = shop_label
                     shopping.append(item)
+                elif recipe_marks(line):
+                    add_recipe(line, tag, cls)
                 continue
             if cur is None:
+                if recipe_marks(line):
+                    add_recipe(line, tag, cls)
                 continue
             if tag == "td":
                 rm = RANGE_RE.match(plain(line))
                 if rm and rm.end() == len(plain(line)):
                     pending_sub, last_step = "%s - %s" % rm.groups(), None
                     continue
-                if last_step is not None and "mats" not in last_step and not STEP_RE.match(line):
+                if last_step is not None and "mats" not in last_step and not STEP_RE.match(line)                         and not recipe_marks(line):
                     mats = short_note(line)
                     if mats:
                         last_step["mats"] = mats
@@ -303,6 +366,8 @@ def parse_guide(page: str) -> dict:
                 cur["steps"].append(step)
             elif len(line) <= 40 and re.match(r"^alternative", plain(line), re.I):
                 label = plain(line)
+            elif recipe_marks(line):
+                add_recipe(line, tag, cls)
             else:
                 # not a craft step: remember only which items/spells the text refers to
                 for t, rid, name in MARK.findall(line):
@@ -316,7 +381,7 @@ def parse_guide(page: str) -> dict:
     any_steps = any(s["steps"] for s in sections)
     for s in sections:
         has_steps = bool(s["steps"])
-        if not has_steps and (any_steps or s["origin"] != "h" or s["range"] in seen) and not s["refs"]:
+        if not has_steps and (any_steps or s["origin"] != "h" or s["range"] in seen)                 and not s["refs"] and not s["recipes"]:
             continue
         if has_steps:
             ids = {(e["t"], e["id"]) for e in s["steps"]}
@@ -324,7 +389,7 @@ def parse_guide(page: str) -> dict:
         seen.add(s["range"])
         del s["origin"]
         kept.append(s)
-    return {"title": title, "shopping": shopping, "sections": kept}
+    return {"title": title, "shopping": shopping, "recipes": recipes, "sections": kept}
 
 
 # --------------------------------------------------------------------------- Lua output
@@ -346,9 +411,12 @@ def lua_str(s: str) -> str:
 
 def lua_entry(e: dict) -> str:
     parts = ["n=%d" % e["n"], "t=%s" % lua_str(e["t"]), "id=%d" % e["id"], "name=%s" % lua_str(e["name"])]
-    for k in ("sub", "mats", "note", "label"):
+    for k in ("sub", "mats", "note", "label", "src"):
         if e.get(k):
             parts.append("%s=%s" % (k, lua_str(e[k])))
+    if e.get("way"):
+        parts.append("way={%s}" % ", ".join(
+            "{m=%d, x=%s, y=%s, name=%s}" % (w["m"], w["x"], w["y"], lua_str(w["name"])) for w in e["way"]))
     return "{" + ", ".join(parts) + "}"
 
 
@@ -378,13 +446,18 @@ def write_flavor(flavor: str, expansions: list[dict], stamp: str) -> str:
             L.append("        shopping = {")
             L.extend("          %s," % lua_entry(e) for e in g["shopping"])
             L.append("        },")
+            if g["recipes"]:
+                L.append("        recipes = {")
+                L.extend("          %s," % lua_entry(e) for e in g["recipes"])
+                L.append("        },")
             L.append("        sections = {")
             for s in g["sections"]:
                 L.append("          { range=%s, steps = {" % lua_str(s["range"]))
                 L.extend("            %s," % lua_entry(e) for e in s["steps"])
-                if s["refs"]:
-                    L.append("          }, refs = {")
-                    L.extend("            %s," % lua_entry(e) for e in s["refs"])
+                for key in ("refs", "recipes"):
+                    if s[key]:
+                        L.append("          }, %s = {" % key)
+                        L.extend("            %s," % lua_entry(e) for e in s[key])
                 L.append("          } },")
             L.append("        },")
             L.append("      },")
@@ -417,6 +490,43 @@ def save_flavor(flavor: str, expansions: list[dict], stamp: str, allow_shrink: b
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     path.write_text(new, "utf-8", newline="\n")
     return "updated"
+
+
+# --------------------------------------------------------------------------- NPC locations
+def resolve_npcs(guides: list[dict], delay: float, force: bool, failures: list) -> int:
+    """Turn the NPC page links on recipe-source lines into TomTom-style waypoints.
+
+    Each NPC page on the site carries a "/way #<uiMapID> <x> <y> <name>" button;
+    that is the only thing read from it.
+    """
+    entries = []
+    for g in guides:
+        for lst in [g["recipes"]] + [s["recipes"] for s in g["sections"]]:
+            entries.extend(e for e in lst if e.get("npcs"))
+    paths = sorted({p for e in entries for p in e["npcs"]})
+    print("Looking up %d vendor/trainer locations ..." % len(paths))
+    found: dict[str, dict] = {}
+    for i, path in enumerate(paths, 1):
+        try:
+            page = fetch(SITE + "/" + path, cache_name="npc__" + path.replace("/", "__"), force=force)
+        except urllib.error.HTTPError as e:
+            if e.code in (404, 410):      # dead link on the site: simply no waypoint
+                print("  [%3d/%d] no page for %s" % (i, len(paths), path))
+                continue
+            failures.append((SITE + "/" + path, str(e)))
+            continue
+        except Exception as e:  # noqa: BLE001
+            failures.append((SITE + "/" + path, str(e)))
+            continue
+        m = WAY_RE.search(html.unescape(page))
+        if m:
+            found[path] = {"m": int(m.group(1)), "x": m.group(2), "y": m.group(3), "name": m.group(4).strip()}
+        time.sleep(delay)
+    for e in entries:
+        way = [found[p] for p in e.pop("npcs") if p in found]
+        if way:
+            e["way"] = way
+    return len(found)
 
 
 # --------------------------------------------------------------------------- TOC interface
@@ -502,6 +612,10 @@ def main() -> int:
         print("  [%3d/%d] %-70s %3d mats %3d ranges %3d steps" % (
             i, len(todo), path, len(guide["shopping"]), len(guide["sections"]), nsteps))
         time.sleep(args.delay)
+
+    all_guides = [g for exps in flavors.values() for exp in exps.values() for g in exp["guides"]]
+    n_way = resolve_npcs(all_guides, args.delay, args.force, failures)
+    print("%d locations found." % n_way)
 
     if failures:
         # never overwrite good data with a partial download

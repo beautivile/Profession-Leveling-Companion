@@ -14,16 +14,51 @@ local function EntryName(e)
     return ns.ItemName(e.id, e.name)
 end
 
+-- A private tooltip instead of GameTooltip: the game only attaches the
+-- "currently equipped" comparison tooltips to its own GameTooltip/ItemRefTooltip,
+-- so hovering a guide line never pops up item comparisons.
+local tip
+local function Tooltip()
+    if not tip then
+        tip = CreateFrame("GameTooltip", "WoWProfessionsTooltip", UIParent, "GameTooltipTemplate")
+        tip.shoppingTooltips = nil
+        tip.supportsItemComparison = false
+    end
+    return tip
+end
+
+local function HideComparison()
+    if ShoppingTooltip1 then ShoppingTooltip1:Hide() end
+    if ShoppingTooltip2 then ShoppingTooltip2:Hide() end
+end
+
 local function ShowEntryTooltip(self)
     local e = self.entry
     if not e then return end
-    GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
-    if e.t == "s" and GameTooltip.SetSpellByID then
-        GameTooltip:SetSpellByID(e.id)
+    local t = Tooltip()
+    t:SetOwner(self, "ANCHOR_CURSOR")
+    if e.t == "s" and t.SetSpellByID then
+        t:SetSpellByID(e.id)
     else
-        GameTooltip:SetHyperlink((e.t == "s" and "spell:" or "item:") .. e.id)
+        t:SetHyperlink((e.t == "s" and "spell:" or "item:") .. e.id)
     end
-    GameTooltip:Show()
+    if e.way then
+        t:AddLine(" ")
+        for _, w in ipairs(e.way) do
+            t:AddLine(("Click: waypoint to %s (%.1f, %.1f)"):format(w.name, w.x, w.y), 0.4, 0.8, 1)
+        end
+    end
+    t:Show()
+    HideComparison()
+end
+
+local function HideEntryTooltip()
+    if tip then tip:Hide() end
+end
+
+local function OnEntryClick(self)
+    local e = self.entry
+    if e and e.way then ns.SetWaypoints(e.way) end
 end
 
 local function CurrentExpansion()
@@ -46,7 +81,8 @@ local function AcquireRow(i)
         row.text:SetJustifyV("TOP")
         row.text:SetWordWrap(true)
         row:SetScript("OnEnter", ShowEntryTooltip)
-        row:SetScript("OnLeave", function() GameTooltip:Hide() end)
+        row:SetScript("OnLeave", HideEntryTooltip)
+        row:SetScript("OnClick", OnEntryClick)
         rows[i] = row
     end
     return row
@@ -70,6 +106,15 @@ local function Render()
         row:SetSize(width - (indent or 0), h)
         row:Show()
         y = y + h
+    end
+
+    -- "Where do I get this recipe?" lines, as written on the site
+    local function AddRecipes(list, indent)
+        for _, e in ipairs(list) do
+            local text = e.src or (EntryName(e) .. " - see the full guide for where to get it")
+            if e.way then text = text .. "  |cff40c0ff[click for waypoint]|r" end
+            Add("|cff66ccffRecipe:|r " .. text, "GameFontHighlightSmall", indent, e)
+        end
     end
 
     if not guide then
@@ -99,6 +144,12 @@ local function Render()
             y = y + 8
         end
 
+        if guide.recipes and #guide.recipes > 0 then
+            Add("Recipes to get", "GameFontNormal")
+            AddRecipes(guide.recipes, 12)
+            y = y + 8
+        end
+
         local anySteps = false
         for _, section in ipairs(guide.sections) do
             Add("Skill " .. section.range, "GameFontNormal")
@@ -114,6 +165,7 @@ local function Render()
                 if e.mats then line = line .. "  |cff909090- " .. e.mats .. "|r" end
                 Add(line, "GameFontHighlight", 12, e)
             end
+            if section.recipes then AddRecipes(section.recipes, 12) end
             if section.refs then
                 for _, e in ipairs(section.refs) do
                     Add("|cff909090Mentioned:|r " .. EntryName(e), "GameFontHighlightSmall", 12, e)
