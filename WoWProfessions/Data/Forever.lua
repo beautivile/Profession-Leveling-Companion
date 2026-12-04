@@ -11,7 +11,7 @@ if ns.flavor ~= "forever" then return end
 
 ns.data = {
   source = "https://www.wow-professions.com",
-  updated = "2026-12-03",
+  updated = "2026-12-04",
   expansions = {
     { key="forever", name="WoW Forever", level=0, guides = {
       { prof="Alchemy", title="WoW Forever Alchemy Leveling Guide 1-300",
@@ -263,6 +263,13 @@ ns.data = {
           } },
           { range="255 - 270", steps = {
             {n=17, t="s", id=16649, name="Imperial Plate Bracers", mats="340 Thorium Bar, 17 Star Ruby"},
+            {n=15, t="s", id=16652, name="Thorium Boots"},
+            {n=300, t="i", id=12359, name="Thorium Bar", mats=", 120 Rugged Leather, 60 Green Power Crystal"},
+            {n=15, t="s", id=16653, name="Thorium Helm"},
+            {n=360, t="i", id=12359, name="Thorium Bar", mats=", 15 Star Ruby, 60 Yellow Power Crystal"},
+          }, recipes = {
+            {n=0, t="i", id=12693, name="Plans: Thorium Boots", src="Plans: Thorium Boots - 15x Thorium Boots - 300 Thorium Bar, 120 Rugged Leather, 60 Green Power Crystal"},
+            {n=0, t="i", id=12694, name="Plans: Thorium Helm", src="Plans: Thorium Helm - 15x Thorium Helm - 360 Thorium Bar, 15 Star Ruby, 60 Yellow Power Crystal"},
           } },
           { range="240 - 245", steps = {
             {n=5, t="s", id=16647, name="Imperial Plate Belt", mats="110 Thorium Bar, 30 Rugged Leather, 5 Aquamarine"},
@@ -560,10 +567,10 @@ ns.data = {
         shopping = {
           {n=56, t="i", id=2835, name="Rough Stone", label="1 - 150"},
           {n=62, t="i", id=2840, name="Copper Bar", label="1 - 150"},
-          {n=45, t="i", id=2589, name="Linen Cloth", label="1 - 150"},
-          {n=51, t="i", id=2836, name="Coarse Stone", label="1 - 150"},
-          {n=5, t="i", id=2842, name="Silver Bar", label="1 - 150"},
-          {n=30, t="i", id=2318, name="Light Leather", note="and 10x Tigerseye", label="1 - 150"},
+          {n=37, t="i", id=2589, name="Linen Cloth", label="1 - 150"},
+          {n=27, t="i", id=2836, name="Coarse Stone", label="1 - 150"},
+          {n=8, t="i", id=2842, name="Silver Bar", label="1 - 150"},
+          {n=3, t="i", id=2842, name="Silver Bar", note=", 30x Light Leather and 10x Tigerseye", label="1 - 150"},
           {n=80, t="i", id=2841, name="Bronze Bar", label="1 - 150"},
           {n=25, t="i", id=2880, name="Weak Flux", note="(vendor)", label="1 - 150"},
           {n=10, t="i", id=1206, name="Moss Agate", label="1 - 150"},
@@ -605,18 +612,14 @@ ns.data = {
           { range="56 - 75", steps = {
             {n=28, t="s", id=3923, name="Rough Copper Bomb", mats="28 Copper Bar, 28 Handful of Copper Bolts, 56 Rough Blasting Powder, 28 Linen Cloth"},
           } },
-          { range="75 - 95", steps = {
-            {n=51, t="s", id=3929, name="Coarse Blasting Powder", mats="51 Coarse Stone"},
-          }, refs = {
-            {n=0, t="s", id=3931, name="Coarse Dynamite"},
+          { range="75 - 93", steps = {
+            {n=27, t="s", id=3929, name="Coarse Blasting Powder", mats="27 Coarse Stone"},
           } },
-          { range="95 - 100", steps = {
-            {n=17, t="s", id=3931, name="Coarse Dynamite", mats="51 Coarse Blasting Powder, 17 Linen Cloth"},
-          }, refs = {
-            {n=0, t="s", id=3973, name="Silver Contact"},
+          { range="93 - 97", steps = {
+            {n=9, t="s", id=3931, name="Coarse Dynamite", mats="27 Coarse Blasting Powder, 9 Linen Cloth"},
           } },
-          { range="100 - 105", steps = {
-            {n=5, t="s", id=3973, name="Silver Contact", mats="5 Silver Bar"},
+          { range="97 - 105", steps = {
+            {n=8, t="s", id=3973, name="Silver Contact", mats="8 Silver Bar"},
             {n=5, t="s", id=3934, name="Flying Tiger Goggles", mats="30 Light Leather, 10 Tigerseye."},
           } },
           { range="105 - 125", steps = {
