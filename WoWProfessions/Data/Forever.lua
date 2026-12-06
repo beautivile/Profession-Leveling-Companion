@@ -11,7 +11,7 @@ if ns.flavor ~= "forever" then return end
 
 ns.data = {
   source = "https://www.wow-professions.com",
-  updated = "2026-12-04",
+  updated = "2026-12-06",
   expansions = {
     { key="forever", name="WoW Forever", level=0, guides = {
       { prof="Alchemy", title="WoW Forever Alchemy Leveling Guide 1-300",
@@ -101,19 +101,15 @@ ns.data = {
           } },
           { range="250 - 260", steps = {
             {n=47, t="s", id=17551, name="Stonescale Oil", mats="47 Stonescale Eel, 47 Leaded Vial"},
-          }, refs = {
-            {n=0, t="i", id=13422, name="Stonescale Eel"},
           } },
           { range="260 - 265", steps = {
             {n=12, t="s", id=11465, name="Elixir of Greater Intellect", mats="12 Blindweed, 12 Khadgar's Whisker, 12 Crystal Vial"},
           } },
           { range="265 - 300", steps = {
             {n=44, t="s", id=17554, name="Elixir of Greater Defense", mats="88 Stonescale Oil, 44 Sungrass, 44 Crystal Vial"},
-            {n=55, t="s", id=17553, name="Superior Mana Potion", mats="110 Sungrass, 110 Blindweed, 55 Crystal Vial.", label="Alternative recipe"},
           }, recipes = {
             {n=0, t="i", id=13478, name="Recipe: Elixir of Superior Defense", src="Recipe: Elixir of Superior Defense is sold by Kor'geld in Orgrimmar and Soolie Berryfizz in Ironforge. For some reason the recipe has a different name, but it teaches the Elixir of Greater Defense (probably a bug).", way={{m=1454, x=55.9, y=33.6, name="Kor'geld"}, {m=1455, x=66.5, y=55, name="Soolie Berryfizz"}}},
             {n=0, t="i", id=12958, name="Recipe: Transmute Arcanite", src="If you bought Recipe: Transmute Arcanite in Tanaris, learn it when you reach 275."},
-            {n=0, t="i", id=13477, name="Recipe: Superior Mana Potion", src="Recipe: Superior Mana Potion is sold by Algernon in Undercity and Ulthir in Darnassus.", way={{m=1458, x=51.8, y=74.5, name="Algernon"}, {m=1457, x=56, y=24.5, name="Ulthir"}}},
           } },
         },
       },
@@ -179,9 +175,6 @@ ns.data = {
           } },
           { range="126 - 136", steps = {
             {n=10, t="s", id=3331, name="Silvered Bronze Boots", mats="60 Bronze Bar, 10 Silver Bar, 20 Coarse Grinding Stone"},
-            {n=14, t="s", id=9985, name="Bronze Warhammer", mats="112 Bronze Bar, 14 Strong Flux, 14 Medium Leather", label="Alternative recipe"},
-          }, refs = {
-            {n=0, t="i", id=3466, name="Strong Flux"},
           } },
           { range="136 - 140", steps = {
             {n=4, t="s", id=3333, name="Silvered Bronze Gauntlets", mats="32 Bronze Bar, 4 Silver Bar, 8 Coarse Grinding Stone"},
@@ -237,13 +230,13 @@ ns.data = {
           { range="235 - 245", steps = {
             {n=28, t="s", id=9964, name="Mithril Spurs", mats="112 Mithril Bar, 84 Solid Grinding Stone"},
           }, recipes = {
-            {n=0, t="i", id=251438, name="Plans: Blessed Plate Pauldrons", src="Plans: Blessed Plate Pauldrons - 240-280 - Highborne Lichling in Azshara"},
-            {n=0, t="i", id=251439, name="Plans: Blessed Plate Boots", src="Plans: Blessed Plate Boots - 240-280 - Dark Iron Lookout in Searing Gorge"},
-            {n=0, t="i", id=251440, name="Plans: Blessed Plate Gauntlet", src="Plans: Blessed Plate Gauntlet - 245-285 - Deadwood Pathfinder in Felwood"},
-            {n=0, t="i", id=251442, name="Plans: Blessed Plate Bracers", src="Plans: Blessed Plate Bracers - 255-295 - Jadefire Betrayer in Felwood"},
-            {n=0, t="i", id=251443, name="Plans: Blessed Plate Leggings", src="Plans: Blessed Plate Leggings - 270-300 - Raging Owlbeast in Winterspring"},
-            {n=0, t="i", id=251444, name="Plans: Blessed Plate Belt", src="Plans: Blessed Plate Belt - 270-300 - Plaguebat in Eastern Plaguelands"},
-            {n=0, t="i", id=251445, name="Plans: Blessed Plate Helm", src="Plans: Blessed Plate Helm - 275-300 - Scarlet Paladin in Western Plaguelands"},
+            {n=0, t="i", id=251438, name="Plans: Blessed Plate Pauldrons", src="Plans: Blessed Plate Pauldrons - 240-280 - Highborne Lichling and Highborne Apparition in Azshara"},
+            {n=0, t="i", id=251439, name="Plans: Blessed Plate Boots", src="Plans: Blessed Plate Boots - 240-280 - Dark Iron Lookout, Dark Iron Taskmaster and Dark Iron Sentry in Searing Gorge"},
+            {n=0, t="i", id=251440, name="Plans: Blessed Plate Gauntlet", src="Plans: Blessed Plate Gauntlet - 245-285 - Deadwood Pathfinder, Deadwood Gardener and Deadwood Warrior in Felwood"},
+            {n=0, t="i", id=251442, name="Plans: Blessed Plate Bracers", src="Plans: Blessed Plate Bracers - 255-295 - Jadefire Betrayer and Jadefire Trickster in Felwood"},
+            {n=0, t="i", id=251443, name="Plans: Blessed Plate Leggings", src="Plans: Blessed Plate Leggings - 270-300 - Raging Owlbeast, Moontouched Owlbeast, Berserk Owlbeast and Crazed Owlbeast in Winterspring"},
+            {n=0, t="i", id=251444, name="Plans: Blessed Plate Belt", src="Plans: Blessed Plate Belt - 270-300 - Plaguebat, Noxious Plaguebat, Plaguehound Runt and Plaguehound in Eastern Plaguelands"},
+            {n=0, t="i", id=251445, name="Plans: Blessed Plate Helm", src="Plans: Blessed Plate Helm - 275-300 - Scarlet Paladin and Scarlet Sentinel in Western Plaguelands"},
             {n=0, t="i", id=251446, name="Plans: Blessed Plate Chest", src="Plans: Blessed Plate Chest - 280-300 - Wormwing Windwitch, Wormwing Harpy, Wormwing Ambusher and Zarrat Wormwing in Mount Hyjal"},
           } },
           { range="245 - 255", steps = {
@@ -280,23 +273,23 @@ ns.data = {
             {n=0, t="i", id=251403, name="Plans: Officer's Gloves", src="The Officer's Gloves are usually cheaper than the bracers, but only from 250 to 255. The Plans: Officer's Gloves bind when picked up and drop in dungeons, so make them only if you already have the plans."},
           } },
           { range="270 - 300", steps = {
-            {n=22, t="s", id=16656, name="Radiant Boots", sub="270 - 290", mats="308 Thorium Bar, 88 Heart of Fire", label="Radiant Boots and Radiant Leggings"},
-            {n=508, t="i", id=12359, name="Thorium Bar", label="Radiant Boots and Radiant Leggings"},
-            {n=128, t="i", id=7077, name="Heart of Fire", label="Radiant Boots and Radiant Leggings"},
-            {n=10, t="s", id=16725, name="Radiant Leggings", sub="290 - 300", mats="200 Thorium Bar, 40 Heart of Fire", label="Radiant Boots and Radiant Leggings"},
             {n=1, t="s", id=16649, name="Imperial Plate Bracers", sub="8 - 1", mats="160-220 Thorium Bar, 8-11 Star Ruby", label="Thorium Leggings"},
             {n=2, t="i", id=12359, name="Thorium Bar", sub="862 - 92", label="Thorium Leggings"},
             {n=1, t="i", id=7910, name="Star Ruby", sub="8 - 1", label="Thorium Leggings"},
             {n=108, t="i", id=11186, name="Red Power Crystal", label="Thorium Leggings"},
             {n=27, t="s", id=16662, name="Thorium Leggings", sub="275 - 300", mats="702 Thorium Bar, 108 Red Power Crystal", label="Thorium Leggings"},
+            {n=22, t="s", id=16656, name="Radiant Boots", sub="270 - 290", mats="308 Thorium Bar, 88 Heart of Fire", label="Radiant Boots and Radiant Leggings"},
+            {n=508, t="i", id=12359, name="Thorium Bar", label="Radiant Boots and Radiant Leggings"},
+            {n=128, t="i", id=7077, name="Heart of Fire", label="Radiant Boots and Radiant Leggings"},
+            {n=10, t="s", id=16725, name="Radiant Leggings", sub="290 - 300", mats="200 Thorium Bar, 40 Heart of Fire", label="Radiant Boots and Radiant Leggings"},
             {n=20, t="s", id=16657, name="Imperial Plate Boots", sub="270 - 290", mats="680 Thorium Bar, 20 Star Ruby, 20 Aquamarine", label="Imperial Plate Boots and Leggings"},
             {n=1220, t="i", id=12359, name="Thorium Bar", label="Imperial Plate Boots and Leggings"},
             {n=40, t="i", id=7910, name="Star Ruby", label="Imperial Plate Boots and Leggings"},
             {n=20, t="i", id=7909, name="Aquamarine", label="Imperial Plate Boots and Leggings"},
             {n=10, t="s", id=16730, name="Imperial Plate Leggings", sub="290 - 300", mats="440 Thorium Bar, 20 Star Ruby", label="Imperial Plate Boots and Leggings"},
           }, recipes = {
+            {n=0, t="i", id=12704, name="Plans: Thorium Leggings", src="If you can buy the Plans: Thorium Leggings, make these. You learn them at 275, so make a few more Imperial Plate Bracers first. Most players need 8 or fewer, but you might need up to 11, so stop when you reach 275"},
             {n=0, t="i", id=12697, name="Plans: Radiant Boots", src="If you can buy the Plans: Radiant Boots and the Plans: Radiant Leggings, make these"},
-            {n=0, t="i", id=12704, name="Plans: Thorium Leggings", src="If you can only buy the Plans: Thorium Leggings, make these. You learn them at 275, so make a few more Imperial Plate Bracers first. Most players need 8 or fewer, but you might need up to 11, so stop when you reach 275"},
           } },
         },
       },
