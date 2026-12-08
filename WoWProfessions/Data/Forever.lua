@@ -11,7 +11,7 @@ if ns.flavor ~= "forever" then return end
 
 ns.data = {
   source = "https://www.wow-professions.com",
-  updated = "2026-12-06",
+  updated = "2026-12-08",
   expansions = {
     { key="forever", name="WoW Forever", level=0, guides = {
       { prof="Alchemy", title="WoW Forever Alchemy Leveling Guide 1-300",
@@ -538,7 +538,7 @@ ns.data = {
           { range="270 - 275", steps = {
             {n=5, t="s", id=20017, name="Enchant Shield - Greater Stamina", mats="30 Dream Dust"},
           }, recipes = {
-            {n=0, t="i", id=16217, name="Formula: Enchant Shield - Greater Stamina", src="Formula: Enchant Shield - Greater Stamina is sold by Daniel Bartlett in Undercity and Mythrin'dir in Darnassus. It's bind on pickup, so don't buy it on an alt.", way={{m=1458, x=64.2, y=37.7, name="Daniel Bartlett"}, {m=1457, x=61, y=18.2, name="Mythrin'dir"}}},
+            {n=0, t="i", id=16217, name="Formula: Enchant Shield - Greater Stamina", src="Formula: Enchant Shield - Greater Stamina is sold by Daniel Bartlett in Undercity and Mythrin'dir in Darnassus. It binds when picked up, so don't buy it on an alt.", way={{m=1458, x=64.2, y=37.7, name="Daniel Bartlett"}, {m=1457, x=61, y=18.2, name="Mythrin'dir"}}},
           } },
           { range="275 - 295", steps = {
             {n=26, t="s", id=25128, name="Wizard Oil", mats="78 Illusion Dust, 52 Firebloom, 26 Crystal Vial"},
@@ -562,31 +562,27 @@ ns.data = {
           {n=62, t="i", id=2840, name="Copper Bar", label="1 - 150"},
           {n=37, t="i", id=2589, name="Linen Cloth", label="1 - 150"},
           {n=27, t="i", id=2836, name="Coarse Stone", label="1 - 150"},
-          {n=8, t="i", id=2842, name="Silver Bar", label="1 - 150"},
-          {n=3, t="i", id=2842, name="Silver Bar", note=", 30x Light Leather and 10x Tigerseye", label="1 - 150"},
-          {n=80, t="i", id=2841, name="Bronze Bar", label="1 - 150"},
-          {n=25, t="i", id=2880, name="Weak Flux", note="(vendor)", label="1 - 150"},
-          {n=10, t="i", id=1206, name="Moss Agate", label="1 - 150"},
-          {n=40, t="i", id=2838, name="Heavy Stone", label="1 - 150"},
-          {n=15, t="i", id=2592, name="Wool Cloth", label="1 - 150"},
-          {n=30, t="i", id=2841, name="Bronze Bar", label="150 - 225"},
-          {n=45, t="i", id=2592, name="Wool Cloth", label="150 - 225"},
-          {n=15, t="i", id=2319, name="Medium Leather", label="150 - 225"},
+          {n=10, t="i", id=2842, name="Silver Bar", label="1 - 150"},
+          {n=75, t="i", id=2841, name="Bronze Bar", label="1 - 150"},
+          {n=27, t="i", id=2880, name="Weak Flux", note="(vendor)", label="1 - 150"},
+          {n=98, t="i", id=2838, name="Heavy Stone", label="1 - 150"},
+          {n=126, t="i", id=2841, name="Bronze Bar", label="150 - 225"},
+          {n=9, t="i", id=3575, name="Iron Bar", label="150 - 225"},
+          {n=3, t="i", id=3577, name="Gold Bar", label="150 - 225"},
           {n=4, t="i", id=3859, name="Steel Bar", label="150 - 225"},
-          {n=122, t="i", id=7912, name="Solid Stone", label="150 - 225"},
+          {n=138, t="i", id=7912, name="Solid Stone", label="150 - 225"},
           {n=75, t="i", id=3860, name="Mithril Bar", label="150 - 225"},
           {n=21, t="i", id=4338, name="Mageweave Cloth", label="150 - 225"},
-          {n=3, t="i", id=3575, name="Iron Bar", label="150 - 225"},
-          {n=3, t="i", id=4306, name="Silk Cloth", label="150 - 225"},
-          {n=84, t="i", id=3860, name="Mithril Bar", label="225 - 300"},
-          {n=88, t="i", id=12365, name="Dense Stone", label="225 - 300"},
-          {n=174, t="i", id=12359, name="Thorium Bar", label="225 - 300"},
-          {n=28, t="i", id=14047, name="Runecloth", label="225 - 300"},
+          {n=92, t="i", id=3860, name="Mithril Bar", label="225 - 300"},
+          {n=30, t="i", id=12365, name="Dense Stone", label="225 - 300"},
+          {n=111, t="i", id=12359, name="Thorium Bar", label="225 - 300"},
+          {n=27, t="i", id=14047, name="Runecloth", label="225 - 300"},
         },
         recipes = {
           {n=0, t="i", id=16042, name="Schematic: Thorium Widget", src="Schematic: Thorium Widget (260) - 1 20 - Orgrimmar: Sovik Ironforge: Gearcutter Cogspinner", way={{m=1454, x=75.6, y=25.2, name="Sovik"}, {m=1455, x=67.6, y=43, name="Gearcutter Cogspinner"}}},
           {n=0, t="i", id=16041, name="Schematic: Thorium Grenade", src="Schematic: Thorium Grenade (260) Only if you play on a PvP ruleset - 1 20"},
-          {n=0, t="i", id=16047, name="Schematic: Thorium Tube", src="Schematic: Thorium Tube (275) - (Binds when picked up) - 1 60 - Winterspring: Xizzer Fizzbolt Riverglades: Kor'gar", way={{m=1452, x=60.8, y=38.5, name="Xizzer Fizzbolt"}, {m=2548, x=77.6, y=50.9, name="Kor'gar"}}},
+          {n=0, t="i", id=16051, name="Schematic: Thorium Shells", src="Schematic: Thorium Shells (285) - Auction House (world drop)"},
+          {n=0, t="i", id=16047, name="Schematic: Thorium Tube", src="Schematic: Thorium Tube (275) - (Binds when picked up) Only if you can't get the Thorium Shells schematic - 1 60 - Winterspring: Xizzer Fizzbolt Riverglades: Kor'gar", way={{m=1452, x=60.8, y=38.5, name="Xizzer Fizzbolt"}, {m=2548, x=77.6, y=50.9, name="Kor'gar"}}},
         },
         sections = {
           { range="1 - 56", steps = {
@@ -612,35 +608,32 @@ ns.data = {
             {n=9, t="s", id=3931, name="Coarse Dynamite", mats="27 Coarse Blasting Powder, 9 Linen Cloth"},
           } },
           { range="97 - 105", steps = {
-            {n=8, t="s", id=3973, name="Silver Contact", mats="8 Silver Bar"},
-            {n=5, t="s", id=3934, name="Flying Tiger Goggles", mats="30 Light Leather, 10 Tigerseye."},
+            {n=10, t="s", id=3973, name="Silver Contact", mats="10 Silver Bar"},
           } },
           { range="105 - 125", steps = {
-            {n=25, t="s", id=3938, name="Bronze Tube", mats="50 Bronze Bar, 25 Weak Flux"},
+            {n=27, t="s", id=3938, name="Bronze Tube", mats="54 Bronze Bar, 27 Weak Flux"},
           }, refs = {
             {n=0, t="i", id=2880, name="Weak Flux"},
           } },
-          { range="125 - 135", steps = {
-            {n=10, t="s", id=3978, name="Standard Scope", mats="10 Bronze Tube, 10 Moss Agate"},
-          }, refs = {
-            {n=0, t="s", id=3945, name="Heavy Blasting Powder"},
+          { range="125 - 145", steps = {
+            {n=98, t="s", id=3945, name="Heavy Blasting Powder", mats="98 Heavy Stone"},
           } },
-          { range="135 - 150", steps = {
-            {n=40, t="s", id=3945, name="Heavy Blasting Powder", mats="40 Heavy Stone"},
-            {n=15, t="s", id=3942, name="Whirring Bronze Gizmo", mats="30 Bronze Bar, 15 Wool Cloth"},
+          { range="145 - 150", steps = {
+            {n=7, t="s", id=3950, name="Big Bronze Bomb", mats="14 Heavy Blasting Powder, 21 Bronze Bar, 7 Silver Contact"},
           } },
-          { range="150 - 160", steps = {
-            {n=15, t="s", id=3953, name="Bronze Framework", mats="30 Bronze Bar, 15 Medium Leather, 15 Wool Cloth"},
+          { range="150 - 170", steps = {
+            {n=42, t="s", id=3950, name="Big Bronze Bomb", mats="84 Heavy Blasting Powder, 126 Bronze Bar, 42 Silver Contact"},
           } },
-          { range="160 - 175", steps = {
-            {n=15, t="s", id=3955, name="Explosive Sheep", mats="30 Heavy Blasting Powder, 15 Whirring Bronze Gizmo, 15 Bronze Framework, 30 Wool Cloth"},
+          { range="170 - 175", steps = {
+            {n=3, t="s", id=12584, name="Gold Power Core", mats="3 Gold Bar"},
+            {n=5, t="s", id=3961, name="Gyrochronatom", mats="5 Iron Bar, 5 Gold Power Core"},
           } },
           { range="175 - 193", steps = {
-            {n=61, t="s", id=12585, name="Solid Blasting Powder", mats="122 Solid Stone"},
+            {n=69, t="s", id=12585, name="Solid Blasting Powder", mats="138 Solid Stone"},
           } },
           { range="193 - 195", steps = {
             {n=1, t="s", id=12590, name="Gyromatic Micro-Adjustor", mats="4 Steel Bar"},
-            {n=3, t="s", id=3962, name="Iron Grenade", mats="3 Iron Bar, 3 Heavy Blasting Powder, 3 Silk Cloth"},
+            {n=4, t="s", id=3961, name="Gyrochronatom", mats="4 Iron Bar, 4 Gold Power Core"},
           } },
           { range="195 - 200", steps = {
             {n=6, t="s", id=12589, name="Mithril Tube", mats="18 Mithril Bar"},
@@ -659,7 +652,8 @@ ns.data = {
             {n=20, t="s", id=12619, name="Hi-Explosive Bomb", mats="40 Mithril Casing, 20 Unstable Trigger, 40 Solid Blasting Powder"},
           } },
           { range="250 - 260", steps = {
-            {n=44, t="s", id=19788, name="Dense Blasting Powder", mats="88 Dense Stone"},
+            {n=15, t="s", id=19788, name="Dense Blasting Powder", mats="30 Dense Stone"},
+            {n=4, t="s", id=12621, name="Mithril Gyro-Shot", mats="8 Mithril Bar, 8 Solid Blasting Powder"},
           } },
           { range="260 - 280", steps = {
             {n=20, t="s", id=19791, name="Thorium Widget", mats="60 Thorium Bar, 20 Runecloth"},
@@ -669,15 +663,15 @@ ns.data = {
             {n=0, t="i", id=16042, name="Schematic: Thorium Widget", src="Schematic: Thorium Widget is sold by Sovik in Orgrimmar and Gearcutter Cogspinner in Ironforge.", way={{m=1454, x=75.6, y=25.2, name="Sovik"}, {m=1455, x=67.6, y=43, name="Gearcutter Cogspinner"}}},
             {n=0, t="i", id=16041, name="Schematic: Thorium Grenade", src="Schematic: Thorium Grenade is sold by the same two vendors."},
           } },
-          { range="280 - 286", steps = {
-            {n=8, t="s", id=19791, name="Thorium Widget", mats="24 Thorium Bar, 8 Runecloth"},
+          { range="280 - 285", steps = {
+            {n=7, t="s", id=19791, name="Thorium Widget", mats="21 Thorium Bar, 7 Runecloth"},
           } },
-          { range="286 - 300", steps = {
-            {n=15, t="s", id=19795, name="Thorium Tube", mats="90 Thorium Bar"},
-            {n=14, t="s", id=19800, name="Thorium Shells", mats="28 Thorium Bar, 14 Dense Blasting Powder", label="Alternative recipe"},
+          { range="285 - 300", steps = {
+            {n=15, t="s", id=19800, name="Thorium Shells", mats="30 Thorium Bar, 15 Dense Blasting Powder"},
+            {n=16, t="s", id=19795, name="Thorium Tube", mats="96 Thorium Bar"},
           }, recipes = {
+            {n=0, t="i", id=16051, name="Schematic: Thorium Shells", src="Schematic: Thorium Shells is a world drop, so you have to buy it from the Auction House."},
             {n=0, t="i", id=16047, name="Schematic: Thorium Tube", src="You can buy the Schematic: Thorium Tube from Xizzer Fizzbolt in Winterspring or from Kor'gar in the Riverglades. It's bind on pickup in Forever, so buy it with the character that levels Engineering.", way={{m=1452, x=60.8, y=38.5, name="Xizzer Fizzbolt"}, {m=2548, x=77.6, y=50.9, name="Kor'gar"}}},
-            {n=0, t="i", id=16051, name="Schematic: Thorium Shells", src="Schematic: Thorium Shells is a world drop. If you have it, make these instead of the tubes"},
           } },
         },
       },
@@ -855,7 +849,7 @@ ns.data = {
             {n=0, t="i", id=17062, name="Recipe: Mithril Head Trout", src="Recipe: Mithril Head Trout: 22"},
             {n=0, t="i", id=13941, name="Recipe: Filet of Redgill", src="Recipe: Filet of Redgill: 1 60"},
             {n=0, t="i", id=17062, name="Recipe: Mithril Head Trout", src="Find Kelsey Yance and buy these two recipes: Recipe: Mithril Head Trout, Recipe: Filet of Redgill.", way={{m=1434, x=28.2, y=74.4, name="Kelsey Yance"}}},
-            {n=0, t="i", id=6330, name="Recipe: Bristle Whisker Catfish", src="Learn Recipe: Bristle Whisker Catfish and cook all your Raw Bristle Whisker Catfish into Bristle Whisker Catfish. Your Cooking skill will hopefully get close to 175."},
+            {n=0, t="i", id=6330, name="Recipe: Bristle Whisker Catfish", src="Learn Recipe: Bristle Whisker Catfish and cook all your Raw Bristle Whisker Catfish into Bristle Whisker Catfish. Your Cooking skill should get close to 175."},
           } },
           { range="225 - 250", steps = {
           }, refs = {
@@ -946,12 +940,13 @@ ns.data = {
           {n=224, t="i", id=4304, name="Thick Leather", label="225 - 265"},
           {n=64, t="i", id=4291, name="Silken Thread", note="(vendor)", label="225 - 265"},
           {n=288, t="i", id=8170, name="Rugged Leather", label="225 - 265"},
-          {n=36, t="i", id=2325, name="Black Dye", note="(vendor)", label="225 - 265"},
+          {n=36, t="i", id=6260, name="Blue Dye", note="(vendor)", label="225 - 265"},
           {n=36, t="i", id=14341, name="Rune Thread", note="(vendor)", label="225 - 265"},
         },
         recipes = {
           {n=0, t="i", id=5973, name="Pattern: Barbaric Leggings", src="Pattern: Barbaric Leggings (145) - (Binds when picked up) Only if you don't have Heavy Hides - 6 50 - Thousand Needles: Jandia Ashenvale: Lardan", way={{m=1441, x=46.2, y=51.5, name="Jandia"}, {m=1440, x=34.8, y=49.8, name="Lardan"}}},
-          {n=0, t="i", id=15725, name="Pattern: Wicked Leather Gauntlets", src="Pattern: Wicked Leather Gauntlets (235) - (Binds when picked up) - 1 20 - Tirisfal Glades: Werg Thickblade Western Plaguelands: Leonard Porter", way={{m=1420, x=83.2, y=69.7, name="Werg Thickblade"}, {m=1422, x=43.1, y=84.3, name="Leonard Porter"}}},
+          {n=0, t="i", id=252859, name="Pattern: Blue Suede Shoes", src="Pattern: Blue Suede Shoes (235) - Auction House"},
+          {n=0, t="i", id=15725, name="Pattern: Wicked Leather Gauntlets", src="Pattern: Wicked Leather Gauntlets (235) - (Binds when picked up) Only if you can't get the Blue Suede Shoes pattern - 1 20 - Tirisfal Glades: Werg Thickblade Western Plaguelands: Leonard Porter", way={{m=1420, x=83.2, y=69.7, name="Werg Thickblade"}, {m=1422, x=43.1, y=84.3, name="Leonard Porter"}}},
           {n=0, t="i", id=15756, name="Pattern: Runic Leather Headband", src="Pattern: Runic Leather Headband (265) - (Binds when picked up) - 2 20 - Eastern Plaguelands: Jase Farlane", way={{m=1423, x=70.8, y=48.1, name="Jase Farlane"}}},
         },
         sections = {
@@ -1017,37 +1012,32 @@ ns.data = {
           } },
           { range="205 - 300", steps = {
           }, recipes = {
-            {n=0, t="i", id=15725, name="Pattern: Wicked Leather Gauntlets"},
+            {n=0, t="i", id=252859, name="Pattern: Blue Suede Shoes"},
           } },
           { range="205 - 235", steps = {
             {n=36, t="s", id=10548, name="Nightscape Pants", mats="504 Thick Leather, 144 Silken Thread"},
           } },
           { range="235 - 265", steps = {
-            {n=36, t="s", id=19049, name="Wicked Leather Gauntlets", mats="288 Rugged Leather, 36 Black Dye, 36 Rune Thread"},
-            {n=5, t="s", id=19049, name="Wicked Leather Gauntlets", sub="235 - 240", label="Other patterns"},
-            {n=27, t="s", id=1255042, name="Tooled Leather Boots", sub="240 - 265", label="Other patterns"},
-            {n=36, t="s", id=1255048, name="Blue Suede Shoes", label="Other patterns"},
-            {n=20, t="s", id=19049, name="Wicked Leather Gauntlets", sub="235 - 255", label="Other patterns"},
-            {n=10, t="s", id=19071, name="Wicked Leather Headband", sub="255 - 265", label="Other patterns"},
+            {n=36, t="s", id=1255048, name="Blue Suede Shoes", mats="288 Rugged Leather, 36 Blue Dye, 36 Rune Thread"},
+            {n=36, t="s", id=19049, name="Wicked Leather Gauntlets", mats="288 Rugged Leather, 36 Black Dye, 36 Rune Thread", label="Alternative recipe"},
           }, recipes = {
-            {n=0, t="i", id=252865, name="Pattern: Tooled Leather Boots", src="Pattern: Tooled Leather Boots - 235-240: 5x Wicked Leather Gauntlets 240-265: 27x Tooled Leather Boots"},
-            {n=0, t="i", id=252859, name="Pattern: Blue Suede Shoes", src="Pattern: Blue Suede Shoes - 36x Blue Suede Shoes"},
-            {n=0, t="i", id=15744, name="Pattern: Wicked Leather Headband", src="Pattern: Wicked Leather Headband - 235-255: 20x Wicked Leather Gauntlets 255-265: 10x Wicked Leather Headband"},
+            {n=0, t="i", id=252859, name="Pattern: Blue Suede Shoes", src="Check the Auction House, and buy Pattern: Blue Suede Shoes if it's cheaper than 13 gold. They use the same leather as the Wicked Leather Gauntlets, but you can sell the shoes to the vendor for a lot more."},
+            {n=0, t="i", id=15725, name="Pattern: Wicked Leather Gauntlets", src="Pattern: Wicked Leather Gauntlets is sold by Werg Thickblade in Tirisfal Glades and Leonard Porter in Western Plaguelands.", way={{m=1420, x=83.2, y=69.7, name="Werg Thickblade"}, {m=1422, x=43.1, y=84.3, name="Leonard Porter"}}},
           } },
           { range="265 - 300", steps = {
             {n=49, t="s", id=19082, name="Runic Leather Headband", mats="686 Rugged Leather, 490 Runecloth, 49 Rune Thread"},
-            {n=10, t="s", id=19082, name="Runic Leather Headband", sub="265 - 275", label="Other patterns"},
-            {n=27, t="s", id=1255019, name="Blue Suede Bracers", sub="275 - 300", label="Other patterns"},
-            {n=410, t="i", id=8170, name="Rugged Leather", label="Other patterns"},
-            {n=100, t="i", id=14047, name="Runecloth", label="Other patterns"},
-            {n=27, t="i", id=6260, name="Blue Dye", label="Other patterns"},
-            {n=37, t="i", id=14341, name="Rune Thread", label="Other patterns"},
             {n=5, t="s", id=19082, name="Runic Leather Headband", sub="265 - 270", label="Other patterns"},
             {n=36, t="s", id=1255022, name="Tooled Leather Bracers", sub="270 - 300", label="Other patterns"},
             {n=430, t="i", id=8170, name="Rugged Leather", label="Other patterns"},
             {n=50, t="i", id=14047, name="Runecloth", label="Other patterns"},
             {n=36, t="i", id=6261, name="Orange Dye", label="Other patterns"},
             {n=41, t="i", id=14341, name="Rune Thread", label="Other patterns"},
+            {n=10, t="s", id=19082, name="Runic Leather Headband", sub="265 - 275", label="Other patterns"},
+            {n=27, t="s", id=1255019, name="Blue Suede Bracers", sub="275 - 300", label="Other patterns"},
+            {n=410, t="i", id=8170, name="Rugged Leather", label="Other patterns"},
+            {n=100, t="i", id=14047, name="Runecloth", label="Other patterns"},
+            {n=27, t="i", id=6260, name="Blue Dye", label="Other patterns"},
+            {n=37, t="i", id=14341, name="Rune Thread", label="Other patterns"},
             {n=31, t="s", id=1255026, name="Blue Suede Shoulders", sub="265 - 290", label="Other patterns"},
             {n=27, t="s", id=19082, name="Runic Leather Headband", sub="290 - 300", label="Other patterns"},
             {n=688, t="i", id=8170, name="Rugged Leather", label="Other patterns"},
@@ -1073,8 +1063,8 @@ ns.data = {
             {n=80, t="i", id=6260, name="Blue Dye", label="Blue Suede Hat"},
             {n=35, t="i", id=14341, name="Rune Thread", label="Blue Suede Hat"},
           }, recipes = {
-            {n=0, t="i", id=252888, name="Pattern: Blue Suede Bracers", src="Pattern: Blue Suede Bracers - 265-275: 10x Runic Leather Headband 275-300: 27x Blue Suede Bracers"},
             {n=0, t="i", id=252885, name="Pattern: Tooled Leather Bracers", src="Pattern: Tooled Leather Bracers - 265-270: 5x Runic Leather Headband 270-300: 36x Tooled Leather Bracers"},
+            {n=0, t="i", id=252888, name="Pattern: Blue Suede Bracers", src="Pattern: Blue Suede Bracers - 265-275: 10x Runic Leather Headband 275-300: 27x Blue Suede Bracers"},
             {n=0, t="i", id=252881, name="Pattern: Blue Suede Shoulders", src="Pattern: Blue Suede Shoulders - 265-290: 31x Blue Suede Shoulders 290-300: 27x Runic Leather Headband"},
             {n=0, t="i", id=15768, name="Pattern: Wicked Leather Belt", src="Pattern: Wicked Leather Belt - 265-295: 36x Runic Leather Headband 295-300: 7x Wicked Leather Belt"},
             {n=0, t="i", id=15744, name="Pattern: Wicked Leather Headband", src="Pattern: Wicked Leather Headband - 265-275: 10x Wicked Leather Headband 275-300: 39x Runic Leather Headband"},
@@ -1148,6 +1138,7 @@ ns.data = {
           }, refs = {
             {n=0, t="i", id=10620, name="Thorium Ore"},
             {n=0, t="i", id=3858, name="Mithril Ore"},
+            {n=0, t="i", id=281234, name="Potion of Winterspring Shrouding"},
           } },
         },
       },
@@ -1278,7 +1269,7 @@ ns.data = {
             {n=11, t="s", id=18417, name="Runecloth Gloves", mats="44 Bolt of Runecloth, 44 Rugged Leather, 11 Rune Thread"},
             {n=11, t="s", id=18420, name="Brightcloth Cloak", mats="44 Bolt of Runecloth, 22 Gold Bar, 11 Rune Thread", label="Alternative recipe"},
           }, recipes = {
-            {n=0, t="i", id=14526, name="Pattern: Mooncloth", src="The pattern is sold by Qia in Winterspring. It's bind on pickup, so buy it with the character that levels Tailoring. Don't forget to buy the Pattern: Mooncloth too.", way={{m=1452, x=61.2, y=37.2, name="Qia"}}},
+            {n=0, t="i", id=14526, name="Pattern: Mooncloth", src="The pattern is sold by Qia in Winterspring. It binds when picked up, so buy it with the character that levels Tailoring. Don't forget to buy the Pattern: Mooncloth too.", way={{m=1452, x=61.2, y=37.2, name="Qia"}}},
             {n=0, t="i", id=14484, name="Pattern: Brightcloth Cloak", src="If you have the Pattern: Brightcloth Cloak, make these"},
           } },
           { range="250 - 280", steps = {
