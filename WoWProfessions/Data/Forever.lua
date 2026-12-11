@@ -11,7 +11,7 @@ if ns.flavor ~= "forever" then return end
 
 ns.data = {
   source = "https://www.wow-professions.com",
-  updated = "2026-12-09",
+  updated = "2026-12-11",
   expansions = {
     { key="forever", name="WoW Forever", level=0, guides = {
       { prof="Alchemy", title="WoW Forever Alchemy Leveling Guide 1-300",
@@ -1077,8 +1077,12 @@ ns.data = {
           { range="1 - 100", steps = {
           } },
           { range="100 - 150", steps = {
+          }, refs = {
+            {n=0, t="i", id=5996, name="Draught of Water Breathing"},
           } },
           { range="150 - 225", steps = {
+          }, refs = {
+            {n=0, t="i", id=5996, name="Draught of Water Breathing"},
           } },
           { range="225 - 300", steps = {
           } },
