@@ -11,7 +11,7 @@ if ns.flavor ~= "retail" then return end
 
 ns.data = {
   source = "https://www.wow-professions.com",
-  updated = "2026-12-03",
+  updated = "2026-12-13",
   expansions = {
     { key="midnight", name="Midnight", level=11, guides = {
       { prof="Alchemy", title="Midnight Alchemy Leveling Guide 1-100",
@@ -3723,7 +3723,7 @@ ns.data = {
           }, refs = {
             {n=0, t="s", id=176058, name="Secrets of Draenor Tailoring"},
           }, recipes = {
-            {n=0, t="i", id=114852, name="Pattern: Hexweave Embroidery", src="Buy [Pattern: Hexweave Embroidery] at Ashran from Steven Cochrane (Alliance) at Stormshield, or from Petir Starocean (Horde) at Warspear.(you can also buy it at the Tailoring Emporium at your garrison)"},
+            {n=0, t="i", id=114852, name="Pattern: Hexweave Embroidery", src="Buy Pattern: Hexweave Embroidery at Ashran from Steven Cochrane at Stormshield, or from Petir Starocean at Warspear.(you can also buy it at the Tailoring Emporium at your garrison)"},
           } },
           { range="2 - 50", steps = {
             {n=150, t="s", id=172539, name="Antiseptic Bandage", mats="750 x Sumptuous Fur"},
@@ -3741,7 +3741,7 @@ ns.data = {
           }, refs = {
             {n=0, t="i", id=120945, name="Primal Spirit"},
           }, recipes = {
-            {n=0, t="i", id=122716, name="Pattern: Primal Weaving", src="You can buy the [Pattern: Primal Weaving] recipe from the Fur Trader for 60 x Sumptuous Fur"},
+            {n=0, t="i", id=122716, name="Pattern: Primal Weaving", src="You can buy the Pattern: Primal Weaving recipe from the Fur Trader for 60 x Sumptuous Fur"},
           } },
         },
       },
@@ -4046,7 +4046,7 @@ ns.data = {
             {n=0, t="i", id=76061, name="Spirit of Harmony"},
             {n=0, t="i", id=89112, name="Mote of Harmony"},
           }, recipes = {
-            {n=0, t="i", id=86365, name="Pattern: Contender's Satin Cuffs", src="[Pattern: Contender's Satin Cuffs] is sold by Esha the Loommaiden (Horde) at Shrine of Two Moons and by Raishen the Needle (Alliance) at Shrine of Seven Stars for one [Spirit of Harmony]."},
+            {n=0, t="i", id=86365, name="Pattern: Contender's Satin Cuffs", src="[Pattern: Contender's Satin Cuffs] is sold by Esha the Loommaiden at Shrine of Two Moons and by Raishen the Needle at Shrine of Seven Stars for one [Spirit of Harmony]."},
           } },
         },
       },
@@ -6157,10 +6157,10 @@ ns.data = {
             {n=20, t="s", id=10841, name="Heavy Mageweave Bandage", mats="40 Mageweave Cloth"},
           } },
           { range="260 - 290", steps = {
-            {n=30, t="s", id=18629, name="Runecloth Bandage", mats="30 Runecloth Cloth"},
+            {n=30, t="s", id=18629, name="Runecloth Bandage", mats="30 Runecloth"},
           } },
           { range="290 - 300", steps = {
-            {n=10, t="s", id=18630, name="Heavy Runecloth Bandage", mats="20 Runecloth Cloth"},
+            {n=10, t="s", id=18630, name="Heavy Runecloth Bandage", mats="20 Runecloth"},
           } },
         },
       },

@@ -11,7 +11,7 @@ if ns.flavor ~= "forever" then return end
 
 ns.data = {
   source = "https://www.wow-professions.com",
-  updated = "2026-12-11",
+  updated = "2026-12-13",
   expansions = {
     { key="forever", name="WoW Forever", level=0, guides = {
       { prof="Alchemy", title="WoW Forever Alchemy Leveling Guide 1-300",
@@ -107,9 +107,12 @@ ns.data = {
           } },
           { range="265 - 300", steps = {
             {n=44, t="s", id=17554, name="Elixir of Greater Defense", mats="88 Stonescale Oil, 44 Sungrass, 44 Crystal Vial"},
+            {n=15, t="s", id=17554, name="Elixir of Greater Defense", sub="265 - 280", mats="30 Stonescale Oil, 15 Sungrass, 15 Crystal Vial", label="Alternative recipe"},
+            {n=21, t="s", id=17570, name="Greater Stoneshield Potion", sub="280 - 300", mats="63 Stonescale Oil, 21 Thorium Ore, 21 Crystal Vial", label="Alternative recipe"},
           }, recipes = {
             {n=0, t="i", id=13478, name="Recipe: Elixir of Superior Defense", src="Recipe: Elixir of Superior Defense is sold by Kor'geld in Orgrimmar and Soolie Berryfizz in Ironforge. For some reason the recipe has a different name, but it teaches the Elixir of Greater Defense (probably a bug).", way={{m=1454, x=55.9, y=33.6, name="Kor'geld"}, {m=1455, x=66.5, y=55, name="Soolie Berryfizz"}}},
             {n=0, t="i", id=12958, name="Recipe: Transmute Arcanite", src="If you bought Recipe: Transmute Arcanite in Tanaris, learn it when you reach 275."},
+            {n=0, t="i", id=13490, name="Recipe: Greater Stoneshield Potion", src="You can save 29 Sungrass if you buy Recipe: Greater Stoneshield Potion on the Auction House"},
           } },
         },
       },
@@ -1243,6 +1246,8 @@ ns.data = {
           } },
           { range="185 - 200", steps = {
             {n=22, t="s", id=12049, name="Black Mageweave Leggings", mats="44 Bolt of Mageweave, 66 Silken Thread"},
+          }, refs = {
+            {n=0, t="s", id=12053, name="Black Mageweave Gloves"},
           } },
           { range="200 - 205", steps = {
             {n=5, t="s", id=12074, name="Black Mageweave Shoulders", mats="15 Bolt of Mageweave, 10 Heavy Silken Thread"},
