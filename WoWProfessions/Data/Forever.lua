@@ -11,7 +11,7 @@ if ns.flavor ~= "forever" then return end
 
 ns.data = {
   source = "https://www.wow-professions.com",
-  updated = "2026-12-21",
+  updated = "2026-12-31",
   expansions = {
     { key="forever", name="WoW Forever", level=0, guides = {
       { prof="Alchemy", title="WoW Forever Alchemy Leveling Guide 1-300",
@@ -127,10 +127,10 @@ ns.data = {
           {n=60, t="i", id=3575, name="Iron Bar", label="1 - 150"},
           {n=10, t="i", id=2605, name="Green Dye", note="(vendor)", label="1 - 150"},
           {n=180, t="i", id=3575, name="Iron Bar", label="150 - 210"},
-          {n=30, t="i", id=2605, name="Green Dye", note="(vendor)", label="150 - 210"},
           {n=60, t="i", id=7912, name="Solid Stone", label="150 - 210"},
           {n=75, t="i", id=3859, name="Steel Bar", note="(if you have Mining: 75 Iron Bar + 75 Coal)", label="150 - 210"},
           {n=204, t="i", id=3860, name="Mithril Bar", label="150 - 210"},
+          {n=30, t="i", id=2605, name="Green Dye", note="(vendor)", label="150 - 210"},
           {n=1, t="i", id=7989, name="Plans: Mithril Spurs", label="210 - 245"},
           {n=172, t="i", id=3860, name="Mithril Bar", label="210 - 245"},
           {n=484, t="i", id=7912, name="Solid Stone", label="210 - 245"},
@@ -272,6 +272,8 @@ ns.data = {
           } },
           { range="245 - 270", steps = {
             {n=27, t="s", id=16649, name="Imperial Plate Bracers", mats="540 Thorium Bar, 27 Star Ruby"},
+          }, refs = {
+            {n=0, t="s", id=1225469, name="Dedicated Study"},
           }, recipes = {
             {n=0, t="i", id=251403, name="Plans: Officer's Gloves", src="The Officer's Gloves are usually cheaper than the bracers, but only from 250 to 255. The Plans: Officer's Gloves bind when picked up and drop in dungeons, so make them only if you already have the plans."},
           } },
@@ -305,25 +307,27 @@ ns.data = {
           {n=55, t="i", id=6361, name="Raw Rainbow Fin Albacore", label="1 - 225"},
           {n=53, t="i", id=6308, name="Raw Bristle Whisker Catfish", label="1 - 225"},
           {n=28, t="i", id=5504, name="Tangy Clam Meat", label="1 - 225"},
-          {n=55, t="i", id=12184, name="Raptor Flesh", label="1 - 225"},
-          {n=55, t="i", id=8365, name="Raw Mithril Head Trout", label="1 - 225"},
-          {n=83, t="i", id=2692, name="Hot Spices", note="(vendor)", label="1 - 225"},
+          {n=115, t="i", id=6362, name="Raw Rockscale Cod", label="1 - 225"},
+          {n=55, t="i", id=8365, name="Raw Mithril Head Trout", note=", or 55x Raptor Flesh and 55x Hot Spices (vendor)", label="1 - 225"},
+          {n=28, t="i", id=2692, name="Hot Spices", note="(vendor)", label="1 - 225"},
           {n=12, t="i", id=12207, name="Giant Egg", label="225 - 300"},
           {n=10, t="i", id=7974, name="Zesty Clam Meat", label="225 - 300"},
-          {n=20, t="i", id=8932, name="Alterac Swiss", note="(vendor)", label="225 - 300"},
-          {n=72, t="i", id=4603, name="Raw Spotted Yellowtail", label="225 - 300"},
-          {n=72, t="i", id=13758, name="Raw Redgill", label="225 - 300"},
+          {n=144, t="i", id=7974, name="Zesty Clam Meat", label="225 - 300"},
+          {n=72, t="i", id=4603, name="Raw Spotted Yellowtail", note="or 72x Raw Redgill, whichever is cheaper", label="225 - 300"},
           {n=18, t="i", id=13759, name="Raw Nightfin Snapper", label="225 - 300"},
+          {n=20, t="i", id=8932, name="Alterac Swiss", note="(vendor)", label="225 - 300"},
+          {n=72, t="i", id=2692, name="Hot Spices", note="(vendor)", label="225 - 300"},
+          {n=72, t="i", id=1179, name="Ice Cold Milk", note="(vendor)", label="225 - 300"},
           {n=18, t="i", id=159, name="Refreshing Spring Water", note="(vendor)", label="225 - 300"},
         },
         recipes = {
           {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish", src="Recipe: Brilliant Smallfish (1) - 40 - Thunder Bluff: Sewa Mistrunner and Naal Mistrunner Undercity: Lizbeth Cromwell and Ronald Burch", way={{m=1456, x=56.1, y=46.9, name="Sewa Mistrunner"}, {m=1456, x=51.4, y=52.7, name="Naal Mistrunner"}, {m=1458, x=81.2, y=30.5, name="Lizbeth Cromwell"}, {m=1458, x=62.1, y=43.2, name="Ronald Burch"}}},
           {n=0, t="i", id=6328, name="Recipe: Longjaw Mud Snapper", src="Recipe: Longjaw Mud Snapper (50) - 4"},
           {n=0, t="i", id=6330, name="Recipe: Bristle Whisker Catfish", src="Recipe: Bristle Whisker Catfish (100) - 12"},
-          {n=0, t="i", id=12228, name="Recipe: Roast Raptor", src="Recipe: Roast Raptor (175) - (Binds when picked up) - 50 - Arathi Highlands: Keena Dustwallow Marsh: Ogg'marr Stranglethorn Vale: Nerrist", way={{m=1417, x=74, y=32.8, name="Keena"}, {m=1445, x=36.7, y=31, name="Ogg'marr"}, {m=1434, x=32.7, y=29.2, name="Nerrist"}}},
+          {n=0, t="i", id=6369, name="Recipe: Rockscale Cod", src="Recipe: Rockscale Cod (175) - 22 - Desolace: Wulan Orgrimmar: Shankys Undercity: Lizbeth Cromwell", way={{m=1443, x=26.1, y=69.7, name="Wulan"}, {m=1454, x=69.8, y=29.7, name="Shankys"}, {m=1458, x=81.2, y=30.5, name="Lizbeth Cromwell"}}},
           {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish", src="Recipe: Brilliant Smallfish (1) - 40 - Stormwind City: Catherine Leland", way={{m=1453, x=55, y=69.6, name="Catherine Leland"}}},
           {n=0, t="i", id=6368, name="Recipe: Rainbow Fin Albacore", src="Recipe: Rainbow Fin Albacore (50) - 4"},
-          {n=0, t="i", id=12228, name="Recipe: Roast Raptor", src="Recipe: Roast Raptor (175) - (Binds when picked up) - 50 - Arathi Highlands: Hammon Karwn Dustwallow Marsh: Helenia Olden", way={{m=1417, x=46.3, y=47.4, name="Hammon Karwn"}, {m=1445, x=66.4, y=51.4, name="Helenia Olden"}}},
+          {n=0, t="i", id=6369, name="Recipe: Rockscale Cod", src="Recipe: Rockscale Cod (175) - 22 - Ironforge: Tansy Puddlefizz Wetlands: Stuart Fleming", way={{m=1455, x=47.9, y=5.6, name="Tansy Puddlefizz"}, {m=1437, x=8.1, y=58.2, name="Stuart Fleming"}}},
         },
         sections = {
           { range="1 - 50", steps = {
@@ -353,10 +357,14 @@ ns.data = {
             {n=0, t="i", id=2692, name="Hot Spices"},
           } },
           { range="175 - 225", steps = {
-            {n=55, t="s", id=15855, name="Roast Raptor"},
-            {n=55, t="i", id=12184, name="Raptor Flesh", mats=", 55x Hot Spices"},
-            {n=55, t="s", id=20916, name="Mithril Headed Trout"},
-            {n=55, t="i", id=8365, name="Raw Mithril Head Trout"},
+            {n=115, t="s", id=7828, name="Rockscale Cod", mats="115 Raw Rockscale Cod"},
+            {n=55, t="s", id=20916, name="Mithril Headed Trout", label="Alternative recipes"},
+            {n=55, t="i", id=8365, name="Raw Mithril Head Trout", label="Alternative recipes"},
+            {n=55, t="s", id=15855, name="Roast Raptor", label="Alternative recipes"},
+            {n=55, t="i", id=12184, name="Raptor Flesh", mats=", 55x Hot Spices", label="Alternative recipes"},
+          }, recipes = {
+            {n=0, t="i", id=6369, name="Recipe: Rockscale Cod", src="Recipe: Rockscale Cod is sold by these vendors"},
+            {n=0, t="i", id=17062, name="Recipe: Mithril Head Trout", src="55x Mithril Headed Trout - 55x Raw Mithril Head Trout - Recipe: Mithril Head Trout (same vendors as in the list above)"},
           } },
           { range="225 - 300", steps = {
           }, refs = {
@@ -364,13 +372,16 @@ ns.data = {
             {n=0, t="i", id=7974, name="Zesty Clam Meat"},
             {n=0, t="i", id=8932, name="Alterac Swiss"},
           }, recipes = {
-            {n=0, t="i", id=13939, name="Recipe: Spotted Yellowtail", src="Before you leave Tanaris, buy Recipe: Spotted Yellowtail and Recipe: Nightfin Soup from Gikkix in Steamwheedle Port, you need them in the next steps.", way={{m=1446, x=66.7, y=22.1, name="Gikkix"}}},
+            {n=0, t="i", id=16767, name="Recipe: Undermine Clam Chowder", src="Before you leave Tanaris, buy Recipe: Undermine Clam Chowder from Jabbey and Recipe: Nightfin Soup from Gikkix in Steamwheedle Port, you need them in the next steps.", way={{m=1446, x=67, y=22, name="Jabbey"}, {m=1446, x=66.7, y=22.1, name="Gikkix"}}},
           } },
           { range="225 - 285", steps = {
-            {n=72, t="s", id=18238, name="Spotted Yellowtail"},
-            {n=72, t="i", id=4603, name="Raw Spotted Yellowtail", mats="Tanaris: Gikkix"},
-            {n=72, t="s", id=18241, name="Filet of Redgill"},
-            {n=72, t="i", id=13758, name="Raw Redgill", mats="Stranglethorn Vale: Kelsey Yance"},
+            {n=72, t="s", id=20626, name="Undermine Clam Chowder", mats="144 Zesty Clam Meat, 72 Hot Spices, 72 Ice Cold Milk"},
+            {n=72, t="s", id=18238, name="Spotted Yellowtail", label="Alternative recipes"},
+            {n=72, t="i", id=4603, name="Raw Spotted Yellowtail", mats="Tanaris: Gikkix", label="Alternative recipes"},
+            {n=72, t="s", id=18241, name="Filet of Redgill", label="Alternative recipes"},
+            {n=72, t="i", id=13758, name="Raw Redgill", mats="Stranglethorn Vale: Kelsey Yance", label="Alternative recipes"},
+          }, recipes = {
+            {n=0, t="i", id=16767, name="Recipe: Undermine Clam Chowder", src="Recipe: Undermine Clam Chowder is sold by Jabbey in Steamwheedle Port, Tanaris.", way={{m=1446, x=67, y=22, name="Jabbey"}}},
           } },
           { range="285 - 300", steps = {
             {n=18, t="s", id=18243, name="Nightfin Soup", mats="18 Raw Nightfin Snapper, 18 Refreshing Spring Water"},
@@ -383,30 +394,29 @@ ns.data = {
       { prof="Enchanting", title="WoW Forever Enchanting Leveling Guide 1-300",
         url="https://www.wow-professions.com/forever/enchanting-leveling-guide",
         shopping = {
-          {n=20, t="i", id=247786, name="Mote of Magic", note="(vendor)", label="1 - 150"},
-          {n=1, t="i", id=6217, name="Copper Rod", note="(vendor)", label="1 - 150"},
           {n=256, t="i", id=10940, name="Strange Dust", label="1 - 150"},
           {n=292, t="i", id=10938, name="Lesser Magic Essence", note="and 23x Simple Wood (vendor)", label="1 - 150"},
           {n=1, t="i", id=6338, name="Silver Rod", label="1 - 150"},
           {n=1, t="i", id=1210, name="Shadowgem", label="1 - 150"},
           {n=4, t="i", id=10938, name="Lesser Magic Essence", label="1 - 150"},
           {n=3, t="i", id=10940, name="Strange Dust", label="1 - 150"},
+          {n=20, t="i", id=247786, name="Mote of Magic", note="(vendor)", label="1 - 150"},
+          {n=1, t="i", id=6217, name="Copper Rod", note="(vendor)", label="1 - 150"},
           {n=61, t="i", id=11083, name="Soul Dust", label="150 - 225"},
           {n=39, t="i", id=11083, name="Soul Dust", note="and 15x Vision Dust", label="150 - 225"},
           {n=1, t="i", id=11128, name="Golden Rod", label="150 - 225"},
           {n=1, t="i", id=5500, name="Iridescent Pearl", label="150 - 225"},
           {n=1, t="i", id=11082, name="Greater Astral Essence", label="150 - 225"},
-          {n=32, t="i", id=17034, name="Maple Seed", note="(vendor)", label="150 - 225"},
-          {n=45, t="i", id=3372, name="Leaded Vial", note="(vendor)", label="150 - 225"},
           {n=31, t="i", id=11137, name="Vision Dust", label="150 - 225"},
           {n=1, t="i", id=11144, name="Truesilver Rod", label="150 - 225"},
           {n=1, t="i", id=7971, name="Black Pearl", label="150 - 225"},
           {n=1, t="i", id=11135, name="Greater Mystic Essence", label="150 - 225"},
+          {n=32, t="i", id=17034, name="Maple Seed", note="(vendor)", label="150 - 225"},
+          {n=45, t="i", id=3372, name="Leaded Vial", note="(vendor)", label="150 - 225"},
           {n=50, t="i", id=17035, name="Stranglethorn Seed", note="(vendor)", label="150 - 225"},
           {n=37, t="i", id=11137, name="Vision Dust", label="225 - 300"},
           {n=104, t="i", id=11176, name="Dream Dust", label="225 - 300"},
           {n=26, t="i", id=8831, name="Purple Lotus", label="225 - 300"},
-          {n=55, t="i", id=8925, name="Crystal Vial", note="(vendor)", label="225 - 300"},
           {n=52, t="i", id=4625, name="Firebloom", label="225 - 300"},
           {n=88, t="i", id=16204, name="Illusion Dust", label="225 - 300"},
           {n=4, t="i", id=16203, name="Greater Eternal Essence", label="225 - 300"},
@@ -414,6 +424,7 @@ ns.data = {
           {n=2, t="i", id=14344, name="Large Brilliant Shard", label="225 - 300"},
           {n=1, t="i", id=16206, name="Arcanite Rod", label="225 - 300"},
           {n=1, t="i", id=13926, name="Golden Pearl", label="225 - 300"},
+          {n=55, t="i", id=8925, name="Crystal Vial", note="(vendor)", label="225 - 300"},
         },
         recipes = {
           {n=0, t="i", id=6349, name="Formula: Enchant 2H Weapon - Lesser Intellect", src="Formula: Enchant 2H Weapon - Lesser Intellect (100) Only if you level 70-150 with Lesser Magic Essence - 5 - Orgrimmar: Kithas Thunder Bluff: Nata Dawnstrider Silverpine Forest: Leo Sarn Ironforge: Tilli Thistlefuzz", way={{m=1454, x=53.7, y=38, name="Kithas"}, {m=1456, x=44.9, y=39, name="Nata Dawnstrider"}, {m=1421, x=54, y=82.1, name="Leo Sarn"}, {m=1455, x=60.8, y=44.1, name="Tilli Thistlefuzz"}}},
@@ -534,7 +545,6 @@ ns.data = {
           } },
           { range="250 - 270", steps = {
             {n=26, t="s", id=25127, name="Lesser Mana Oil", mats="26 Dream Dust, 26 Purple Lotus, 26 Crystal Vial"},
-            {n=23, t="s", id=13939, name="Enchant Bracer - Greater Strength", mats="23 Dream Dust, 46 Lesser Nether Essence", label="Alternative recipe"},
           }, recipes = {
             {n=0, t="i", id=20754, name="Formula: Lesser Mana Oil", src="Formula: Lesser Mana Oil is sold by Kania in Silithus, she is upstairs in the inn. Crystal Vial is sold by Mishta in Silithus or any Alchemy Supply vendor.", way={{m=1451, x=52, y=39.6, name="Kania"}, {m=1451, x=49.9, y=36.5, name="Mishta"}}},
             {n=0, t="i", id=20755, name="Formula: Wizard Oil", src="While you are at Kania, buy the Formula: Wizard Oil too, you will need it at 275."},
@@ -566,11 +576,11 @@ ns.data = {
           {n=62, t="i", id=2840, name="Copper Bar", label="1 - 150"},
           {n=37, t="i", id=2589, name="Linen Cloth", label="1 - 150"},
           {n=27, t="i", id=2836, name="Coarse Stone", label="1 - 150"},
-          {n=10, t="i", id=2842, name="Silver Bar", label="1 - 150"},
+          {n=11, t="i", id=2842, name="Silver Bar", label="1 - 150"},
           {n=75, t="i", id=2841, name="Bronze Bar", label="1 - 150"},
+          {n=104, t="i", id=2838, name="Heavy Stone", label="1 - 150"},
           {n=27, t="i", id=2880, name="Weak Flux", note="(vendor)", label="1 - 150"},
-          {n=98, t="i", id=2838, name="Heavy Stone", label="1 - 150"},
-          {n=126, t="i", id=2841, name="Bronze Bar", label="150 - 225"},
+          {n=135, t="i", id=2841, name="Bronze Bar", label="150 - 225"},
           {n=9, t="i", id=3575, name="Iron Bar", label="150 - 225"},
           {n=3, t="i", id=3577, name="Gold Bar", label="150 - 225"},
           {n=4, t="i", id=3859, name="Steel Bar", label="150 - 225"},
@@ -612,7 +622,7 @@ ns.data = {
             {n=9, t="s", id=3931, name="Coarse Dynamite", mats="27 Coarse Blasting Powder, 9 Linen Cloth"},
           } },
           { range="97 - 105", steps = {
-            {n=10, t="s", id=3973, name="Silver Contact", mats="10 Silver Bar"},
+            {n=11, t="s", id=3973, name="Silver Contact", mats="11 Silver Bar"},
           } },
           { range="105 - 125", steps = {
             {n=27, t="s", id=3938, name="Bronze Tube", mats="54 Bronze Bar, 27 Weak Flux"},
@@ -620,13 +630,13 @@ ns.data = {
             {n=0, t="i", id=2880, name="Weak Flux"},
           } },
           { range="125 - 145", steps = {
-            {n=98, t="s", id=3945, name="Heavy Blasting Powder", mats="98 Heavy Stone"},
+            {n=104, t="s", id=3945, name="Heavy Blasting Powder", mats="104 Heavy Stone"},
           } },
           { range="145 - 150", steps = {
             {n=7, t="s", id=3950, name="Big Bronze Bomb", mats="14 Heavy Blasting Powder, 21 Bronze Bar, 7 Silver Contact"},
           } },
           { range="150 - 170", steps = {
-            {n=42, t="s", id=3950, name="Big Bronze Bomb", mats="84 Heavy Blasting Powder, 126 Bronze Bar, 42 Silver Contact"},
+            {n=45, t="s", id=3950, name="Big Bronze Bomb", mats="90 Heavy Blasting Powder, 135 Bronze Bar, 45 Silver Contact"},
           } },
           { range="170 - 175", steps = {
             {n=3, t="s", id=12584, name="Gold Power Core", mats="3 Gold Bar"},
@@ -806,7 +816,8 @@ ns.data = {
           {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish", src="Buy Recipe: Brilliant Smallfish from Gretta Ganter at Iceflow Lake.", way={{m=1426, x=31.6, y=44.7, name="Gretta Ganter"}}},
           {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish", src="Buy Recipe: Brilliant Smallfish and Recipe: Longjaw Mud Snapper from Nyoma in Dolanaar.", way={{m=1438, x=57.2, y=61.1, name="Nyoma"}}},
           {n=0, t="i", id=6325, name="Recipe: Brilliant Smallfish", src="When you get to Stormwind City, buy Recipe: Brilliant Smallfish and Recipe: Longjaw Mud Snapper from Tharynn Bouden in Goldshire, right outside the city.", way={{m=1429, x=41.9, y=67.1, name="Tharynn Bouden"}}},
-          {n=0, t="i", id=17062, name="Recipe: Mithril Head Trout", src="Learn Recipe: Mithril Head Trout and cook your Raw Mithril Head Trout into Mithril Headed Trout until 225. Keep the rest, you cook them after the Artisan Cooking quest."},
+          {n=0, t="i", id=17062, name="Recipe: Mithril Head Trout", src="Learn Recipe: Mithril Head Trout and cook your Raw Mithril Head Trout into Mithril Headed Trout until 225."},
+          {n=0, t="i", id=13939, name="Recipe: Spotted Yellowtail", src="Go to Steamwheedle Port on the coast of Tanaris, then buy and learn Recipe: Spotted Yellowtail from Gikkix for 1 60.", way={{m=1446, x=66.7, y=22.1, name="Gikkix"}}},
         },
         sections = {
           { range="1 - 100", steps = {
@@ -851,18 +862,8 @@ ns.data = {
             {n=0, t="s", id=7753, name="Longjaw Mud Snapper"},
           }, recipes = {
             {n=0, t="i", id=17062, name="Recipe: Mithril Head Trout", src="Recipe: Mithril Head Trout: 22"},
-            {n=0, t="i", id=13941, name="Recipe: Filet of Redgill", src="Recipe: Filet of Redgill: 1 60"},
-            {n=0, t="i", id=17062, name="Recipe: Mithril Head Trout", src="Find Kelsey Yance and buy these two recipes: Recipe: Mithril Head Trout, Recipe: Filet of Redgill.", way={{m=1434, x=28.2, y=74.4, name="Kelsey Yance"}}},
+            {n=0, t="i", id=17062, name="Recipe: Mithril Head Trout", src="Find Kelsey Yance and buy Recipe: Mithril Head Trout.", way={{m=1434, x=28.2, y=74.4, name="Kelsey Yance"}}},
             {n=0, t="i", id=6330, name="Recipe: Bristle Whisker Catfish", src="Learn Recipe: Bristle Whisker Catfish and cook all your Raw Bristle Whisker Catfish into Bristle Whisker Catfish. Your Cooking skill should get close to 175."},
-          } },
-          { range="225 - 250", steps = {
-          }, refs = {
-            {n=0, t="i", id=8365, name="Raw Mithril Head Trout"},
-            {n=0, t="s", id=20916, name="Mithril Headed Trout"},
-          } },
-          { range="250 - 300", steps = {
-          }, recipes = {
-            {n=0, t="i", id=13941, name="Recipe: Filet of Redgill", src="Learn Recipe: Filet of Redgill and cook your Raw Redgill into Filet of Redgill until 300."},
           } },
         },
       },
@@ -905,14 +906,14 @@ ns.data = {
             {n=0, t="i", id=8831, name="Purple Lotus"},
             {n=0, t="i", id=4625, name="Firebloom"},
           } },
-          { range="230 - 270", steps = {
+          { range="230 - 280", steps = {
           }, refs = {
             {n=0, t="i", id=8838, name="Sungrass"},
             {n=0, t="i", id=8831, name="Purple Lotus"},
             {n=0, t="i", id=8845, name="Ghost Mushroom"},
             {n=0, t="i", id=13464, name="Golden Sansam"},
           } },
-          { range="270 - 300", steps = {
+          { range="280 - 300", steps = {
           }, refs = {
             {n=0, t="i", id=8838, name="Sungrass"},
             {n=0, t="i", id=8846, name="Gromsblood"},
@@ -942,14 +943,12 @@ ns.data = {
           {n=50, t="i", id=2321, name="Fine Thread", note="(vendor)", label="150 - 225"},
           {n=134, t="i", id=4291, name="Silken Thread", note="(vendor)", label="150 - 225"},
           {n=224, t="i", id=4304, name="Thick Leather", label="225 - 265"},
-          {n=64, t="i", id=4291, name="Silken Thread", note="(vendor)", label="225 - 265"},
           {n=288, t="i", id=8170, name="Rugged Leather", label="225 - 265"},
+          {n=64, t="i", id=4291, name="Silken Thread", note="(vendor)", label="225 - 265"},
           {n=36, t="i", id=14341, name="Rune Thread", note="(vendor)", label="225 - 265"},
         },
         recipes = {
           {n=0, t="i", id=5973, name="Pattern: Barbaric Leggings", src="Pattern: Barbaric Leggings (145) - (Binds when picked up) Only if you don't have Heavy Hides - 6 50 - Thousand Needles: Jandia Ashenvale: Lardan", way={{m=1441, x=46.2, y=51.5, name="Jandia"}, {m=1440, x=34.8, y=49.8, name="Lardan"}}},
-          {n=0, t="i", id=252859, name="Pattern: Blue Suede Shoes", src="Pattern: Blue Suede Shoes (235) OR Pattern: Tooled Leather Boots (240) You only need one of these, buy the cheaper one, but don't pay more than 13 gold for it - Auction House"},
-          {n=0, t="i", id=15725, name="Pattern: Wicked Leather Gauntlets", src="Pattern: Wicked Leather Gauntlets (235) - (Binds when picked up) Only if you don't have the Blue Suede Shoes pattern - 1 20 - Tirisfal Glades: Werg Thickblade Western Plaguelands: Leonard Porter", way={{m=1420, x=83.2, y=69.7, name="Werg Thickblade"}, {m=1422, x=43.1, y=84.3, name="Leonard Porter"}}},
         },
         sections = {
           { range="1 - 30", steps = {
@@ -1022,6 +1021,12 @@ ns.data = {
             {n=36, t="s", id=10548, name="Nightscape Pants", mats="504 Thick Leather, 144 Silken Thread"},
           } },
           { range="235 - 265", steps = {
+            {n=15, t="s", id=19049, name="Wicked Leather Gauntlets", sub="235 - 250"},
+            {n=15, t="s", id=19066, name="Frostsaber Boots", sub="250 - 265"},
+            {n=180, t="i", id=8170, name="Rugged Leather"},
+            {n=90, t="i", id=15422, name="Frostsaber Leather"},
+            {n=15, t="i", id=2325, name="Black Dye"},
+            {n=30, t="i", id=14341, name="Rune Thread"},
             {n=36, t="s", id=1255048, name="Blue Suede Shoes"},
             {n=288, t="i", id=8170, name="Rugged Leather"},
             {n=36, t="i", id=6260, name="Blue Dye"},
@@ -1036,11 +1041,16 @@ ns.data = {
             {n=288, t="i", id=8170, name="Rugged Leather"},
             {n=36, t="i", id=2325, name="Black Dye"},
             {n=36, t="i", id=14341, name="Rune Thread"},
+          }, refs = {
+            {n=0, t="s", id=1225469, name="Dedicated Study"},
           }, recipes = {
-            {n=0, t="i", id=252859, name="Pattern: Blue Suede Shoes"},
+            {n=0, t="i", id=15740, name="Pattern: Frostsaber Boots", src="If you are a Tribal Leatherworker and Frostsaber Leather is cheaper than Rugged Leather, buy Pattern: Frostsaber Boots from Qia in Winterspring for 1 60.", way={{m=1452, x=61.2, y=37.2, name="Qia"}}},
+            {n=0, t="i", id=252859, name="Pattern: Blue Suede Shoes", src="Otherwise, check the Auction House for Pattern: Blue Suede Shoes and Pattern: Tooled Leather Boots. Buy the cheaper one, but don't pay more than 13 gold for it."},
+            {n=0, t="i", id=15725, name="Pattern: Wicked Leather Gauntlets", src="You also need Pattern: Wicked Leather Gauntlets from Werg Thickblade in Tirisfal Glades or Leonard Porter in Western Plaguelands for 1 20, unless you bought the Blue Suede Shoes pattern.", way={{m=1420, x=83.2, y=69.7, name="Werg Thickblade"}, {m=1422, x=43.1, y=84.3, name="Leonard Porter"}}},
+            {n=0, t="i", id=15740, name="Pattern: Frostsaber Boots", src="Pattern: Frostsaber Boots Only for Tribal Leatherworkers - 235-250: 15x Wicked Leather Gauntlets 250-265: 15x Frostsaber Boots"},
             {n=0, t="i", id=252859, name="Pattern: Blue Suede Shoes", src="Pattern: Blue Suede Shoes - 36x Blue Suede Shoes"},
-            {n=0, t="i", id=252865, name="Pattern: Tooled Leather Boots", src="Pattern: Tooled Leather Boots You also need the Gauntlets pattern from the next row. - 235-240: 5x Wicked Leather Gauntlets 240-265: 27x Tooled Leather Boots"},
-            {n=0, t="i", id=15725, name="Pattern: Wicked Leather Gauntlets", src="Pattern: Wicked Leather Gauntlets Sold by Werg Thickblade in Tirisfal Glades and Leonard Porter in Western Plaguelands for 1 20. - 36x Wicked Leather Gauntlets", way={{m=1420, x=83.2, y=69.7, name="Werg Thickblade"}, {m=1422, x=43.1, y=84.3, name="Leonard Porter"}}},
+            {n=0, t="i", id=252865, name="Pattern: Tooled Leather Boots", src="Pattern: Tooled Leather Boots - 235-240: 5x Wicked Leather Gauntlets 240-265: 27x Tooled Leather Boots"},
+            {n=0, t="i", id=15725, name="Pattern: Wicked Leather Gauntlets", src="Pattern: Wicked Leather Gauntlets - 36x Wicked Leather Gauntlets"},
           } },
           { range="265 - 300", steps = {
             {n=49, t="s", id=19081, name="Chimeric Vest", mats="(you might have to make a few more)"},
@@ -1194,10 +1204,10 @@ ns.data = {
           {n=108, t="i", id=2604, name="Red Dye", label="150 - 225"},
           {n=98, t="i", id=4291, name="Silken Thread", label="150 - 225"},
           {n=44, t="i", id=8343, name="Heavy Silken Thread", label="150 - 225"},
-          {n=885, t="i", id=14047, name="Runecloth", label="225 - 270"},
-          {n=44, t="i", id=8170, name="Rugged Leather", label="225 - 270"},
-          {n=42, t="i", id=14227, name="Ironweb Spider Silk", label="225 - 270"},
-          {n=56, t="i", id=14341, name="Rune Thread", label="225 - 270"},
+          {n=1245, t="i", id=14047, name="Runecloth", label="225 - 280"},
+          {n=44, t="i", id=8170, name="Rugged Leather", label="225 - 280"},
+          {n=78, t="i", id=14227, name="Ironweb Spider Silk", label="225 - 280"},
+          {n=74, t="i", id=14341, name="Rune Thread", label="225 - 280"},
           {n=28, t="i", id=2320, name="Coarse Thread"},
           {n=82, t="i", id=2321, name="Fine Thread"},
           {n=10, t="i", id=6260, name="Blue Dye"},
@@ -1206,11 +1216,11 @@ ns.data = {
           {n=98, t="i", id=4291, name="Silken Thread"},
           {n=44, t="i", id=8343, name="Heavy Silken Thread"},
           {n=34, t="i", id=2604, name="Red Dye"},
-          {n=124, t="i", id=14341, name="Rune Thread"},
+          {n=132, t="i", id=14341, name="Rune Thread"},
         },
         recipes = {
           {n=0, t="i", id=14481, name="Pattern: Runecloth Gloves", src="Pattern: Runecloth Gloves (230) - (Binds when picked up) - 1 60 - Winterspring: Qia", way={{m=1452, x=61.2, y=37.2, name="Qia"}}},
-          {n=0, t="i", id=14498, name="Pattern: Runecloth Headband", src="Pattern: Runecloth Headband (250) Don't pay more than 10 gold for it. You don't need this if you already have the Runecloth Cuffs pattern - Auction House"},
+          {n=0, t="i", id=14498, name="Pattern: Runecloth Headband", src="Pattern: Runecloth Headband (250) Don't pay more than 5 gold for it. You don't need this if you already have the Runecloth Cuffs pattern - Auction House"},
           {n=0, t="i", id=14504, name="Pattern: Runecloth Shoulders", src="Pattern: Runecloth Shoulders (260) - Auction House"},
         },
         sections = {
@@ -1280,6 +1290,9 @@ ns.data = {
           } },
           { range="225 - 240", steps = {
             {n=24, t="s", id=18402, name="Runecloth Belt", mats="72 Bolt of Runecloth, 24 Rune Thread"},
+            {n=19, t="s", id=18405, name="Runecloth Bag", mats="95 Bolt of Runecloth, 38 Rugged Leather, 19 Rune Thread", label="Alternative recipe"},
+          }, recipes = {
+            {n=0, t="i", id=14468, name="Pattern: Runecloth Bag"},
           } },
           { range="240 - 250", steps = {
             {n=11, t="s", id=18417, name="Runecloth Gloves", mats="44 Bolt of Runecloth, 44 Rugged Leather, 11 Rune Thread"},
@@ -1288,31 +1301,34 @@ ns.data = {
             {n=0, t="i", id=14526, name="Pattern: Mooncloth", src="The pattern is sold by Qia in Winterspring. It binds when picked up, so buy it with the character that levels Tailoring. Don't forget to buy the Pattern: Mooncloth too.", way={{m=1452, x=61.2, y=37.2, name="Qia"}}},
             {n=0, t="i", id=14484, name="Pattern: Brightcloth Cloak", src="Check the Auction House for the Pattern: Brightcloth Cloak. If it's cheap, make these instead"},
           } },
-          { range="250 - 270", steps = {
-            {n=21, t="s", id=18444, name="Runecloth Headband"},
-            {n=84, t="i", id=14048, name="Bolt of Runecloth"},
-            {n=42, t="i", id=14227, name="Ironweb Spider Silk"},
-            {n=21, t="i", id=14341, name="Rune Thread"},
-            {n=21, t="s", id=1257487, name="Runecloth Cuffs"},
-            {n=105, t="i", id=14048, name="Bolt of Runecloth"},
-            {n=21, t="i", id=14227, name="Ironweb Spider Silk"},
-            {n=21, t="i", id=14341, name="Rune Thread"},
+          { range="250 - 280", steps = {
+            {n=39, t="s", id=18444, name="Runecloth Headband"},
+            {n=156, t="i", id=14048, name="Bolt of Runecloth"},
+            {n=78, t="i", id=14227, name="Ironweb Spider Silk"},
+            {n=39, t="i", id=14341, name="Rune Thread"},
+            {n=39, t="s", id=1257487, name="Runecloth Cuffs"},
+            {n=195, t="i", id=14048, name="Bolt of Runecloth"},
+            {n=39, t="i", id=14227, name="Ironweb Spider Silk"},
+            {n=39, t="i", id=14341, name="Rune Thread"},
             {n=19, t="s", id=18417, name="Runecloth Gloves", sub="250 - 260"},
-            {n=10, t="s", id=18449, name="Runecloth Shoulders", sub="260 - 270"},
-            {n=146, t="i", id=14048, name="Bolt of Runecloth"},
-            {n=116, t="i", id=8170, name="Rugged Leather"},
-            {n=20, t="i", id=14227, name="Ironweb Spider Silk"},
-            {n=29, t="i", id=14341, name="Rune Thread"},
+            {n=21, t="s", id=18449, name="Runecloth Shoulders", sub="260 - 280"},
+            {n=223, t="i", id=14048, name="Bolt of Runecloth"},
+            {n=160, t="i", id=8170, name="Rugged Leather"},
+            {n=42, t="i", id=14227, name="Ironweb Spider Silk"},
+            {n=40, t="i", id=14341, name="Rune Thread"},
+          }, refs = {
+            {n=0, t="s", id=18450, name="Wizardweave Turban"},
+            {n=0, t="s", id=1225469, name="Dedicated Study"},
           }, recipes = {
-            {n=0, t="i", id=14498, name="Pattern: Runecloth Headband", src="Pattern: Runecloth Headband Auction House - 21x Runecloth Headband"},
-            {n=0, t="i", id=254124, name="Pattern: Runecloth Cuffs", src="Pattern: Runecloth Cuffs (see below) - 21x Runecloth Cuffs"},
-            {n=0, t="i", id=14504, name="Pattern: Runecloth Shoulders", src="Pattern: Runecloth Shoulders Auction House - 250-260: 19x Runecloth Gloves 260-270: 10x Runecloth Shoulders"},
+            {n=0, t="i", id=14498, name="Pattern: Runecloth Headband", src="Pattern: Runecloth Headband Auction House - 39x Runecloth Headband"},
+            {n=0, t="i", id=254124, name="Pattern: Runecloth Cuffs", src="Pattern: Runecloth Cuffs (see below) - 39x Runecloth Cuffs"},
+            {n=0, t="i", id=14504, name="Pattern: Runecloth Shoulders", src="Pattern: Runecloth Shoulders Auction House - 250-260: 19x Runecloth Gloves 260-280: 21x Runecloth Shoulders"},
           } },
-          { range="270 - 300", steps = {
-            {n=68, t="s", id=18449, name="Runecloth Shoulders", sub="270 - 300"},
-            {n=476, t="i", id=14048, name="Bolt of Runecloth", mats=", 136x Ironweb Spider Silk, 272x Rugged Leather, 68x Rune Thread"},
-            {n=68, t="s", id=18450, name="Wizardweave Turban", sub="270 - 300"},
-            {n=408, t="i", id=14048, name="Bolt of Runecloth", mats=", 272x Dream Dust, 68x Star Ruby, 68x Rune Thread"},
+          { range="280 - 300", steps = {
+            {n=58, t="s", id=18449, name="Runecloth Shoulders", sub="280 - 300"},
+            {n=406, t="i", id=14048, name="Bolt of Runecloth", mats=", 116x Ironweb Spider Silk, 232x Rugged Leather, 58x Rune Thread"},
+            {n=58, t="s", id=18450, name="Wizardweave Turban", sub="280 - 300"},
+            {n=348, t="i", id=14048, name="Bolt of Runecloth", mats=", 232x Dream Dust, 58x Star Ruby, 58x Rune Thread"},
             {n=5, t="s", id=1297123, name="Swarmtender's Gloves", sub="285 - 290", mats="or Venomspew Gloves", label="Recipes that need a Loom"},
             {n=20, t="i", id=14048, name="Bolt of Runecloth", mats=", 5x Small Brilliant Shard, 15x Essence of Water or Essence of Air, 30x Rune Thread", label="Recipes that need a Loom"},
             {n=5, t="s", id=1297124, name="Swarmtender's Cord", sub="290 - 295", mats="or Venomspew Cord", label="Recipes that need a Loom"},
