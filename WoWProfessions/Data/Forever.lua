@@ -11,7 +11,7 @@ if ns.flavor ~= "forever" then return end
 
 ns.data = {
   source = "https://www.wow-professions.com",
-  updated = "2026-12-31",
+  updated = "2027-01-01",
   expansions = {
     { key="forever", name="WoW Forever", level=0, guides = {
       { prof="Alchemy", title="WoW Forever Alchemy Leveling Guide 1-300",
@@ -312,12 +312,10 @@ ns.data = {
           {n=28, t="i", id=2692, name="Hot Spices", note="(vendor)", label="1 - 225"},
           {n=12, t="i", id=12207, name="Giant Egg", label="225 - 300"},
           {n=10, t="i", id=7974, name="Zesty Clam Meat", label="225 - 300"},
-          {n=144, t="i", id=7974, name="Zesty Clam Meat", label="225 - 300"},
-          {n=72, t="i", id=4603, name="Raw Spotted Yellowtail", note="or 72x Raw Redgill, whichever is cheaper", label="225 - 300"},
+          {n=72, t="i", id=4603, name="Raw Spotted Yellowtail", label="225 - 300"},
+          {n=72, t="i", id=13758, name="Raw Redgill", label="225 - 300"},
           {n=18, t="i", id=13759, name="Raw Nightfin Snapper", label="225 - 300"},
           {n=20, t="i", id=8932, name="Alterac Swiss", note="(vendor)", label="225 - 300"},
-          {n=72, t="i", id=2692, name="Hot Spices", note="(vendor)", label="225 - 300"},
-          {n=72, t="i", id=1179, name="Ice Cold Milk", note="(vendor)", label="225 - 300"},
           {n=18, t="i", id=159, name="Refreshing Spring Water", note="(vendor)", label="225 - 300"},
         },
         recipes = {
@@ -372,16 +370,13 @@ ns.data = {
             {n=0, t="i", id=7974, name="Zesty Clam Meat"},
             {n=0, t="i", id=8932, name="Alterac Swiss"},
           }, recipes = {
-            {n=0, t="i", id=16767, name="Recipe: Undermine Clam Chowder", src="Before you leave Tanaris, buy Recipe: Undermine Clam Chowder from Jabbey and Recipe: Nightfin Soup from Gikkix in Steamwheedle Port, you need them in the next steps.", way={{m=1446, x=67, y=22, name="Jabbey"}, {m=1446, x=66.7, y=22.1, name="Gikkix"}}},
+            {n=0, t="i", id=13939, name="Recipe: Spotted Yellowtail", src="Before you leave Tanaris, buy Recipe: Spotted Yellowtail (unless you bought Raw Redgill) and Recipe: Nightfin Soup from Gikkix in Steamwheedle Port, you need them in the next steps.", way={{m=1446, x=66.7, y=22.1, name="Gikkix"}}},
           } },
           { range="225 - 285", steps = {
-            {n=72, t="s", id=20626, name="Undermine Clam Chowder", mats="144 Zesty Clam Meat, 72 Hot Spices, 72 Ice Cold Milk"},
-            {n=72, t="s", id=18238, name="Spotted Yellowtail", label="Alternative recipes"},
-            {n=72, t="i", id=4603, name="Raw Spotted Yellowtail", mats="Tanaris: Gikkix", label="Alternative recipes"},
-            {n=72, t="s", id=18241, name="Filet of Redgill", label="Alternative recipes"},
-            {n=72, t="i", id=13758, name="Raw Redgill", mats="Stranglethorn Vale: Kelsey Yance", label="Alternative recipes"},
-          }, recipes = {
-            {n=0, t="i", id=16767, name="Recipe: Undermine Clam Chowder", src="Recipe: Undermine Clam Chowder is sold by Jabbey in Steamwheedle Port, Tanaris.", way={{m=1446, x=67, y=22, name="Jabbey"}}},
+            {n=72, t="s", id=18238, name="Spotted Yellowtail"},
+            {n=72, t="i", id=4603, name="Raw Spotted Yellowtail", mats="Tanaris: Gikkix"},
+            {n=72, t="s", id=18241, name="Filet of Redgill"},
+            {n=72, t="i", id=13758, name="Raw Redgill", mats="Stranglethorn Vale: Kelsey Yance"},
           } },
           { range="285 - 300", steps = {
             {n=18, t="s", id=18243, name="Nightfin Soup", mats="18 Raw Nightfin Snapper, 18 Refreshing Spring Water"},
@@ -414,7 +409,7 @@ ns.data = {
           {n=32, t="i", id=17034, name="Maple Seed", note="(vendor)", label="150 - 225"},
           {n=45, t="i", id=3372, name="Leaded Vial", note="(vendor)", label="150 - 225"},
           {n=50, t="i", id=17035, name="Stranglethorn Seed", note="(vendor)", label="150 - 225"},
-          {n=37, t="i", id=11137, name="Vision Dust", label="225 - 300"},
+          {n=50, t="i", id=11137, name="Vision Dust", label="225 - 300"},
           {n=104, t="i", id=11176, name="Dream Dust", label="225 - 300"},
           {n=26, t="i", id=8831, name="Purple Lotus", label="225 - 300"},
           {n=52, t="i", id=4625, name="Firebloom", label="225 - 300"},
@@ -541,7 +536,7 @@ ns.data = {
             {n=0, t="s", id=17180, name="Enchanted Thorium"},
           } },
           { range="225 - 250", steps = {
-            {n=37, t="s", id=13815, name="Enchant Gloves - Agility", mats="37 Vision Dust"},
+            {n=50, t="s", id=13815, name="Enchant Gloves - Agility", mats="50 Vision Dust"},
           } },
           { range="250 - 270", steps = {
             {n=26, t="s", id=25127, name="Lesser Mana Oil", mats="26 Dream Dust, 26 Purple Lotus, 26 Crystal Vial"},
@@ -1193,21 +1188,21 @@ ns.data = {
           {n=220, t="i", id=4306, name="Silk Cloth", label="1 - 150"},
           {n=30, t="i", id=4234, name="Heavy Leather", label="1 - 150"},
           {n=115, t="i", id=4338, name="Mageweave Cloth", label="1 - 150"},
-          {n=28, t="i", id=2320, name="Coarse Thread", label="1 - 150"},
-          {n=82, t="i", id=2321, name="Fine Thread", label="1 - 150"},
-          {n=10, t="i", id=6260, name="Blue Dye", label="1 - 150"},
+          {n=28, t="i", id=2320, name="Coarse Thread", note="(vendor)", label="1 - 150"},
+          {n=82, t="i", id=2321, name="Fine Thread", note="(vendor)", label="1 - 150"},
+          {n=10, t="i", id=6260, name="Blue Dye", note="(vendor)", label="1 - 150"},
           {n=592, t="i", id=4306, name="Silk Cloth", label="150 - 225"},
           {n=605, t="i", id=4338, name="Mageweave Cloth", label="150 - 225"},
           {n=121, t="i", id=4339, name="Bolt of Mageweave", label="150 - 225"},
           {n=115, t="i", id=14047, name="Runecloth", label="150 - 225"},
-          {n=42, t="i", id=2321, name="Fine Thread", label="150 - 225"},
-          {n=108, t="i", id=2604, name="Red Dye", label="150 - 225"},
-          {n=98, t="i", id=4291, name="Silken Thread", label="150 - 225"},
-          {n=44, t="i", id=8343, name="Heavy Silken Thread", label="150 - 225"},
+          {n=42, t="i", id=2321, name="Fine Thread", note="(vendor)", label="150 - 225"},
+          {n=108, t="i", id=2604, name="Red Dye", note="(vendor)", label="150 - 225"},
+          {n=98, t="i", id=4291, name="Silken Thread", note="(vendor)", label="150 - 225"},
+          {n=44, t="i", id=8343, name="Heavy Silken Thread", note="(vendor)", label="150 - 225"},
           {n=1245, t="i", id=14047, name="Runecloth", label="225 - 280"},
           {n=44, t="i", id=8170, name="Rugged Leather", label="225 - 280"},
           {n=78, t="i", id=14227, name="Ironweb Spider Silk", label="225 - 280"},
-          {n=74, t="i", id=14341, name="Rune Thread", label="225 - 280"},
+          {n=74, t="i", id=14341, name="Rune Thread", note="(vendor)", label="225 - 280"},
           {n=28, t="i", id=2320, name="Coarse Thread"},
           {n=82, t="i", id=2321, name="Fine Thread"},
           {n=10, t="i", id=6260, name="Blue Dye"},
@@ -1250,6 +1245,8 @@ ns.data = {
           } },
           { range="125 - 140", steps = {
             {n=15, t="s", id=3813, name="Small Silk Pack", mats="45 Bolt of Silk Cloth, 30 Heavy Leather, 45 Fine Thread"},
+          }, refs = {
+            {n=0, t="i", id=4339, name="Bolts of Mageweave"},
           } },
           { range="140 - 150", steps = {
             {n=23, t="s", id=3865, name="Bolt of Mageweave", mats="115 Mageweave Cloth"},
