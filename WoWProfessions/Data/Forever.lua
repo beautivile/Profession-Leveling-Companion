@@ -11,7 +11,7 @@ if ns.flavor ~= "forever" then return end
 
 ns.data = {
   source = "https://www.wow-professions.com",
-  updated = "2027-01-01",
+  updated = "2027-01-02",
   expansions = {
     { key="forever", name="WoW Forever", level=0, guides = {
       { prof="Alchemy", title="WoW Forever Alchemy Leveling Guide 1-300",
@@ -573,16 +573,16 @@ ns.data = {
           {n=27, t="i", id=2836, name="Coarse Stone", label="1 - 150"},
           {n=11, t="i", id=2842, name="Silver Bar", label="1 - 150"},
           {n=75, t="i", id=2841, name="Bronze Bar", label="1 - 150"},
-          {n=104, t="i", id=2838, name="Heavy Stone", label="1 - 150"},
+          {n=113, t="i", id=2838, name="Heavy Stone", label="1 - 150"},
           {n=27, t="i", id=2880, name="Weak Flux", note="(vendor)", label="1 - 150"},
           {n=135, t="i", id=2841, name="Bronze Bar", label="150 - 225"},
-          {n=9, t="i", id=3575, name="Iron Bar", label="150 - 225"},
-          {n=3, t="i", id=3577, name="Gold Bar", label="150 - 225"},
+          {n=14, t="i", id=3575, name="Iron Bar", label="150 - 225"},
+          {n=2, t="i", id=3577, name="Gold Bar", label="150 - 225"},
           {n=4, t="i", id=3859, name="Steel Bar", label="150 - 225"},
-          {n=138, t="i", id=7912, name="Solid Stone", label="150 - 225"},
+          {n=146, t="i", id=7912, name="Solid Stone", label="150 - 225"},
           {n=75, t="i", id=3860, name="Mithril Bar", label="150 - 225"},
           {n=21, t="i", id=4338, name="Mageweave Cloth", label="150 - 225"},
-          {n=92, t="i", id=3860, name="Mithril Bar", label="225 - 300"},
+          {n=96, t="i", id=3860, name="Mithril Bar", label="225 - 300"},
           {n=30, t="i", id=12365, name="Dense Stone", label="225 - 300"},
           {n=111, t="i", id=12359, name="Thorium Bar", label="225 - 300"},
           {n=27, t="i", id=14047, name="Runecloth", label="225 - 300"},
@@ -625,7 +625,7 @@ ns.data = {
             {n=0, t="i", id=2880, name="Weak Flux"},
           } },
           { range="125 - 145", steps = {
-            {n=104, t="s", id=3945, name="Heavy Blasting Powder", mats="104 Heavy Stone"},
+            {n=113, t="s", id=3945, name="Heavy Blasting Powder", mats="113 Heavy Stone"},
           } },
           { range="145 - 150", steps = {
             {n=7, t="s", id=3950, name="Big Bronze Bomb", mats="14 Heavy Blasting Powder, 21 Bronze Bar, 7 Silver Contact"},
@@ -634,15 +634,15 @@ ns.data = {
             {n=45, t="s", id=3950, name="Big Bronze Bomb", mats="90 Heavy Blasting Powder, 135 Bronze Bar, 45 Silver Contact"},
           } },
           { range="170 - 175", steps = {
-            {n=3, t="s", id=12584, name="Gold Power Core", mats="3 Gold Bar"},
+            {n=2, t="s", id=12584, name="Gold Power Core", mats="2 Gold Bar"},
             {n=5, t="s", id=3961, name="Gyrochronatom", mats="5 Iron Bar, 5 Gold Power Core"},
           } },
           { range="175 - 193", steps = {
-            {n=69, t="s", id=12585, name="Solid Blasting Powder", mats="138 Solid Stone"},
+            {n=73, t="s", id=12585, name="Solid Blasting Powder", mats="146 Solid Stone"},
           } },
           { range="193 - 195", steps = {
             {n=1, t="s", id=12590, name="Gyromatic Micro-Adjustor", mats="4 Steel Bar"},
-            {n=4, t="s", id=3961, name="Gyrochronatom", mats="4 Iron Bar, 4 Gold Power Core"},
+            {n=3, t="s", id=3967, name="Big Iron Bomb", mats="9 Iron Bar, 9 Heavy Blasting Powder, 3 Silver Contact"},
           } },
           { range="195 - 200", steps = {
             {n=6, t="s", id=12589, name="Mithril Tube", mats="18 Mithril Bar"},
@@ -662,7 +662,7 @@ ns.data = {
           } },
           { range="250 - 260", steps = {
             {n=15, t="s", id=19788, name="Dense Blasting Powder", mats="30 Dense Stone"},
-            {n=4, t="s", id=12621, name="Mithril Gyro-Shot", mats="8 Mithril Bar, 8 Solid Blasting Powder"},
+            {n=6, t="s", id=12621, name="Mithril Gyro-Shot", mats="12 Mithril Bar, 12 Solid Blasting Powder"},
           } },
           { range="260 - 280", steps = {
             {n=20, t="s", id=19791, name="Thorium Widget", mats="60 Thorium Bar, 20 Runecloth"},
@@ -1098,10 +1098,12 @@ ns.data = {
           { range="100 - 150", steps = {
           }, refs = {
             {n=0, t="i", id=5996, name="Draught of Water Breathing"},
+            {n=0, t="i", id=18294, name="Draught of Greater Water Breathing"},
           } },
           { range="150 - 225", steps = {
           }, refs = {
             {n=0, t="i", id=5996, name="Draught of Water Breathing"},
+            {n=0, t="i", id=18294, name="Draught of Greater Water Breathing"},
           } },
           { range="225 - 300", steps = {
           } },
@@ -1186,12 +1188,12 @@ ns.data = {
           {n=60, t="i", id=2589, name="Linen Cloth", label="1 - 150"},
           {n=111, t="i", id=2592, name="Wool Cloth", label="1 - 150"},
           {n=220, t="i", id=4306, name="Silk Cloth", label="1 - 150"},
-          {n=30, t="i", id=4234, name="Heavy Leather", label="1 - 150"},
+          {n=20, t="i", id=4234, name="Heavy Leather", label="1 - 150"},
           {n=115, t="i", id=4338, name="Mageweave Cloth", label="1 - 150"},
           {n=28, t="i", id=2320, name="Coarse Thread", note="(vendor)", label="1 - 150"},
-          {n=82, t="i", id=2321, name="Fine Thread", note="(vendor)", label="1 - 150"},
-          {n=10, t="i", id=6260, name="Blue Dye", note="(vendor)", label="1 - 150"},
-          {n=592, t="i", id=4306, name="Silk Cloth", label="150 - 225"},
+          {n=72, t="i", id=2321, name="Fine Thread", note="(vendor)", label="1 - 150"},
+          {n=20, t="i", id=6260, name="Blue Dye", note="(vendor)", label="1 - 150"},
+          {n=572, t="i", id=4306, name="Silk Cloth", label="150 - 225"},
           {n=605, t="i", id=4338, name="Mageweave Cloth", label="150 - 225"},
           {n=121, t="i", id=4339, name="Bolt of Mageweave", label="150 - 225"},
           {n=115, t="i", id=14047, name="Runecloth", label="150 - 225"},
@@ -1204,8 +1206,8 @@ ns.data = {
           {n=78, t="i", id=14227, name="Ironweb Spider Silk", label="225 - 280"},
           {n=74, t="i", id=14341, name="Rune Thread", note="(vendor)", label="225 - 280"},
           {n=28, t="i", id=2320, name="Coarse Thread"},
-          {n=82, t="i", id=2321, name="Fine Thread"},
-          {n=10, t="i", id=6260, name="Blue Dye"},
+          {n=72, t="i", id=2321, name="Fine Thread"},
+          {n=20, t="i", id=6260, name="Blue Dye"},
           {n=42, t="i", id=2321, name="Fine Thread"},
           {n=74, t="i", id=2604, name="Red Dye"},
           {n=98, t="i", id=4291, name="Silken Thread"},
@@ -1240,11 +1242,11 @@ ns.data = {
             {n=0, t="i", id=4305, name="Bolt of Silk Cloth"},
             {n=0, t="i", id=4306, name="Silk Cloth"},
           } },
-          { range="120 - 125", steps = {
-            {n=5, t="s", id=8760, name="Azure Silk Hood", mats="10 Bolt of Silk Cloth, 10 Blue Dye, 5 Fine Thread"},
+          { range="120 - 130", steps = {
+            {n=10, t="s", id=8760, name="Azure Silk Hood", mats="20 Bolt of Silk Cloth, 20 Blue Dye, 10 Fine Thread"},
           } },
-          { range="125 - 140", steps = {
-            {n=15, t="s", id=3813, name="Small Silk Pack", mats="45 Bolt of Silk Cloth, 30 Heavy Leather, 45 Fine Thread"},
+          { range="130 - 140", steps = {
+            {n=10, t="s", id=3813, name="Small Silk Pack", mats="30 Bolt of Silk Cloth, 20 Heavy Leather, 30 Fine Thread"},
           }, refs = {
             {n=0, t="i", id=4339, name="Bolts of Mageweave"},
           } },
